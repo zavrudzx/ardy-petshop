@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Ardy Petshop Bandung — Single-page responsive catalog for dry food, wet food, rabbit & hamster care, accessories, store branches, and team.">
+  <meta name="theme-color" content="#e06b3a">
+  <title>Ardy Petshop — Bandung</title>
+
+  <!-- Google Fonts with graceful offline system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Strictly relative paths for local & GitHub Pages compatibility -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Top Header: Full nav on Tablet/Desktop, Compact bar on Mobile -->
+    <header class="site-header" role="banner">
+      <a href="#home" class="brand" data-nav="home" aria-label="Ardy Petshop Home">
+        <span class="brand-mark" id="brand-logo" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">Ardy Petshop</span>
+          <span class="brand-city">Bandung</span>
+        </span>
+      </a>
+
+      <!-- Tablet & Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-btn is-active" data-nav="home" aria-current="page">
+          <span class="nav-ico" data-icon="home" aria-hidden="true"></span>
+          <span>Home</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="product">
+          <span class="nav-ico" data-icon="product" aria-hidden="true"></span>
+          <span>Product</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="employee">
+          <span class="nav-ico" data-icon="employee" aria-hidden="true"></span>
+          <span>Employee</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="contact">
+          <span class="nav-ico" data-icon="contact" aria-hidden="true"></span>
+          <span>Contact</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="about">
+          <span class="nav-ico" data-icon="about" aria-hidden="true"></span>
+          <span>About</span>
+        </button>
+      </nav>
+
+      <div class="header-meta">
+        <span class="hours-pill" id="hours-status" title="Daily operating hours">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="hours-full">Open Daily 08:00–21:00</span>
+          <span class="hours-short">08:00–21:00</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Stage: Zero-vertical-scroll single-page container -->
+    <main class="stage" id="stage" role="main">
+      <!-- HOME -->
+      <section class="view is-active" id="view-home" data-view="home" aria-label="Home">
+        <div class="home-layout">
+          <div class="hero-card">
+            <div class="hero-copy">
+              <span class="badge-pill badge-accent" id="hero-eyebrow">
+                <span class="inline-ico" data-icon="sparkle" aria-hidden="true"></span>
+                <span>3 Branches in Bandung</span>
+              </span>
+              <h1 class="hero-title">Everything Happy <span class="accent-text">Pets</span> Need</h1>
+              <p class="hero-desc">
+                Trusted daily nutrition, care essentials, and playful accessories for cats, dogs, rabbits, and hamsters — open every day from 08:00 to 21:00.
+              </p>
+              <div class="hero-actions">
+                <button type="button" class="btn-primary" data-nav="product">
+                  <span>Explore Products</span>
+                  <span class="btn-ico" data-icon="arrowRight" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="btn-secondary" data-nav="contact">
+                  <span class="btn-ico" data-icon="whatsapp" aria-hidden="true"></span>
+                  <span>Contact Store</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-visual" id="hero-illustration" aria-hidden="true"></div>
+          </div>
+
+          <div class="home-bottom">
+            <div class="stats-row" id="home-stats" aria-label="Store highlights"></div>
+            <div class="branch-strip" id="home-branches" aria-label="Our branches"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCT -->
+      <section class="view" id="view-product" data-view="product" aria-label="Product" hidden>
+        <div class="view-layout">
+          <div class="view-head view-head-compact">
+            <div class="view-head-text">
+              <h1 class="view-title">Product</h1>
+              <p class="view-subtitle">Quality food, bedding, and accessories across all branches</p>
+            </div>
+            <span class="badge-pill badge-neutral" id="product-count">10 Items</span>
+          </div>
+
+          <div class="chip-bar" id="product-filters" role="tablist" aria-label="Filter product categories"></div>
+
+          <div class="product-scroll" id="product-scroll">
+            <div class="product-grid" id="product-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EMPLOYEE -->
+      <section class="view" id="view-employee" data-view="employee" aria-label="Employee" hidden>
+        <div class="view-layout">
+          <div class="view-head view-head-compact">
+            <div class="view-head-text">
+              <h1 class="view-title">Employee</h1>
+              <p class="view-subtitle">3 fixed Store Managers &amp; 8 cross-branch rotation Crew</p>
+            </div>
+            <span class="badge-pill badge-amber">11 Team Members</span>
+          </div>
+
+          <!-- Mobile-only clean segmented switch so Managers & Crew both fit cleanly with zero scroll -->
+          <div class="segment-switch employee-switch" role="tablist" aria-label="Team group">
+            <button type="button" class="segment-btn is-active" data-emp-tab="managers" role="tab" aria-selected="true">
+              Store Manager <span class="seg-count">3</span>
+            </button>
+            <button type="button" class="segment-btn" data-emp-tab="crew" role="tab" aria-selected="false">
+              Crew <span class="seg-count">8</span>
+            </button>
+          </div>
+
+          <div class="employee-stage" data-active-emp="managers" id="employee-stage">
+            <div class="emp-group emp-group-managers">
+              <div class="emp-group-head">
+                <h2 class="emp-group-title">Store Manager</h2>
+                <span class="badge-pill badge-accent-soft">Fixed Branch Lead</span>
+              </div>
+              <div class="managers-grid" id="managers-grid"></div>
+            </div>
+
+            <div class="emp-group emp-group-crew">
+              <div class="emp-group-head">
+                <h2 class="emp-group-title">Crew</h2>
+                <span class="badge-pill badge-sage">Rotation System</span>
+              </div>
+              <div class="crew-grid" id="crew-grid"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="view" id="view-contact" data-view="contact" aria-label="Contact" hidden>
+        <div class="view-layout">
+          <div class="view-head view-head-compact">
+            <div class="view-head-text">
+              <h1 class="view-title">Contact</h1>
+              <p class="view-subtitle">Reach our Bandung branches every day, 08:00–21:00</p>
+            </div>
+            <span class="badge-pill badge-sage">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Daily Service</span>
+            </span>
+          </div>
+
+          <div class="contact-layout">
+            <div class="contact-branches-pane">
+              <div class="branch-tabs" id="contact-branch-tabs" role="tablist" aria-label="Select branch"></div>
+              <div class="branch-cards-desktop" id="contact-branch-cards"></div>
+              <div class="branch-active-mobile" id="contact-branch-active"></div>
+            </div>
+
+            <div class="contact-form-card">
+              <div class="form-head">
+                <h2 class="form-title">Send a Message</h2>
+                <span class="form-hint">Quick WhatsApp draft</span>
+              </div>
+              <form id="contact-form" novalidate>
+                <div class="form-row-split">
+                  <div class="field">
+                    <label for="input-name">Your Name</label>
+                    <input type="text" id="input-name" name="name" placeholder="e.g. Dinda" autocomplete="name" required>
+                  </div>
+                  <div class="field">
+                    <label for="input-branch">Branch</label>
+                    <select id="input-branch" name="branch"></select>
+                  </div>
+                </div>
+                <div class="field field-grow">
+                  <label for="input-message">Message</label>
+                  <textarea id="input-message" name="message" rows="2" placeholder="Ask about stock, food size, or store location..." required></textarea>
+                </div>
+                <div class="form-footer">
+                  <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+                  <button type="submit" class="btn-primary btn-block">
+                    <span class="btn-ico" data-icon="send" aria-hidden="true"></span>
+                    <span>Send Message</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="view" id="view-about" data-view="about" aria-label="About" hidden>
+        <div class="view-layout">
+          <div class="view-head view-head-compact">
+            <div class="view-head-text">
+              <h1 class="view-title">About</h1>
+              <p class="view-subtitle">Serving Bandung pet owners with consistent daily care</p>
+            </div>
+            <span class="badge-pill badge-accent-soft">Bandung, ID</span>
+          </div>
+
+          <div class="about-layout">
+            <article class="about-story-card">
+              <div class="about-story-top">
+                <div class="about-emblem" id="about-emblem" aria-hidden="true"></div>
+                <div>
+                  <h2 class="about-brand-title">Ardy Petshop</h2>
+                  <p class="about-tagline">Neighborhood pet essentials across 3 Bandung stores</p>
+                </div>
+              </div>
+              <p class="about-text">
+                We focus on keeping everyday pet care simple and dependable. From dry and wet food for cats and dogs to rabbit pellets, hamster seeds, bathing sand, wood shavings, and durable accessories, every branch maintains consistent product selection from <strong>08:00 to 21:00</strong> daily.
+              </p>
+              <div class="about-meta-row">
+                <span class="meta-chip"><span class="inline-ico" data-icon="clock" aria-hidden="true"></span>08:00–21:00 Daily</span>
+                <span class="meta-chip"><span class="inline-ico" data-icon="pin" aria-hidden="true"></span>Bandung</span>
+                <span class="meta-chip"><span class="inline-ico" data-icon="users" aria-hidden="true"></span>3 Leads · 8 Crew</span>
+              </div>
+            </article>
+
+            <div class="about-right">
+              <div class="pillars-grid" id="about-pillars"></div>
+              <div class="about-branches-card">
+                <div class="about-branches-head">
+                  <h3>Our Locations</h3>
+                  <button type="button" class="text-link" data-nav="contact">Contact &rarr;</button>
+                </div>
+                <div class="about-branches-list" id="about-branches-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar (hidden on Tablet & Desktop) -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button type="button" class="mnav-btn is-active" data-nav="home" aria-current="page">
+        <span class="mnav-ico" data-icon="home" aria-hidden="true"></span>
+        <span class="mnav-label">Home</span>
+      </button>
+      <button type="button" class="mnav-btn" data-nav="product">
+        <span class="mnav-ico" data-icon="product" aria-hidden="true"></span>
+        <span class="mnav-label">Product</span>
+      </button>
+      <button type="button" class="mnav-btn" data-nav="employee">
+        <span class="mnav-ico" data-icon="employee" aria-hidden="true"></span>
+        <span class="mnav-label">Employee</span>
+      </button>
+      <button type="button" class="mnav-btn" data-nav="contact">
+        <span class="mnav-ico" data-icon="contact" aria-hidden="true"></span>
+        <span class="mnav-label">Contact</span>
+      </button>
+      <button type="button" class="mnav-btn" data-nav="about">
+        <span class="mnav-ico" data-icon="about" aria-hidden="true"></span>
+        <span class="mnav-label">About</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Lightweight Accessible Modal (Product Details / Team Details) -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close dialog">
+        <span data-icon="close" aria-hidden="true"></span>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Ordered classic scripts so file:// double-click works with zero CORS issues -->
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
