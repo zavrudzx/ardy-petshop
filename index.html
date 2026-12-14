@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Ardy Petshop — Dry Food & Wet Food kucing dan anjing, pakan kelinci, pakan & perawatan hamster, serta aksesoris dan mainan kesayangan anabul." />
+  <meta name="theme-color" content="#E06B3A" />
+  <title>Ardy Petshop — Kebutuhan Harian Anabul Kesayangan</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="site-header" role="banner">
+      <a href="#home" class="brand" data-nav="home" aria-label="Ardy Petshop — Kembali ke Beranda">
+        <span class="brand-logo" id="headerBrandLogo" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-name">Ardy Petshop</span>
+          <span class="brand-sub">Nutrisi &amp; Perawatan Anabul</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button type="button" class="nav-link is-active" data-nav="home" aria-current="page">Home</button>
+        <button type="button" class="nav-link" data-nav="product">Product</button>
+        <button type="button" class="nav-link" data-nav="employee">Employee</button>
+        <button type="button" class="nav-link" data-nav="contact">Contact</button>
+        <button type="button" class="nav-link" data-nav="about">About</button>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileDrawer">
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+    <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu mobile" aria-hidden="true">
+      <div class="drawer-head">
+        <div class="brand">
+          <span class="brand-logo brand-logo--sm" id="drawerBrandLogo" aria-hidden="true"></span>
+          <span class="brand-name">Ardy Petshop</span>
+        </div>
+        <button type="button" class="icon-close" id="drawerClose" aria-label="Tutup menu">&times;</button>
+      </div>
+      <nav class="drawer-nav" aria-label="Navigasi mobile">
+        <button type="button" class="drawer-link is-active" data-nav="home" aria-current="page">Home</button>
+        <button type="button" class="drawer-link" data-nav="product">Product</button>
+        <button type="button" class="drawer-link" data-nav="employee">Employee</button>
+        <button type="button" class="drawer-link" data-nav="contact">Contact</button>
+        <button type="button" class="drawer-link" data-nav="about">About</button>
+      </nav>
+      <div class="drawer-foot">
+        <p class="drawer-note">3 cabang siap melayani kebutuhan harian kucing, anjing, kelinci, dan hamster kamu.</p>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN SPA VIEWPORT ==================== -->
+    <main class="main-stage" id="mainStage" role="main">
+
+      <!-- VIEW: HOME -->
+      <section class="view view-home is-active" id="view-home" data-view="home" aria-labelledby="homeHeading">
+        <div class="home-layout">
+          <div class="home-copy">
+            <span class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              3 Cabang · Sahabat Harian Anabul
+            </span>
+            <h1 class="home-title" id="homeHeading">
+              Makan Enak, Main Seru,<br />
+              <span class="text-accent">Anabul Selalu Ceria</span>
+            </h1>
+            <p class="home-desc">
+              Dari <strong>Dry Food</strong> &amp; <strong>Wet Food</strong> pilihan untuk kucing dan anjing, <strong>pakan kelinci</strong> kaya serat, kebutuhan harian <strong>hamster</strong>, hingga <strong>aksesoris &amp; mainan</strong> seru—semuanya dirawat dan dipilih penuh perhatian.
+            </p>
+            <div class="home-cta">
+              <button type="button" class="btn btn-primary" data-nav="product">Lihat Katalog</button>
+              <button type="button" class="btn btn-secondary" data-nav="contact">Hubungi Cabang</button>
+            </div>
+            <div class="home-cats" aria-label="Kategori unggulan">
+              <button type="button" class="cat-chip" data-filter-go="kucing">
+                <span class="cat-dot cat-dot--orange" aria-hidden="true"></span>Kucing
+              </button>
+              <button type="button" class="cat-chip" data-filter-go="anjing">
+                <span class="cat-dot cat-dot--amber" aria-hidden="true"></span>Anjing
+              </button>
+              <button type="button" class="cat-chip" data-filter-go="kelinci">
+                <span class="cat-dot cat-dot--sage" aria-hidden="true"></span>Kelinci
+              </button>
+              <button type="button" class="cat-chip" data-filter-go="hamster">
+                <span class="cat-dot cat-dot--teal" aria-hidden="true"></span>Hamster &amp; Mainan
+              </button>
+            </div>
+          </div>
+
+          <div class="home-visual" aria-hidden="true">
+            <div class="hero-card">
+              <div class="hero-svg-wrap" id="heroIllustration"></div>
+              <div class="hero-badge hero-badge--top">
+                <span class="badge-strong">Dry &amp; Wet Food</span>
+                <span class="badge-mini">1 kg · 500 gr · Pouch · Kaleng</span>
+              </div>
+              <div class="hero-badge hero-badge--bottom">
+                <span class="badge-strong">3 Toko Aktif</span>
+                <span class="badge-mini">Sekeloa · Teka · Cigadung</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: PRODUCT -->
+      <section class="view view-product" id="view-product" data-view="product" aria-labelledby="productHeading">
+        <div class="view-topbar">
+          <div class="view-heading-group">
+            <h2 class="view-title" id="productHeading">Katalog Pilihan</h2>
+            <p class="view-sub">Nutrisi harian &amp; mainan favorit tanpa ribet.</p>
+          </div>
+          <div class="filter-bar" id="productFilterBar" role="tablist" aria-label="Filter kategori produk"></div>
+        </div>
+
+        <div class="paged-stage" id="productStage">
+          <div class="product-grid" id="productGrid" role="region" aria-live="polite" aria-label="Daftar produk"></div>
+        </div>
+
+        <div class="pager-bar" id="productPager" aria-label="Navigasi halaman produk">
+          <button type="button" class="pager-btn" id="productPrev" aria-label="Halaman produk sebelumnya">&larr;</button>
+          <div class="pager-meta">
+            <div class="pager-dots" id="productDots"></div>
+            <span class="pager-label" id="productPageLabel">1 / 1</span>
+          </div>
+          <button type="button" class="pager-btn" id="productNext" aria-label="Halaman produk berikutnya">&rarr;</button>
+        </div>
+      </section>
+
+      <!-- VIEW: EMPLOYEE -->
+      <section class="view view-employee" id="view-employee" data-view="employee" aria-labelledby="employeeHeading">
+        <div class="view-topbar view-topbar--emp">
+          <div class="view-heading-group">
+            <h2 class="view-title" id="employeeHeading">Tim Ardy Petshop</h2>
+            <p class="view-sub">3 Store Manager cabang tetap &amp; 8 Crew dengan sistem rotasi.</p>
+          </div>
+          <div class="seg-tabs emp-tabs" id="empTabs" role="tablist" aria-label="Kategori tim">
+            <button type="button" class="seg-tab is-active" data-emp-tab="manager" role="tab" aria-selected="true">Store Manager (3)</button>
+            <button type="button" class="seg-tab" data-emp-tab="crew" role="tab" aria-selected="false">Crew (8)</button>
+          </div>
+        </div>
+
+        <div class="emp-body" id="empBody">
+          <!-- Tier 1: Store Managers -->
+          <div class="emp-tier emp-tier--manager" id="empManagerTier">
+            <div class="tier-label-row">
+              <span class="tier-pill tier-pill--manager">Store Manager · Cabang Tetap</span>
+              <span class="tier-hint">Penanggung jawab masing-masing toko</span>
+            </div>
+            <div class="manager-grid" id="managerGrid"></div>
+          </div>
+
+          <!-- Divider (visible in desktop split layout) -->
+          <div class="emp-divider" aria-hidden="true">
+            <span class="emp-divider-line"></span>
+            <span class="emp-divider-badge">Rotating Crew · Shared Across All 3 Stores</span>
+            <span class="emp-divider-line"></span>
+          </div>
+
+          <!-- Tier 2: Rotating Crew -->
+          <div class="emp-tier emp-tier--crew" id="empCrewTier">
+            <div class="tier-label-row tier-label-row--crew">
+              <span class="tier-pill tier-pill--crew">Rotating Crew · Lintas 3 Cabang</span>
+              <span class="tier-hint" id="crewRotationHint">Tidak terikat pada satu cabang tetap</span>
+            </div>
+            <div class="paged-stage emp-crew-stage" id="crewStage">
+              <div class="crew-grid" id="crewGrid" role="region" aria-live="polite" aria-label="Daftar crew rotasi"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pager-bar pager-bar--crew" id="crewPager" aria-label="Navigasi halaman crew">
+          <button type="button" class="pager-btn" id="crewPrev" aria-label="Halaman crew sebelumnya">&larr;</button>
+          <div class="pager-meta">
+            <div class="pager-dots" id="crewDots"></div>
+            <span class="pager-label" id="crewPageLabel">1 / 2</span>
+          </div>
+          <button type="button" class="pager-btn" id="crewNext" aria-label="Halaman crew berikutnya">&rarr;</button>
+        </div>
+      </section>
+
+      <!-- VIEW: CONTACT -->
+      <section class="view view-contact" id="view-contact" data-view="contact" aria-labelledby="contactHeading">
+        <div class="view-topbar view-topbar--compact">
+          <div class="view-heading-group">
+            <h2 class="view-title" id="contactHeading">Hubungi Kami</h2>
+            <p class="view-sub">Cek ketersediaan stok atau sapa langsung cabang terdekat.</p>
+          </div>
+          <div class="seg-tabs contact-tabs" id="contactTabs" role="tablist" aria-label="Bagian kontak">
+            <button type="button" class="seg-tab is-active" data-contact-tab="info" role="tab" aria-selected="true">Info Toko</button>
+            <button type="button" class="seg-tab" data-contact-tab="form" role="tab" aria-selected="false">Kirim Pesan</button>
+          </div>
+        </div>
+
+        <div class="contact-layout" id="contactLayout" data-active-tab="info">
+          <div class="contact-info-panel" id="contactInfoPanel">
+            <div class="branch-list" id="branchList"></div>
+            <p class="template-note">*Detail nomor &amp; alamat di atas berupa placeholder — mudah diperbarui melalui <code>js/data.js</code>.</p>
+          </div>
+
+          <div class="contact-form-panel" id="contactFormPanel">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-head">
+                <h3 class="form-title">Tanya Stok &amp; Konsultasi</h3>
+                <span class="form-badge">Demo Form</span>
+              </div>
+
+              <div class="form-row-2">
+                <label class="field">
+                  <span class="field-label">Nama Kamu</span>
+                  <input type="text" class="field-input" id="inputName" name="name" placeholder="Misal: Dika" autocomplete="name" required />
+                </label>
+                <label class="field">
+                  <span class="field-label">No. WhatsApp</span>
+                  <input type="tel" class="field-input" id="inputPhone" name="phone" placeholder="0812xxxxxxxx" autocomplete="tel" required />
+                </label>
+              </div>
+
+              <label class="field">
+                <span class="field-label">Pilih Cabang Tujuan</span>
+                <select class="field-input" id="inputBranch" name="branch"></select>
+              </label>
+
+              <label class="field field--grow">
+                <span class="field-label">Pesan / Produk yang Dicari</span>
+                <textarea class="field-input field-textarea" id="inputMessage" name="message" placeholder="Tulis produk, ukuran, atau pertanyaan kamu di sini..." required></textarea>
+              </label>
+
+              <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-block">Kirim Pesan</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: ABOUT -->
+      <section class="view view-about" id="view-about" data-view="about" aria-labelledby="aboutHeading">
+        <div class="view-topbar view-topbar--compact">
+          <div class="view-heading-group">
+            <h2 class="view-title" id="aboutHeading">Tentang Ardy Petshop</h2>
+            <p class="view-sub">Tumbuh bersama pecinta anabul lewat produk yang tepat &amp; pelayanan hangat.</p>
+          </div>
+          <div class="seg-tabs about-tabs" id="aboutTabs" role="tablist" aria-label="Bagian tentang">
+            <button type="button" class="seg-tab is-active" data-about-tab="story" role="tab" aria-selected="true">Cerita</button>
+            <button type="button" class="seg-tab" data-about-tab="pillars" role="tab" aria-selected="false">Fokus Kami</button>
+          </div>
+        </div>
+
+        <div class="about-layout" id="aboutLayout" data-active-tab="story">
+          <article class="about-story-card" id="aboutStoryPanel">
+            <div class="story-badge">Didirikan untuk Sahabat Berbulu</div>
+            <h3 class="story-title">Merawat anabul jadi lebih tenang dan menyenangkan</h3>
+            <p class="story-text">
+              Ardy Petshop hadir sebagai rumah belanja kebutuhan harian hewan peliharaan yang mudah dijangkau. Dari makanan harian sampai mainan favorit, setiap rak diisi agar pemilik bisa memilih tanpa bingung.
+            </p>
+            <p class="story-text story-text--secondary">
+              Dengan 3 cabang aktif—<strong>Ardy Petshop Sekeloa</strong>, <strong>Teka Petshop</strong>, dan <strong>Ardy Petshop Cigadung</strong>—serta tim <strong>Crew</strong> yang dirotasi lintas cabang, kualitas pelayanan tetap akrab di setiap kunjungan.
+            </p>
+            <div class="about-stats">
+              <div class="stat-box">
+                <span class="stat-val">3</span>
+                <span class="stat-lbl">Cabang Aktif</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-val">4</span>
+                <span class="stat-lbl">Jenis Anabul</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-val">11</span>
+                <span class="stat-lbl">Anggota Tim</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-val">16+</span>
+                <span class="stat-lbl">Pilihan Produk</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="about-pillars-grid" id="aboutPillarsPanel"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer" role="contentinfo">
+      <p class="footer-quote">&ldquo;happy terus bersama anabul-mu | Ardy Petshop&rdquo;</p>
+    </footer>
+
+  </div>
+
+  <!-- ==================== MODAL: PRODUCT DETAIL ==================== -->
+  <div class="modal-backdrop" id="productModalBackdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <button type="button" class="icon-close modal-close" id="productModalClose" aria-label="Tutup detail produk">&times;</button>
+      <div class="modal-product-grid">
+        <div class="modal-visual" id="productModalVisual"></div>
+        <div class="modal-info">
+          <span class="badge-pill" id="productModalCat"></span>
+          <h3 class="modal-title" id="productModalTitle"></h3>
+          <p class="modal-variant" id="productModalVariant"></p>
+          <p class="modal-desc" id="productModalDesc"></p>
+          <ul class="modal-highlights" id="productModalHighlights"></ul>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary btn-block" id="productAskBtn">Tanya Stok via Pesan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EMPLOYEE PROFILE ==================== -->
+  <div class="modal-backdrop" id="empModalBackdrop" aria-hidden="true">
+    <div class="modal-dialog modal-dialog--sm" role="dialog" aria-modal="true" aria-labelledby="empModalName">
+      <button type="button" class="icon-close modal-close" id="empModalClose" aria-label="Tutup profil tim">&times;</button>
+      <div class="emp-modal-head">
+        <div class="emp-modal-avatar" id="empModalAvatar"></div>
+        <div class="emp-modal-meta">
+          <span class="role-badge" id="empModalRole"></span>
+          <h3 class="modal-title" id="empModalName"></h3>
+          <p class="emp-modal-branch" id="empModalBranch"></p>
+        </div>
+      </div>
+      <div class="emp-modal-socials" id="empModalSocials"></div>
+      <p class="template-note modal-note">*Handle sosial media di atas merupakan template dan dapat diubah kapan saja di <code>js/data.js</code>.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary btn-block" id="empGreetBtn">Sapa via Pesan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <!-- Classic deferred scripts: 100% compatible with both file:// and GitHub Pages (zero CORS errors) -->
+  <script src="js/data.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
