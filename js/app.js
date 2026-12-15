@@ -870,6 +870,26 @@
     renderBlogs();
   });
 
+  /* ---------- Muat Artikel Otomatis dari articles.json ---------- */
+  async function loadDynamicArticles() {
+    try {
+      const response = await fetch("./articles.json?v=" + Date.now());
+      if (!response.ok) return;
+      const autoPosts = await response.json();
+      if (!Array.isArray(autoPosts) || !autoPosts.length) return;
+
+      const existingIds = new Set((DATA.blogPosts || []).map((p) => p.id));
+      const newUniquePosts = autoPosts.filter((p) => p && p.id && !existingIds.has(p.id));
+
+      if (newUniquePosts.length) {
+        DATA.blogPosts = [...newUniquePosts, ...(DATA.blogPosts || [])];
+        renderBlogs();
+      }
+    } catch (_) {
+      // Tetap gunakan artikel bawaan di js/data.js jika articles.json belum tersedia
+    }
+  }
+
   /* ---------- Inisialisasi ---------- */
   if (els.currentYear) {
     els.currentYear.textContent = String(new Date().getFullYear());
@@ -885,4 +905,5 @@
   renderBlogs();
   renderEmployees();
   renderBranches();
+  loadDynamicArticles();
 })();
