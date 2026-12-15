@@ -1,0 +1,36 @@
+{
+  "name": "Ardy Petshop — Kebutuhan Anabul Terpercaya",
+  "short_name": "Ardy Petshop",
+  "description": "Pilihan pakan berkualitas, camilan, dan aksesori terpercaya untuk kucing, anjing, kelinci, dan hamster di cabang Sekeloa, Teka Petshop, dan Cigadung.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFF8F0",
+  "theme_color": "#e06b3a",
+  "lang": "id",
+  "categories": [
+    "shopping",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
