@@ -773,6 +773,191 @@ code {
   font-weight: 600;
 }
 
+
+/* ---------- Hero CTA Desktop vs Mobile ---------- */
+.hero-btn-mobile {
+  display: none;
+}
+
+/* ---------- 2B. BLOG & EDUKASI ANABUL ---------- */
+.blog-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.blog-back-btn {
+  display: none;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 18px);
+  align-content: start;
+}
+
+.blog-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(224, 107, 58, 0.35);
+}
+
+.blog-card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.blog-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.blog-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.blog-read-time {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.blog-art {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.blog-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.blog-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-main);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blog-card p {
+  margin: 0;
+  font-size: 0.81rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blog-card-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-warm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+}
+
+.blog-meta-date {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.blog-read-cta {
+  color: var(--primary);
+  font-weight: 800;
+}
+
+/* Modal Pembaca Artikel Blog */
+.modal-card.is-article-modal {
+  max-width: 600px;
+  max-height: 85dvh;
+  overflow-y: auto;
+}
+
+.article-modal-head {
+  padding-right: 34px;
+}
+
+.article-modal-title {
+  margin-top: 10px;
+  font-size: 1.38rem;
+  line-height: 1.28;
+}
+
+.article-modal-body {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.article-paragraph {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--text-main);
+}
+
+.article-tips-box {
+  margin-top: 4px;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+}
+
+.article-tips-box h4 {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary-dark);
+}
+
+.article-tips-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
 /* ---------- 3. KARYAWAN (Dengan Ikon Media Sosial di Tiap Kartu) ---------- */
 .employee-stage {
   display: flex;
@@ -1666,11 +1851,16 @@ code {
   .value-card { padding: 11px; gap: 5px; }
 }
 
-@media (max-width: 1160px) and (min-width: 961px) {
-  .topbar { padding: 0 18px; gap: 10px; }
+@media (max-width: 1240px) and (min-width: 961px) {
+  .topbar { padding: 0 16px; gap: 8px; }
   .brand-sub { display: none; }
-  .nav-btn { padding: 7px 11px; font-size: 0.8rem; gap: 5px; }
-  .topbar-status { padding: 6px 11px; font-size: 0.74rem; }
+  .nav-btn { padding: 7px 10px; font-size: 0.79rem; gap: 5px; }
+  .topbar-status { padding: 6px 10px; font-size: 0.73rem; }
+}
+
+@media (max-width: 1060px) and (min-width: 961px) {
+  .nav-btn { padding: 6px 8px; font-size: 0.75rem; gap: 4px; }
+  .nav-icon { width: 14px; height: 14px; }
 }
 
 /* ---------- Responsivitas Tablet & Mobile ---------- */
@@ -1786,6 +1976,18 @@ code {
     gap: 8px;
   }
 
+  .hero-btn-desktop {
+    display: none;
+  }
+
+  .hero-btn-mobile {
+    display: inline-flex;
+  }
+
+  .blog-back-btn {
+    display: inline-flex;
+  }
+
   /* Sembunyikan kartu ringkasan stats hanya di mobile/tablet agar Beranda pas 1 layar tanpa scroll */
   .hero-stats {
     display: none;
@@ -1802,7 +2004,8 @@ code {
   }
   .branch-float { display: none; }
 
-  .product-grid {
+  .product-grid,
+  .blog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1875,6 +2078,7 @@ code {
   }
 
   .product-grid,
+  .blog-grid,
   .manager-grid,
   .crew-grid,
   .branch-grid,
