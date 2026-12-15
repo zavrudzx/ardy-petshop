@@ -1,9 +1,19 @@
 /* =========================================================
-   Tema Visual Ardy Petshop — Palet Hangat & Zero Vertical Scroll
+   Tema Visual Ardy Petshop — Light & Dark Mode + Zero Scroll
    ========================================================= */
 :root {
+  color-scheme: light;
   --bg-cream: #FFF8F0;
   --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFBF7;
+  --topbar-bg: rgba(255, 248, 240, 0.88);
+  --footer-bg: rgba(255, 248, 240, 0.85);
+  --backdrop-bg: rgba(45, 36, 30, 0.45);
+  --toast-bg: #2d241e;
+  --toast-ink: #FFF8F0;
+  --dot-inactive: #decbbf;
+  --avatar-ring: #FFFFFF;
+
   --primary: #e06b3a;
   --primary-dark: #c85626;
   --peach-soft: #fdece3;
@@ -43,6 +53,48 @@
   --topbar-h: 68px;
   --footer-h: 40px;
   --mobnav-h: 66px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-cream: #15110f;
+  --bg-surface: #201a17;
+  --bg-elevated: #29221e;
+  --topbar-bg: rgba(21, 17, 15, 0.88);
+  --footer-bg: rgba(21, 17, 15, 0.88);
+  --backdrop-bg: rgba(9, 7, 6, 0.72);
+  --toast-bg: #2e2621;
+  --toast-ink: #f5ede6;
+  --dot-inactive: #4b3e36;
+  --avatar-ring: #2b231f;
+
+  --primary: #ea7849;
+  --primary-dark: #f28d63;
+  --peach-soft: rgba(234, 120, 73, 0.17);
+  --peach-ink: #ffb493;
+  --mint-soft: rgba(72, 168, 126, 0.17);
+  --mint-ink: #8de0ba;
+  --butter-soft: rgba(226, 171, 74, 0.17);
+  --butter-ink: #f7cf86;
+  --sky-soft: rgba(94, 154, 224, 0.18);
+  --sky-ink: #9cc8ff;
+
+  --text-main: #f5ede6;
+  --text-muted: #b6a79c;
+  --border-warm: #352b25;
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.54);
+
+  /* Warna aksen media sosial (Dark Mode) */
+  --ig-bg: rgba(225, 48, 108, 0.18);
+  --ig-ink: #ff8cb6;
+  --tt-bg: rgba(255, 255, 255, 0.11);
+  --tt-ink: #f5ede6;
+  --tw-bg: rgba(29, 155, 240, 0.18);
+  --tw-ink: #7cc8ff;
+  --gh-bg: rgba(255, 255, 255, 0.12);
+  --gh-ink: #e6edf3;
 }
 
 *, *::before, *::after {
@@ -91,6 +143,7 @@ code {
     radial-gradient(circle at 12% 14%, rgba(253, 236, 227, 0.9) 0%, transparent 40%),
     radial-gradient(circle at 90% 82%, rgba(230, 244, 238, 0.72) 0%, transparent 38%),
     var(--bg-cream);
+  transition: background-color 0.22s ease, color 0.22s ease;
 }
 
 /* ---------- Top Navigation Bar ---------- */
@@ -102,7 +155,7 @@ code {
   justify-content: space-between;
   gap: 16px;
   padding: 0 clamp(16px, 3vw, 38px);
-  background: rgba(255, 248, 240, 0.88);
+  background: var(--topbar-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-warm);
   z-index: 20;
@@ -266,6 +319,99 @@ code {
   background: #d49022;
   box-shadow: 0 0 0 3px rgba(212, 144, 34, 0.2);
 }
+
+/* ---------- Topbar Actions & Theme Toggle (Light / Dark) ---------- */
+.topbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-warm);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  background: var(--peach-soft);
+  color: var(--peach-ink);
+  border-color: rgba(224, 107, 58, 0.3);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.theme-toggle-icon {
+  width: 15px;
+  height: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  transition: transform 0.25s ease;
+}
+
+.theme-toggle:hover .theme-toggle-icon {
+  transform: rotate(15deg);
+}
+
+.theme-toggle-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Penyesuaian khusus Dark Mode */
+[data-theme="dark"] .app-shell {
+  background:
+    radial-gradient(circle at 12% 14%, rgba(234, 120, 73, 0.11) 0%, transparent 42%),
+    radial-gradient(circle at 90% 82%, rgba(72, 168, 126, 0.09) 0%, transparent 40%),
+    var(--bg-cream);
+}
+
+[data-theme="dark"] .brand-mark {
+  color: #FFF8F0;
+}
+
+[data-theme="dark"] .topbar-status {
+  border-color: rgba(141, 224, 186, 0.22);
+}
+
+[data-theme="dark"] .topbar-status.is-closed {
+  border-color: rgba(247, 207, 134, 0.24);
+}
+
+[data-theme="dark"] .stat-pill,
+[data-theme="dark"] .value-card {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .hero-ring-outer {
+  fill: #271f1b;
+  opacity: 0.9;
+}
+
+[data-theme="dark"] .hero-ring-inner {
+  fill: #1b1613;
+  stroke: #3f332c;
+}
+
 
 /* ---------- Main Stage & Panel Transitions ---------- */
 .stage {
@@ -1014,7 +1160,7 @@ code {
 .emp-card.is-manager {
   border-width: 1.5px;
   border-color: rgba(224, 107, 58, 0.25);
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFFBF7 100%);
+  background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-elevated) 100%);
 }
 
 .emp-card:hover {
@@ -1041,7 +1187,7 @@ code {
   font-size: 1rem;
   font-weight: 700;
   flex-shrink: 0;
-  border: 2px solid #FFFFFF;
+  border: 2px solid var(--avatar-ring);
   box-shadow: 0 4px 10px rgba(45, 36, 30, 0.08);
 }
 
@@ -1520,7 +1666,7 @@ code {
   justify-content: space-between;
   padding: 0 clamp(16px, 3vw, 38px);
   border-top: 1px solid var(--border-warm);
-  background: rgba(255, 248, 240, 0.85);
+  background: var(--footer-bg);
   font-size: 0.74rem;
   font-weight: 600;
   color: var(--text-muted);
@@ -1538,7 +1684,7 @@ code {
   padding: 0;
   border-radius: 999px;
   border: none;
-  background: #decbbf;
+  background: var(--dot-inactive);
   transition: width 0.2s ease, background 0.2s ease;
 }
 
@@ -1556,7 +1702,7 @@ code {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(45, 36, 30, 0.45);
+  background: var(--backdrop-bg);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -1745,7 +1891,7 @@ code {
   font-size: 1.75rem;
   font-weight: 700;
   margin-bottom: 12px;
-  border: 3px solid #FFFFFF;
+  border: 3px solid var(--avatar-ring);
   box-shadow: 0 10px 24px rgba(45, 36, 30, 0.12);
 }
 
@@ -1817,8 +1963,9 @@ code {
   bottom: 56px;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--text-main);
-  color: #FFF8F0;
+  background: var(--toast-bg);
+  color: var(--toast-ink);
+  border: 1px solid var(--border-warm);
   font-size: 0.82rem;
   font-weight: 600;
   padding: 10px 18px;
@@ -2031,6 +2178,17 @@ code {
   .topbar-status {
     padding: 5px 10px;
     font-size: 0.7rem;
+  }
+  .topbar-actions {
+    gap: 6px;
+  }
+  .theme-toggle {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+  .theme-toggle-label {
+    display: none;
   }
 
   .hero-stats {
