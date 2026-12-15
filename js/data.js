@@ -181,15 +181,8 @@ window.ARDY_DATA = {
   ],
 
   /* Daftar lengkap 11 karyawan Ardy Petshop
-     Platform media sosial Crew Rotasi:
-     - Ai Sinta Nurlaelasari : TikTok
-     - Aan Marwati           : Instagram (IG)
-     - Aris Sopiyan          : Instagram (IG)
-     - Yusuf Abdul Rahman    : Instagram (IG)
-     - Nurhakiki             : Instagram (IG)
-     - Wina Andilla          : TikTok
-     - Saputri Oktaviani H.  : TikTok
-     - Budi Darmawan         : Twitter
+     - Kepala Toko (3): Fokus pada foto & bio indah (tanpa media sosial)
+     - Crew Rotasi (8): Dilengkapi akun media sosial masing-masing & quotes singkat elegan
   */
   employees: [
     // --- KEPALA TOKO (3) ---
@@ -198,60 +191,75 @@ window.ARDY_DATA = {
       name: "Faris",
       nickname: "Faris",
       initials: "FA",
+      photo: "",
       roleType: "manager",
       roleLabel: "Kepala Toko",
       branch: "Ardy Petshop Sekeloa",
       tone: "peach",
-      bio: "Memimpin operasional harian di Ardy Petshop Sekeloa serta siap membantu rekomendasi pakan dan perawatan untuk anabul Anda.",
-      socials: [
-        { platform: "instagram", label: "Instagram", handle: "@faris.sekeloa", url: "" },
-        { platform: "tiktok", label: "TikTok", handle: "@faris.sekeloa", url: "" }
-      ]
+      quote: "Melayani sepenuh hati.",
+      bio: "Memimpin operasional harian di Ardy Petshop Sekeloa dengan dedikasi penuh untuk memastikan setiap pemilik hewan mendapatkan rekomendasi pakan dan perawatan terbaik bagi sahabat berbulunya.",
+      socials: []
     },
     {
       id: "taufik",
       name: "Taufik Al Bukkari",
       nickname: "Taufik",
       initials: "TA",
+      photo: "",
       roleType: "manager",
       roleLabel: "Kepala Toko",
       branch: "Teka Petshop",
       tone: "mint",
-      bio: "Kepala toko Teka Petshop yang fokus memastikan stok selalu terjaga dan pelayanan berjalan hangat serta informatif.",
-      socials: [
-        { platform: "instagram", label: "Instagram", handle: "@taufik.teka", url: "" },
-        { platform: "tiktok", label: "TikTok", handle: "@taufik.teka", url: "" }
-      ]
+      quote: "Tulus dalam karya.",
+      bio: "Menjaga ketersediaan produk pilihan serta menghadirkan suasana belanja yang hangat, rapi, dan informatif di Teka Petshop demi kenyamanan setiap pengunjung dan anabul kesayangannya.",
+      socials: []
     },
     {
       id: "ikmal",
       name: "Ikmal",
       nickname: "Ikmal",
       initials: "IK",
+      photo: "",
       roleType: "manager",
       roleLabel: "Kepala Toko",
       branch: "Ardy Petshop Cigadung",
       tone: "sky",
-      bio: "Mengelola cabang Ardy Petshop Cigadung dengan senang hati menyambut setiap pengunjung dan hewan kesayangannya.",
-      socials: [
-        { platform: "instagram", label: "Instagram", handle: "@ikmal.cigadung", url: "" },
-        { platform: "tiktok", label: "TikTok", handle: "@ikmal.cigadung", url: "" }
-      ]
+      quote: "Hangat, sigap, terpercaya.",
+      bio: "Mengelola cabang Ardy Petshop Cigadung dengan keramahan dan ketelitian, siap mendampingi kebutuhan nutrisi harian maupun perlengkapan terbaik bagi hewan peliharaan Anda.",
+      socials: []
     },
 
     // --- CREW ROTASI LINTAS CABANG (8) ---
+    {
+      id: "yusup",
+      name: "Yusup Abdul Rahman",
+      nickname: "Yusup",
+      initials: "YA",
+      photo: "",
+      roleType: "crew",
+      roleLabel: "Crew Rotasi",
+      branch: "Sekeloa • Teka • Cigadung",
+      tone: "butter",
+      quote: "Langkah tenang, pasti.",
+      bio: "Anggota crew rotasi yang siap melayani pertanyaan seputar produk dan stok di Sekeloa, Teka, maupun Cigadung. Yuk saling sapa lewat Instagram!",
+      socials: [
+        { platform: "instagram", label: "Instagram", handle: "@yusuprahmn", url: "https://www.instagram.com/yusuprahmn/" }
+      ]
+    },
     {
       id: "ai",
       name: "Ai Sinta Nurlaelasari",
       nickname: "Ai",
       initials: "AS",
+      photo: "",
       roleType: "crew",
       roleLabel: "Crew Rotasi",
       branch: "Sekeloa • Teka • Cigadung",
       tone: "peach",
-      bio: "Bagian dari tim crew rotasi lintas tiga cabang Ardy Petshop. Yuk saling sapa dan berkenalan lewat TikTok!",
+      quote: "Sederhana namun bermakna.",
+      bio: "Bagian dari tim crew rotasi lintas tiga cabang Ardy Petshop. Yuk saling sapa dan berkenalan lewat Instagram!",
       socials: [
-        { platform: "tiktok", label: "TikTok", handle: "@isi_tiktok_ai", url: "" }
+        { platform: "instagram", label: "Instagram", handle: "@wheressisi", url: "https://www.instagram.com/wheressisi/" }
       ]
     },
     {
@@ -259,41 +267,31 @@ window.ARDY_DATA = {
       name: "Aan Marwati",
       nickname: "Aan",
       initials: "AM",
+      photo: "",
       roleType: "crew",
       roleLabel: "Crew Rotasi",
       branch: "Sekeloa • Teka • Cigadung",
       tone: "mint",
+      quote: "Senyum membawa hangat.",
       bio: "Siap membantu memilihkan pakan dan perlengkapan harian anabul di cabang mana pun saat jadwal rotasi. Sapa via Instagram ya!",
       socials: [
-        { platform: "instagram", label: "Instagram", handle: "@isi_ig_aan", url: "" }
+        { platform: "instagram", label: "Instagram", handle: "@wawak_169", url: "https://www.instagram.com/wawak_169/" }
       ]
     },
     {
-      id: "aris",
-      name: "Aris Sopiyan",
-      nickname: "Aris",
-      initials: "AR",
+      id: "wina",
+      name: "Wina Andila",
+      nickname: "Wina",
+      initials: "WA",
+      photo: "",
       roleType: "crew",
       roleLabel: "Crew Rotasi",
       branch: "Sekeloa • Teka • Cigadung",
-      tone: "sky",
-      bio: "Bertugas secara rotasi di ketiga cabang untuk memastikan pengalaman belanja kebutuhan hewan Anda tetap nyaman.",
+      tone: "mint",
+      quote: "Anggun dalam kesederhanaan.",
+      bio: "Crew rotasi Ardy Petshop yang siap membantu kebutuhan anabul Anda. Yuk mampir dan kenalan lewat Instagram!",
       socials: [
-        { platform: "instagram", label: "Instagram", handle: "@isi_ig_aris", url: "" }
-      ]
-    },
-    {
-      id: "yusuf",
-      name: "Yusuf Abdul Rahman",
-      nickname: "Yusuf",
-      initials: "YA",
-      roleType: "crew",
-      roleLabel: "Crew Rotasi",
-      branch: "Sekeloa • Teka • Cigadung",
-      tone: "butter",
-      bio: "Anggota crew rotasi yang siap melayani pertanyaan seputar produk dan stok di Sekeloa, Teka, maupun Cigadung.",
-      socials: [
-        { platform: "instagram", label: "Instagram", handle: "@isi_ig_yusuf", url: "" }
+        { platform: "instagram", label: "Instagram", handle: "@winaandila", url: "https://www.instagram.com/winaandila/" }
       ]
     },
     {
@@ -301,27 +299,31 @@ window.ARDY_DATA = {
       name: "Nurhakiki",
       nickname: "Nurhakiki",
       initials: "NH",
+      photo: "",
       roleType: "crew",
       roleLabel: "Crew Rotasi",
       branch: "Sekeloa • Teka • Cigadung",
       tone: "peach",
+      quote: "Tenang, tulus, bersahaja.",
       bio: "Selalu senang menyambut para pemilik hewan di tiga cabang Ardy Petshop. Jangan ragu menyapa melalui Instagram!",
       socials: [
-        { platform: "instagram", label: "Instagram", handle: "@isi_ig_nurhakiki", url: "" }
+        { platform: "instagram", label: "Instagram", handle: "@___someone18___", url: "https://www.instagram.com/___someone18___/" }
       ]
     },
     {
-      id: "wina",
-      name: "Wina Andilla",
-      nickname: "Wina",
-      initials: "WA",
+      id: "aris",
+      name: "Aris Sopiyan",
+      nickname: "Aris",
+      initials: "AR",
+      photo: "",
       roleType: "crew",
       roleLabel: "Crew Rotasi",
       branch: "Sekeloa • Teka • Cigadung",
-      tone: "mint",
-      bio: "Crew rotasi Ardy Petshop yang siap membantu kebutuhan anabul Anda. Yuk mampir dan kenalan lewat TikTok!",
+      tone: "sky",
+      quote: "Tetap rendah hati.",
+      bio: "Bertugas secara rotasi di ketiga cabang untuk memastikan pengalaman belanja kebutuhan hewan Anda tetap nyaman. Kenalan via Instagram yuk!",
       socials: [
-        { platform: "tiktok", label: "TikTok", handle: "@isi_tiktok_wina", url: "" }
+        { platform: "instagram", label: "Instagram", handle: "@not.baddddd1", url: "https://www.instagram.com/not.baddddd1/" }
       ]
     },
     {
@@ -329,13 +331,15 @@ window.ARDY_DATA = {
       name: "Saputri Oktaviani Hermansyah",
       nickname: "Saputri",
       initials: "SO",
+      photo: "",
       roleType: "crew",
       roleLabel: "Crew Rotasi",
       branch: "Sekeloa • Teka • Cigadung",
       tone: "butter",
+      quote: "Ceria setiap langkah.",
       bio: "Bertugas lintas cabang dengan layanan ramah dan sigap. Mari berteman dan saling sapa melalui TikTok!",
       socials: [
-        { platform: "tiktok", label: "TikTok", handle: "@isi_tiktok_saputri", url: "" }
+        { platform: "tiktok", label: "TikTok", handle: "@Putee", url: "https://www.tiktok.com/@Putee" }
       ]
     },
     {
@@ -343,13 +347,15 @@ window.ARDY_DATA = {
       name: "Budi Darmawan",
       nickname: "Budi",
       initials: "BD",
+      photo: "",
       roleType: "crew",
       roleLabel: "Crew Rotasi",
       branch: "Sekeloa • Teka • Cigadung",
       tone: "sky",
-      bio: "Siap membantu kebutuhan pakan, perawatan, dan aksesori anabul di tiga cabang. Yuk saling kenal lewat Twitter!",
+      quote: "Karya berbicara nyata.",
+      bio: "Siap membantu kebutuhan pakan, perawatan, dan aksesori anabul di tiga cabang. Yuk saling kenal dan lihat proyek lainnya lewat GitHub!",
       socials: [
-        { platform: "twitter", label: "Twitter", handle: "@isi_twitter_budi", url: "" }
+        { platform: "github", label: "GitHub", handle: "@zavrudzx", url: "https://github.com/zavrudzx" }
       ]
     }
   ]
