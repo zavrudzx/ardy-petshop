@@ -300,7 +300,7 @@
     if (state.employeeFilter === "all" || state.employeeFilter === "crew") {
       html += `
         <div>
-          <div class="emp-group-label">Crew Rotasi (Lintas Cabang)</div>
+          <div class="emp-group-label">Tim Crew</div>
           <div class="crew-grid">${crew.map(buildEmployeeCard).join("")}</div>
         </div>
       `;
