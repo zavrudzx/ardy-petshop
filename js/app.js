@@ -65,6 +65,7 @@
     if (platform === "instagram") return ICONS.instagram;
     if (platform === "tiktok") return ICONS.tiktok;
     if (platform === "twitter") return ICONS.twitter;
+    if (platform === "github") return ICONS.github;
     return ICONS.external;
   }
 
@@ -72,6 +73,7 @@
     if (platform === "instagram") return "Instagram";
     if (platform === "tiktok") return "TikTok";
     if (platform === "twitter") return "Twitter";
+    if (platform === "github") return "GitHub";
     return "Media Sosial";
   }
 
@@ -223,6 +225,17 @@
   }
 
   /* ---------- Karyawan ---------- */
+  function hasPhoto(emp) {
+    return typeof emp.photo === "string" && emp.photo.trim().length > 0;
+  }
+
+  function renderAvatarContent(emp) {
+    if (hasPhoto(emp)) {
+      return `<img src="${escapeHtml(emp.photo)}" alt="Foto ${escapeHtml(emp.name)}" class="avatar-photo" loading="lazy" />`;
+    }
+    return `<span>${escapeHtml(emp.initials)}</span>`;
+  }
+
   function buildSocialButton(emp, social, compact) {
     const pName = getSocialLabel(social.platform);
     const hasUrl = isRealUrl(social.url);
@@ -241,21 +254,30 @@
 
   function buildEmployeeCard(emp) {
     const isManager = emp.roleType === "manager";
-    const compactIcons = isManager && emp.socials.length > 1;
-    const socialsHtml = emp.socials.map((s) => buildSocialButton(emp, s, compactIcons)).join("");
+    const socials = Array.isArray(emp.socials) ? emp.socials : [];
+    const compactIcons = isManager && socials.length > 1;
+    const socialsHtml = socials.map((s) => buildSocialButton(emp, s, compactIcons)).join("");
+    const quoteHtml = emp.quote
+      ? `<p class="emp-quote" title="${escapeHtml(emp.quote)}">&ldquo;${escapeHtml(emp.quote)}&rdquo;</p>`
+      : "";
+
+    const rightActionHtml = isManager || socials.length === 0
+      ? `<span class="bio-hint">Lihat bio &rarr;</span>`
+      : `<div class="social-row">${socialsHtml}</div>`;
 
     return `
       <article class="emp-card ${isManager ? "is-manager" : ""}" data-employee-id="${escapeHtml(emp.id)}" tabindex="0" role="button" aria-label="Lihat profil ${escapeHtml(emp.name)}">
         <div class="emp-top">
-          <div class="avatar tone-${escapeHtml(emp.tone)}" aria-hidden="true">${escapeHtml(emp.initials)}</div>
+          <div class="avatar tone-${escapeHtml(emp.tone)} ${hasPhoto(emp) ? "has-photo" : ""}" aria-hidden="true">${renderAvatarContent(emp)}</div>
           <div class="emp-meta">
             <h3 class="emp-name" title="${escapeHtml(emp.name)}">${escapeHtml(emp.name)}</h3>
             <p class="emp-branch" title="${escapeHtml(emp.branch)}">${escapeHtml(emp.branch)}</p>
           </div>
         </div>
+        ${quoteHtml}
         <div class="emp-bottom">
           <span class="role-badge ${isManager ? "role-manager" : "role-crew"}">${escapeHtml(emp.roleLabel)}</span>
-          <div class="social-row">${socialsHtml}</div>
+          ${rightActionHtml}
         </div>
       </article>
     `;
@@ -291,8 +313,37 @@
     const emp = DATA.employees.find((e) => e.id === empId);
     if (!emp) return;
     const isManager = emp.roleType === "manager";
+    const socials = Array.isArray(emp.socials) ? emp.socials : [];
+    const quoteBanner = emp.quote
+      ? `<div class="modal-quote">&ldquo;${escapeHtml(emp.quote)}&rdquo;</div>`
+      : "";
 
-    const socialItems = emp.socials.map((s) => {
+    if (isManager || socials.length === 0) {
+      els.modalBody.innerHTML = `
+        <div class="modal-manager-hero">
+          <div class="modal-photo-frame tone-${escapeHtml(emp.tone)} ${hasPhoto(emp) ? "has-photo" : ""}">
+            ${renderAvatarContent(emp)}
+          </div>
+          <h3 class="modal-title" id="modal-title">${escapeHtml(emp.name)}</h3>
+          <p class="modal-sub">${escapeHtml(emp.branch)}</p>
+          <div class="modal-badges">
+            <span class="role-badge role-manager">${escapeHtml(emp.roleLabel)}</span>
+          </div>
+          ${quoteBanner}
+        </div>
+        <div class="modal-bio-card">
+          <h4>Tentang Kepala Toko</h4>
+          <p class="modal-bio-text">${escapeHtml(emp.bio)}</p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="modal-close-secondary">Tutup</button>
+        </div>
+      `;
+      openModal();
+      return;
+    }
+
+    const socialItems = socials.map((s) => {
       const pName = getSocialLabel(s.platform);
       const hasUrl = isRealUrl(s.url);
       if (hasUrl) {
@@ -311,19 +362,20 @@
       `;
     }).join("");
 
-    const hasPendingLink = emp.socials.some((s) => !isRealUrl(s.url));
+    const hasPendingLink = socials.some((s) => !isRealUrl(s.url));
 
     els.modalBody.innerHTML = `
       <div class="modal-header">
-        <div class="modal-avatar tone-${escapeHtml(emp.tone)}">${escapeHtml(emp.initials)}</div>
+        <div class="modal-avatar tone-${escapeHtml(emp.tone)} ${hasPhoto(emp) ? "has-photo" : ""}">${renderAvatarContent(emp)}</div>
         <div>
           <h3 class="modal-title" id="modal-title">${escapeHtml(emp.name)}</h3>
           <p class="modal-sub">${escapeHtml(emp.branch)}</p>
           <div class="modal-badges">
-            <span class="role-badge ${isManager ? "role-manager" : "role-crew"}">${escapeHtml(emp.roleLabel)}</span>
+            <span class="role-badge role-crew">${escapeHtml(emp.roleLabel)}</span>
           </div>
         </div>
       </div>
+      ${quoteBanner}
       <p class="modal-text">${escapeHtml(emp.bio)}</p>
       <div class="modal-social-box">
         <h4>Yuk Saling Berkenalan</h4>
