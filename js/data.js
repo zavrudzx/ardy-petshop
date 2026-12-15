@@ -7,7 +7,14 @@
       - Ubah `url` ke alamat profil asli (contoh: "https://www.tiktok.com/@ai.sinta")
       - Selama `url` masih kosong (""), tombol akan menampilkan
         pemberitahuan ramah agar tidak mengarah ke akun orang lain.
-   2. Ganti alamat, nomor WhatsApp, dan tautan Maps cabang
+   2. Foto karyawan sudah terhubung otomatis ke folder `assets/`:
+      - Kepala Toko: assets/faris.jpeg, assets/taufik.jpeg, assets/ikmal.jpeg
+      - Crew: assets/yusup.jpeg, assets/ai.jpeg, assets/aan.jpeg,
+        assets/wina.jpeg, assets/nurhakiki.jpeg, assets/aris.jpeg,
+        assets/saputri.jpeg, assets/budi.jpeg
+      - Jika file foto belum diunggah ke folder `assets/`, tampilan
+        otomatis menampilkan inisial nama tanpa gambar rusak.
+   3. Ganti alamat, nomor WhatsApp, dan tautan Maps cabang
       pada bagian `branches`.
    ========================================================= */
 window.ARDY_DATA = {
@@ -190,7 +197,7 @@ window.ARDY_DATA = {
       name: "Faris",
       nickname: "Faris",
       initials: "FA",
-      photo: "",
+      photo: "assets/faris.jpeg",
       roleType: "manager",
       roleLabel: "Kepala Toko",
       branch: "Ardy Petshop Sekeloa",
@@ -204,7 +211,7 @@ window.ARDY_DATA = {
       name: "Taufik Al Bukkari",
       nickname: "Taufik",
       initials: "TA",
-      photo: "",
+      photo: "assets/taufik.jpeg",
       roleType: "manager",
       roleLabel: "Kepala Toko",
       branch: "Teka Petshop",
@@ -234,7 +241,7 @@ window.ARDY_DATA = {
       name: "Yusup Abdul Rahman",
       nickname: "Yusup",
       initials: "YA",
-      photo: "",
+      photo: "assets/yusup.jpeg",
       roleType: "crew",
       roleLabel: "Crew",
       branch: "Sahabat Anabul",
@@ -250,7 +257,7 @@ window.ARDY_DATA = {
       name: "Ai Sinta Nurlaelasari",
       nickname: "Ai",
       initials: "AS",
-      photo: "",
+      photo: "assets/ai.jpeg",
       roleType: "crew",
       roleLabel: "Crew",
       branch: "Sahabat Anabul",
@@ -266,7 +273,7 @@ window.ARDY_DATA = {
       name: "Aan Marwati",
       nickname: "Aan",
       initials: "AM",
-      photo: "",
+      photo: "assets/aan.jpeg",
       roleType: "crew",
       roleLabel: "Crew",
       branch: "Sahabat Anabul",
@@ -282,7 +289,7 @@ window.ARDY_DATA = {
       name: "Wina Andila",
       nickname: "Wina",
       initials: "WA",
-      photo: "",
+      photo: "assets/wina.jpeg",
       roleType: "crew",
       roleLabel: "Crew",
       branch: "Sahabat Anabul",
@@ -314,7 +321,7 @@ window.ARDY_DATA = {
       name: "Aris Sopiyan",
       nickname: "Aris",
       initials: "AR",
-      photo: "",
+      photo: "assets/aris.jpeg",
       roleType: "crew",
       roleLabel: "Crew",
       branch: "Sahabat Anabul",
@@ -330,7 +337,7 @@ window.ARDY_DATA = {
       name: "Saputri Oktaviani Hermansyah",
       nickname: "Saputri",
       initials: "SO",
-      photo: "",
+      photo: "assets/saputri.jpeg",
       roleType: "crew",
       roleLabel: "Crew",
       branch: "Sahabat Anabul",
@@ -346,7 +353,7 @@ window.ARDY_DATA = {
       name: "Budi Darmawan",
       nickname: "Budi",
       initials: "BD",
-      photo: "",
+      photo: "assets/budi.jpeg",
       roleType: "crew",
       roleLabel: "Crew",
       branch: "Sahabat Anabul",
