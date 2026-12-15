@@ -396,11 +396,11 @@
       const hasMaps = isRealUrl(branch.mapsUrl);
 
       const waBtn = hasWa
-        ? `<a href="${escapeHtml(branch.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">${ICONS.phone}<span>WhatsApp</span></a>`
+        ? `<a href="${escapeHtml(branch.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"><span class="btn-icon">${ICONS.phone}</span><span>WhatsApp</span></a>`
         : `<button type="button" class="btn btn-primary btn-sm" data-branch-notice="Nomor WhatsApp ${escapeHtml(branch.name)} belum diisi. Perbarui di file js/data.js."><span class="btn-icon">${ICONS.phone}</span><span>WhatsApp</span></button>`;
 
       const mapsBtn = hasMaps
-        ? `<a href="${escapeHtml(branch.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">${ICONS.pin}<span>Buka Peta</span></a>`
+        ? `<a href="${escapeHtml(branch.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm"><span class="btn-icon">${ICONS.pin}</span><span>Buka Peta</span></a>`
         : `<button type="button" class="btn btn-secondary btn-sm" data-branch-notice="Tautan Google Maps ${escapeHtml(branch.name)} belum diisi. Perbarui di file js/data.js."><span class="btn-icon">${ICONS.pin}</span><span>Buka Peta</span></button>`;
 
       return `
