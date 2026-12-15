@@ -194,6 +194,34 @@ code {
   box-shadow: 0 4px 12px rgba(224, 107, 58, 0.28);
 }
 
+.nav-btn.is-coming-soon {
+  position: relative;
+  color: var(--text-muted);
+  opacity: 0.78;
+  cursor: default;
+  pointer-events: none;
+  user-select: none;
+}
+
+.nav-soon-tag {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1.5px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--butter-soft);
+  color: var(--butter-ink);
+  border: 1px solid rgba(138, 92, 20, 0.24);
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(45, 36, 30, 0.06);
+}
+
 .nav-icon {
   width: 16px;
   height: 16px;
@@ -1146,10 +1174,42 @@ code {
   font-size: clamp(1.6rem, 2.8vw, 2.35rem);
 }
 
+.about-story {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 15px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  border-left: 4px solid var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.story-year {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--peach-soft);
+  color: var(--peach-ink);
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-top: 1px;
+}
+
+.about-story p {
+  margin: 0;
+  font-size: clamp(0.84rem, 1.02vw, 0.93rem);
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
 .about-desc {
   margin: 0;
-  font-size: clamp(0.9rem, 1.12vw, 1rem);
-  line-height: 1.65;
+  font-size: clamp(0.86rem, 1.05vw, 0.96rem);
+  line-height: 1.58;
   color: var(--text-muted);
 }
 
@@ -1598,6 +1658,18 @@ code {
   .product-art { width: 44px; height: 44px; }
   .branch-card { padding: 14px; gap: 8px; }
   .section-sub { font-size: 0.8rem; }
+  .about-left { gap: 9px; }
+  .about-title { font-size: 1.52rem; }
+  .about-story { padding: 9px 12px; }
+  .about-story p, .about-desc { font-size: 0.81rem; line-height: 1.45; }
+  .value-card { padding: 11px; gap: 5px; }
+}
+
+@media (max-width: 1160px) and (min-width: 961px) {
+  .topbar { padding: 0 18px; gap: 10px; }
+  .brand-sub { display: none; }
+  .nav-btn { padding: 7px 11px; font-size: 0.8rem; gap: 5px; }
+  .topbar-status { padding: 6px 11px; font-size: 0.74rem; }
 }
 
 /* ---------- Responsivitas Tablet & Mobile ---------- */
@@ -1609,10 +1681,11 @@ code {
     height: var(--mobnav-h);
     flex: 0 0 var(--mobnav-h);
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     background: var(--bg-surface);
     border-top: 1px solid var(--border-warm);
     box-shadow: 0 -4px 16px rgba(45, 36, 30, 0.06);
+    overflow: visible;
     z-index: 30;
   }
 
@@ -1625,12 +1698,40 @@ code {
     align-items: center;
     justify-content: center;
     gap: 3px;
-    font-size: 0.68rem;
+    padding: 0 2px;
+    font-size: 0.62rem;
     font-weight: 700;
   }
 
   .mob-btn.is-active {
     color: var(--primary);
+  }
+
+  .mob-btn.is-coming-soon {
+    position: relative;
+    opacity: 0.78;
+    cursor: default;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .mob-soon-tag {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1px 4px;
+    border-radius: var(--radius-pill);
+    background: var(--butter-soft);
+    color: var(--butter-ink);
+    border: 1px solid rgba(138, 92, 20, 0.24);
+    font-size: 0.42rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(45, 36, 30, 0.07);
   }
 
   .mob-icon {
