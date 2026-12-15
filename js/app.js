@@ -231,7 +231,8 @@
 
   function renderAvatarContent(emp) {
     if (hasPhoto(emp)) {
-      return `<img src="${escapeHtml(emp.photo)}" alt="Foto ${escapeHtml(emp.name)}" class="avatar-photo" loading="lazy" onerror="this.parentElement.classList.remove('has-photo'); this.outerHTML='<span>${escapeHtml(emp.initials)}</span>';" />`;
+      const safeInitials = escapeHtml(emp.initials);
+      return `<img src="${escapeHtml(emp.photo)}" alt="Foto ${escapeHtml(emp.name)}" class="avatar-photo" loading="lazy" onerror="if(!this.dataset.triedJpg && /\.jpeg$/i.test(this.src)){this.dataset.triedJpg='1';this.src=this.src.replace(/\.jpeg$/i,'.jpg');return;}this.parentElement.classList.remove('has-photo');this.outerHTML='<span>${safeInitials}</span>';" />`;
     }
     return `<span>${escapeHtml(emp.initials)}</span>`;
   }
