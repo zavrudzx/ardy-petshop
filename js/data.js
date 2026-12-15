@@ -108,7 +108,7 @@ window.ARDY_DATA = {
       tone: "mint",
       icon: "petDog",
       badge: "Camilan Latihan",
-      summary: "Pakan basah lezat dan snack kunyah untuk menemani waktu latihan maupun perawatan gigi.",
+      summary: "Pakan basah lezat dan snack kunyah bergizi untuk variasi menu harian serta camilan latihan anjing.",
       details: "Membantu variasi menu harian sekaligus menjadi hadiah saat melatih anjing kesayangan Anda di rumah."
     },
     {
@@ -119,7 +119,7 @@ window.ARDY_DATA = {
       tone: "sky",
       icon: "petRabbit",
       badge: "Tinggi Serat",
-      summary: "Mendukung kesehatan pencernaan dan membantu perawatan gigi alami kelinci setiap hari.",
+      summary: "Kaya serat untuk mendukung kesehatan pencernaan dan menjaga nafsu makan kelinci setiap hari.",
       details: "Padukan dengan rumput hay kering serta air bersih yang selalu tersedia agar kelinci tetap aktif dan bugar."
     },
     {
@@ -129,7 +129,7 @@ window.ARDY_DATA = {
       categoryLabel: "Kelinci",
       tone: "sky",
       icon: "petRabbit",
-      badge: "Perawatan",
+      badge: "Nutrisi Alami",
       summary: "Serat alami beraroma segar serta suplemen pendukung nafsu makan dan vitalitas kelinci.",
       details: "Pilihan hay bersih rendah debu yang aman dikonsumsi setiap hari oleh kelinci muda maupun dewasa."
     },
@@ -146,13 +146,13 @@ window.ARDY_DATA = {
     },
     {
       id: "p8",
-      name: "Perawatan & Bedding Hamster",
+      name: "Bedding & Pasir Mandi Hamster",
       category: "hamster",
       categoryLabel: "Hamster",
       tone: "butter",
       icon: "petHamster",
-      badge: "Kebersihan",
-      summary: "Alas kandang nyaman, pasir mandi halus, serta kebutuhan kebersihan harian hamster.",
+      badge: "Perlengkapan",
+      summary: "Serbuk kayu alas kandang yang nyaman serta pasir mandi halus untuk kebutuhan harian hamster.",
       details: "Membantu menjaga kandang tetap kering, minim bau, dan hangat untuk tempat beristirahat hamster kesayangan."
     },
     {
@@ -168,13 +168,13 @@ window.ARDY_DATA = {
     },
     {
       id: "p10",
-      name: "Perlengkapan Makan & Grooming",
+      name: "Perlengkapan Makan & Harian",
       category: "aksesori",
       categoryLabel: "Aksesori",
       tone: "sky",
       icon: "petAccessory",
       badge: "Aksesori",
-      summary: "Mangkuk makan, botol minum, sisir bulu, kalung, hingga kebutuhan kandang harian.",
+      summary: "Mangkuk makan, botol minum, kalung, tempat pasir, hingga perlengkapan harian anabul.",
       details: "Tersedia berbagai ukuran yang mudah dibersihkan dan tahan lama untuk kucing, anjing, kelinci, maupun hamster."
     }
   ],
@@ -196,7 +196,7 @@ window.ARDY_DATA = {
       branch: "Ardy Petshop Sekeloa",
       tone: "peach",
       quote: "Melayani sepenuh hati.",
-      bio: "Memimpin operasional harian di Ardy Petshop Sekeloa dengan dedikasi penuh untuk memastikan setiap pemilik hewan mendapatkan rekomendasi pakan dan perawatan terbaik bagi sahabat berbulunya.",
+      bio: "Memimpin operasional harian di Ardy Petshop Sekeloa dengan dedikasi penuh untuk memastikan setiap pemilik hewan mendapatkan rekomendasi pakan dan nutrisi terbaik bagi sahabat berbulunya.",
       socials: []
     },
     {
@@ -352,7 +352,7 @@ window.ARDY_DATA = {
       branch: "Sahabat Anabul",
       tone: "sky",
       quote: "Karya berbicara nyata.",
-      bio: "Siap membantu kebutuhan pakan, perawatan, dan aksesori anabul di tiga cabang. Yuk saling kenal dan lihat proyek lainnya lewat GitHub!",
+      bio: "Siap membantu memilihkan pakan, camilan, dan aksesori terbaik untuk anabul Anda. Yuk saling kenal dan lihat proyek lainnya lewat GitHub!",
       socials: [
         { platform: "github", label: "GitHub", handle: "@zavrudzx", url: "https://github.com/zavrudzx" }
       ]
