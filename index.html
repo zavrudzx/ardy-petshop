@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,6 +16,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ardy-petshop-theme");
+        var theme = (saved === "dark" || saved === "light")
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute("content", theme === "dark" ? "#15110f" : "#e06b3a");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -62,9 +77,16 @@
         </button>
       </nav>
 
-      <div class="topbar-status" id="store-status-pill" aria-live="polite">
-        <span class="status-dot"></span>
-        <span class="status-label">Buka &bull; 08.00–21.00</span>
+      <div class="topbar-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Aktifkan mode gelap" aria-pressed="false" title="Ganti mode terang / gelap">
+          <span class="theme-toggle-icon" id="theme-toggle-icon" data-icon="moon"></span>
+          <span class="theme-toggle-label" id="theme-toggle-label">Gelap</span>
+        </button>
+
+        <div class="topbar-status" id="store-status-pill" aria-live="polite">
+          <span class="status-dot"></span>
+          <span class="status-label">Buka &bull; 08.00–21.00</span>
+        </div>
       </div>
     </header>
 
