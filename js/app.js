@@ -231,7 +231,7 @@
 
   function renderAvatarContent(emp) {
     if (hasPhoto(emp)) {
-      return `<img src="${escapeHtml(emp.photo)}" alt="Foto ${escapeHtml(emp.name)}" class="avatar-photo" loading="lazy" />`;
+      return `<img src="${escapeHtml(emp.photo)}" alt="Foto ${escapeHtml(emp.name)}" class="avatar-photo" loading="lazy" onerror="this.parentElement.classList.remove('has-photo'); this.outerHTML='<span>${escapeHtml(emp.initials)}</span>';" />`;
     }
     return `<span>${escapeHtml(emp.initials)}</span>`;
   }
