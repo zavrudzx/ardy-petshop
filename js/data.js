@@ -186,6 +186,144 @@ window.ARDY_DATA = {
     }
   ],
 
+  blogCategories: [
+    { id: "all", label: "Semua" },
+    { id: "kucing", label: "Kucing" },
+    { id: "anjing", label: "Anjing" },
+    { id: "kelinci", label: "Kelinci" },
+    { id: "hamster", label: "Hamster" },
+    { id: "perawatan", label: "Perawatan" }
+  ],
+
+  blogPosts: [
+    {
+      id: "b1",
+      title: "Panduan Memilih Dry Food & Wet Food Sesuai Usia Kucing",
+      category: "kucing",
+      categoryLabel: "Kucing",
+      tone: "peach",
+      icon: "petCat",
+      readTime: "4 mnt baca",
+      date: "12 Des 2026",
+      author: "Tim Ardy Petshop",
+      excerpt: "Kebutuhan nutrisi kitten, kucing dewasa, dan senior berbeda jauh. Simak cara memadukan dry food dan wet food agar bulu tetap lebat dan saluran kemih terjaga.",
+      paragraphs: [
+        "Memilih pakan kucing tidak cukup hanya melihat rasa yang disukai anabul. Pada fase kitten (usia di bawah 12 bulan), kucing membutuhkan kadar protein dan lemak lebih tinggi untuk mendukung pertumbuhan tulang, otot, serta perkembangan otak.",
+        "Memasuki usia dewasa, fokus nutrisi bergeser ke menjaga berat badan ideal, kesehatan pencernaan, dan mencegah masalah saluran kemih. Mengombinasikan dry food sebagai pakan utama dengan wet food beberapa kali seminggu membantu menambah asupan cairan harian kucing yang cenderung jarang minum."
+      ],
+      tips: [
+        "Periksa urutan bahan pertama pada kemasan—pastikan sumber protein hewani berada di urutan teratas.",
+        "Lakukan transisi merek pakan secara bertahap selama 5–7 hari agar pencernaan kucing tidak kaget.",
+        "Selalu sediakan mangkuk air bersih terpisah dari mangkuk makanan untuk mendorong kebiasaan minum."
+      ]
+    },
+    {
+      id: "b2",
+      title: "Cara Aman Transisi Pakan Baru pada Anjing Tanpa Gangguan Perut",
+      category: "anjing",
+      categoryLabel: "Anjing",
+      tone: "mint",
+      icon: "petDog",
+      readTime: "3 mnt baca",
+      date: "8 Des 2026",
+      author: "Tim Ardy Petshop",
+      excerpt: "Mengganti merek dog food secara mendadak sering memicu feses lembek atau hilang nafsu makan. Terapkan pola campuran 7 hari berikut agar anjing nyaman beradaptasi.",
+      paragraphs: [
+        "Sistem pencernaan anjing memiliki keseimbangan mikroflora yang terbiasa dengan komposisi pakan tertentu. Ketika pakan diganti langsung 100% dalam satu waktu, saluran cerna membutuhkan waktu penyesuaian sehingga rentan mengalami kembung atau feses lembek.",
+        "Metode paling aman adalah mencampur pakan lama dan pakan baru secara bertahap selama satu minggu penuh sambil memantau nafsu makan, energi, dan kondisi kotoran anjing setiap hari."
+      ],
+      tips: [
+        "Hari 1–2: Campurkan 75% pakan lama dengan 25% pakan baru.",
+        "Hari 3–4: Seimbangkan porsi menjadi 50% pakan lama dan 50% pakan baru.",
+        "Hari 5–6: Tingkatkan menjadi 25% pakan lama dan 75% pakan baru sebelum beralih penuh di hari ke-7."
+      ]
+    },
+    {
+      id: "b3",
+      title: "Mengapa Rumput Hay Wajib Tersedia Setiap Hari untuk Kelinci?",
+      category: "kelinci",
+      categoryLabel: "Kelinci",
+      tone: "sky",
+      icon: "petRabbit",
+      readTime: "4 mnt baca",
+      date: "3 Des 2026",
+      author: "Tim Ardy Petshop",
+      excerpt: "Lebih dari 70% menu harian kelinci idealnya berasal dari serat alami. Ketahui peran vital rumput hay dalam menjaga pencernaan dan mengikis gigi yang terus tumbuh.",
+      paragraphs: [
+        "Banyak pemilik pemula mengira pakan utama kelinci cukup berupa pelet atau sayuran segar. Padahal, saluran pencernaan kelinci dirancang untuk mencerna serat kasar dalam jumlah besar secara terus-menerus guna mencegah gangguan stasis pencernaan.",
+        "Selain itu, gigi kelinci terus tumbuh sepanjang hidupnya. Gerakan mengunyah serat panjang pada rumput hay seperti Timothy Hay membantu mengikis permukaan gigi secara alami sehingga terhindar dari masalah gigi terlalu panjang."
+      ],
+      tips: [
+        "Sediakan rumput hay tanpa batas (unlimited) di rak makan kelinci setiap hari.",
+        "Gunakan pelet kelinci sebagai pelengkap nutrisi sesuai takaran berat badan, bukan pengganti hay.",
+        "Pilih hay berwarna hijau segar, kering, dan minim serbuk debu agar aman bagi pernapasan."
+      ]
+    },
+    {
+      id: "b4",
+      title: "Memilih Pasir Mandi & Serbuk Alas yang Aman untuk Hamster",
+      category: "hamster",
+      categoryLabel: "Hamster",
+      tone: "butter",
+      icon: "petHamster",
+      readTime: "3 mnt baca",
+      date: "27 Nov 2026",
+      author: "Tim Ardy Petshop",
+      excerpt: "Hamster tidak boleh dimandikan dengan air. Pelajari cara memilih pasir mandi bebas debu dan bedding yang nyaman agar bulu bersih dan pernapasan tetap sehat.",
+      paragraphs: [
+        "Berbeda dengan kucing atau anjing, hamster membersihkan minyak berlebih dan kotoran di bulunya dengan cara berguling di atas pasir mandi khusus (bathing sand). Memandikan hamster dengan air justru berisiko membuat tubuhnya kedinginan dan stres.",
+        "Untuk alas kandang (bedding), pilih bahan yang mampu menyerap kelembapan dengan baik sekaligus empuk untuk digali karena hamster memiliki naluri alami membuat sarang."
+      ],
+      tips: [
+        "Gunakan pasir mandi khusus hamster berbutir halus dan bebas pewangi menyengat.",
+        "Hindari pasir kucing menggumpal karena berisiko tertelan dan menyumbat pencernaan hamster.",
+        "Ganti area bedding yang basah setiap 2–3 hari sekali agar kandang tetap kering dan tidak berbau."
+      ]
+    },
+    {
+      id: "b5",
+      title: "Tanda Anabul Kurang Minum dan Cara Meningkatkan Hidrasi Harian",
+      category: "perawatan",
+      categoryLabel: "Perawatan",
+      tone: "peach",
+      icon: "paw",
+      readTime: "4 mnt baca",
+      date: "20 Nov 2026",
+      author: "Tim Ardy Petshop",
+      excerpt: "Kurang asupan cairan sering tidak disadari hingga anabul tampak lesu. Kenali sinyal awal dehidrasi ringan serta trik sederhana agar hewan peliharaan lebih rajin minum.",
+      paragraphs: [
+        "Air berperan penting dalam mengatur suhu tubuh, melancarkan sirkulasi nutrisi, dan menjaga fungsi ginjal hewan peliharaan. Pada kucing dan anjing yang dominan mengonsumsi dry food, kebutuhan air minum harian menjadi jauh lebih krusial.",
+        "Posisi wadah minum yang terlalu dekat dengan kotak pasir atau mangkuk pakan sering kali membuat kucing enggan menyentuh airnya."
+      ],
+      tips: [
+        "Tempatkan beberapa mangkuk air bersih di sudut berbeda yang tenang dan jauh dari litter box.",
+        "Ganti air minum minimal dua kali sehari agar tetap segar dan bebas remah makanan.",
+        "Tambahkan wet food atau sedikit air hangat ke dry food saat cuaca panas atau nafsu minum menurun."
+      ]
+    },
+    {
+      id: "b6",
+      title: "Checklist Perlengkapan Wajib Sebelum Membawa Pulang Anabul Baru",
+      category: "perawatan",
+      categoryLabel: "Perawatan",
+      tone: "mint",
+      icon: "paw",
+      readTime: "5 mnt baca",
+      date: "14 Nov 2026",
+      author: "Tim Ardy Petshop",
+      excerpt: "Menyambut anggota keluarga berbulu membutuhkan persiapan ruang dan perlengkapan dasar agar masa adaptasi hari pertama berjalan tenang dan menyenangkan.",
+      paragraphs: [
+        "Hari pertama di lingkungan baru sering kali membuat kucing, anjing, kelinci, maupun hamster merasa waspada. Menyiapkan seluruh perlengkapan sebelum anabul tiba membantu mereka segera mengenali area aman miliknya sendiri.",
+        "Pastikan pakan yang disiapkan pada minggu pertama sama dengan pakan yang biasa dikonsumsi sebelumnya sebelum perlahan disesuaikan dengan kebutuhan nutrisinya."
+      ],
+      tips: [
+        "Siapkan wadah makan dan minum terpisah yang stabil dan mudah dibersihkan setiap hari.",
+        "Sediakan area istirahat yang hangat, tenang, serta terhindar dari paparan angin langsung.",
+        "Lengkapi mainan interaktif sederhana untuk membantu menyalurkan energi dan mengurangi stres adaptasi."
+      ]
+    }
+  ],
+
   /* Daftar lengkap 11 karyawan Ardy Petshop
      - Kepala Toko (3): Fokus pada foto & bio indah (tanpa media sosial)
      - Crew (8): Dilengkapi sapaan hangat, quotes singkat elegan, serta akun media sosial masing-masing
