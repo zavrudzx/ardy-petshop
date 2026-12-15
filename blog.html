@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog & Tips Anabul — Ardy Petshop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFF8F0;
+      --surface: #FFFFFF;
+      --surface-warm: #FFF1E2;
+      --primary: #e06b3a;
+      --primary-hover: #c95829;
+      --primary-soft: rgba(224, 107, 58, 0.12);
+      --text-main: #2d2019;
+      --text-muted: #6e5a4f;
+      --border: rgba(224, 107, 58, 0.22);
+      --shadow: 0 12px 30px -10px rgba(139, 68, 35, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 248, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .brand span { color: var(--primary); }
+
+    .nav-back {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-back:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Hero Section */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      color: var(--primary);
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.65rem, 4.5vw, 2.35rem);
+      line-height: 1.2;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Articles Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .cat-tag {
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .card h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.18rem;
+      line-height: 1.35;
+      margin-bottom: 0.6rem;
+      color: var(--text-main);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .read-more {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Reader Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 32, 25, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
+      place-items: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 680px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      border-radius: 26px;
+      border: 1.5px solid var(--border);
+      padding: 2rem 1.75rem;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    }
+
+    .close-btn {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .close-btn:hover { background: var(--primary); color: #fff; }
+
+    .modal-box h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.35rem, 4vw, 1.8rem);
+      line-height: 1.3;
+      margin: 0.75rem 0 0.5rem;
+    }
+
+    .modal-info {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .modal-body p {
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="/" class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#e06b3a" aria-hidden="true">
+          <path d="M12 13.5c-2.33 0-4.5 1.38-4.5 3.5 0 1.38 1.12 2.5 2.5 2.5.75 0 1.38-.33 2-.33s1.25.33 2 .33c1.38 0 2.5-1.12 2.5-2.5 0-2.12-2.17-3.5-4.5-3.5zm-5.5-2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm3.5 3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+        </svg>
+        Ardy <span>Petshop</span>
+      </a>
+      <a href="/" class="nav-back">← Beranda</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="hero-badge">Artikel & Edukasi Harian</span>
+      <h1>Catatan Sahabat Anabul</h1>
+      <p>Kumpulan tips perawatan, panduan pakan, dan info menarik seputar kucing, anjing, kelinci, dan hamster kesayanganmu.</p>
+    </section>
+
+    <div class="filters" id="filterBar">
+      <button class="filter-btn active" data-cat="Semua">Semua</button>
+      <button class="filter-btn" data-cat="Kucing">Kucing</button>
+      <button class="filter-btn" data-cat="Anjing">Anjing</button>
+      <button class="filter-btn" data-cat="Kelinci & Hamster">Kelinci & Hamster</button>
+      <button class="filter-btn" data-cat="Tips Perawatan">Tips Perawatan</button>
+    </div>
+
+    <div class="grid" id="articlesGrid">
+      <p style="text-align:center; grid-column: 1/-1; color: var(--text-muted);">Memuat artikel terbaru...</p>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true">
+    <article class="modal-box">
+      <button class="close-btn" id="closeModal" aria-label="Tutup artikel">×</button>
+      <span class="cat-tag" id="modalCat">Kategori</span>
+      <h2 id="modalTitle">Judul Artikel</h2>
+      <div class="modal-info" id="modalMeta">Tanggal • Waktu baca</div>
+      <div class="modal-body" id="modalBody"></div>
+    </article>
+  </div>
+
+  <footer>
+    happy terus bersama anabul-mu | Ardy Petshop
+  </footer>
+
+  <script>
+    let allArticles = [];
+    const grid = document.getElementById('articlesGrid');
+    const modal = document.getElementById('readerModal');
+
+    async function loadArticles() {
+      try {
+        const res = await fetch('./articles.json?v=' + Date.now());
+        allArticles = await res.json();
+        renderArticles('Semua');
+      } catch (err) {
+        grid.innerHTML = '<p style="text-align:center; grid-column:1/-1;">Gagal memuat artikel. Silakan muat ulang halaman.</p>';
+      }
+    }
+
+    function renderArticles(category) {
+      const filtered = category === 'Semua'
+        ? allArticles
+        : allArticles.filter(a => a.category.toLowerCase() === category.toLowerCase());
+
+      if (!filtered.length) {
+        grid.innerHTML = '<p style="text-align:center; grid-column:1/-1; color:var(--text-muted);">Belum ada artikel di kategori ini.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map((art, idx) => `
+        <div class="card" onclick="openArticle('${art.id}')">
+          <div>
+            <div class="card-meta">
+              <span class="cat-tag">${art.category}</span>
+              <span>${art.date} • ${art.readTime}</span>
+            </div>
+            <h2>${art.title}</h2>
+            <p>${art.excerpt}</p>
+          </div>
+          <span class="read-more">Baca selengkapnya →</span>
+        </div>
+      `).join('');
+    }
+
+    function openArticle(id) {
+      const art = allArticles.find(a => a.id === id);
+      if (!art) return;
+      document.getElementById('modalCat').textContent = art.category;
+      document.getElementById('modalTitle').textContent = art.title;
+      document.getElementById('modalMeta').textContent = `${art.date} • ${art.readTime} • Oleh Tim Ardy Petshop`;
+      document.getElementById('modalBody').innerHTML = art.content.map(p => `<p>${p}</p>`).join('');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    document.getElementById('closeModal').onclick = () => {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    };
+
+    modal.onclick = (e) => {
+      if (e.target === modal) document.getElementById('closeModal').click();
+    };
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderArticles(btn.dataset.cat);
+      };
+    });
+
+    loadArticles();
+  </script>
+</body>
+</html>
