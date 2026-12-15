@@ -24,7 +24,7 @@ window.ARDY_DATA = {
     closeHour: 21, // 21.00 WIB
     hoursText: "Setiap hari, 08.00–21.00 WIB",
     officialSocials: [
-      { platform: "instagram", label: "(@ardypetshop)", handle: "@ardypetshop", url: "https://www.instagram.com/ardypetshop/" }
+      { platform: "instagram", label: "@ardypetshop", handle: "@ardypetshop", url: "https://www.instagram.com/ardypetshop/" }
     ]
   },
 
