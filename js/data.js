@@ -182,7 +182,7 @@ window.ARDY_DATA = {
 
   /* Daftar lengkap 11 karyawan Ardy Petshop
      - Kepala Toko (3): Fokus pada foto & bio indah (tanpa media sosial)
-     - Crew Rotasi (8): Dilengkapi akun media sosial masing-masing & quotes singkat elegan
+     - Crew (8): Dilengkapi sapaan hangat, quotes singkat elegan, serta akun media sosial masing-masing
   */
   employees: [
     // --- KEPALA TOKO (3) ---
@@ -229,7 +229,7 @@ window.ARDY_DATA = {
       socials: []
     },
 
-    // --- CREW ROTASI LINTAS CABANG (8) ---
+    // --- CREW (8) ---
     {
       id: "yusup",
       name: "Yusup Abdul Rahman",
@@ -237,11 +237,11 @@ window.ARDY_DATA = {
       initials: "YA",
       photo: "",
       roleType: "crew",
-      roleLabel: "Crew Rotasi",
-      branch: "Sekeloa • Teka • Cigadung",
+      roleLabel: "Crew",
+      branch: "Sahabat Anabul",
       tone: "butter",
       quote: "Langkah tenang, pasti.",
-      bio: "Anggota crew rotasi yang siap melayani pertanyaan seputar produk dan stok di Sekeloa, Teka, maupun Cigadung. Yuk saling sapa lewat Instagram!",
+      bio: "Siap melayani pertanyaan seputar pilihan pakan dan kebutuhan anabul kesayangan Anda dengan ramah. Yuk saling sapa lewat Instagram!",
       socials: [
         { platform: "instagram", label: "Instagram", handle: "@yusuprahmn", url: "https://www.instagram.com/yusuprahmn/" }
       ]
@@ -253,11 +253,11 @@ window.ARDY_DATA = {
       initials: "AS",
       photo: "",
       roleType: "crew",
-      roleLabel: "Crew Rotasi",
-      branch: "Sekeloa • Teka • Cigadung",
+      roleLabel: "Crew",
+      branch: "Sahabat Anabul",
       tone: "peach",
       quote: "Sederhana namun bermakna.",
-      bio: "Bagian dari tim crew rotasi lintas tiga cabang Ardy Petshop. Yuk saling sapa dan berkenalan lewat Instagram!",
+      bio: "Bagian dari tim crew Ardy Petshop yang siap membantu kebutuhan hewan kesayangan Anda. Yuk saling sapa dan berkenalan lewat Instagram!",
       socials: [
         { platform: "instagram", label: "Instagram", handle: "@wheressisi", url: "https://www.instagram.com/wheressisi/" }
       ]
@@ -269,11 +269,11 @@ window.ARDY_DATA = {
       initials: "AM",
       photo: "",
       roleType: "crew",
-      roleLabel: "Crew Rotasi",
-      branch: "Sekeloa • Teka • Cigadung",
+      roleLabel: "Crew",
+      branch: "Sahabat Anabul",
       tone: "mint",
       quote: "Senyum membawa hangat.",
-      bio: "Siap membantu memilihkan pakan dan perlengkapan harian anabul di cabang mana pun saat jadwal rotasi. Sapa via Instagram ya!",
+      bio: "Siap membantu memilihkan pakan dan perlengkapan harian anabul dengan sepenuh hati. Sapa via Instagram ya!",
       socials: [
         { platform: "instagram", label: "Instagram", handle: "@wawak_169", url: "https://www.instagram.com/wawak_169/" }
       ]
@@ -285,11 +285,11 @@ window.ARDY_DATA = {
       initials: "WA",
       photo: "",
       roleType: "crew",
-      roleLabel: "Crew Rotasi",
-      branch: "Sekeloa • Teka • Cigadung",
+      roleLabel: "Crew",
+      branch: "Sahabat Anabul",
       tone: "mint",
       quote: "Anggun dalam kesederhanaan.",
-      bio: "Crew rotasi Ardy Petshop yang siap membantu kebutuhan anabul Anda. Yuk mampir dan kenalan lewat Instagram!",
+      bio: "Tim crew Ardy Petshop yang siap menemani dan membantu kebutuhan anabul Anda. Yuk mampir dan kenalan lewat Instagram!",
       socials: [
         { platform: "instagram", label: "Instagram", handle: "@winaandila", url: "https://www.instagram.com/winaandila/" }
       ]
@@ -301,11 +301,11 @@ window.ARDY_DATA = {
       initials: "NH",
       photo: "",
       roleType: "crew",
-      roleLabel: "Crew Rotasi",
-      branch: "Sekeloa • Teka • Cigadung",
+      roleLabel: "Crew",
+      branch: "Sahabat Anabul",
       tone: "peach",
       quote: "Tenang, tulus, bersahaja.",
-      bio: "Selalu senang menyambut para pemilik hewan di tiga cabang Ardy Petshop. Jangan ragu menyapa melalui Instagram!",
+      bio: "Selalu senang menyambut para pemilik hewan yang datang berkunjung ke Ardy Petshop. Jangan ragu menyapa melalui Instagram!",
       socials: [
         { platform: "instagram", label: "Instagram", handle: "@___someone18___", url: "https://www.instagram.com/___someone18___/" }
       ]
@@ -317,11 +317,11 @@ window.ARDY_DATA = {
       initials: "AR",
       photo: "",
       roleType: "crew",
-      roleLabel: "Crew Rotasi",
-      branch: "Sekeloa • Teka • Cigadung",
+      roleLabel: "Crew",
+      branch: "Sahabat Anabul",
       tone: "sky",
       quote: "Tetap rendah hati.",
-      bio: "Bertugas secara rotasi di ketiga cabang untuk memastikan pengalaman belanja kebutuhan hewan Anda tetap nyaman. Kenalan via Instagram yuk!",
+      bio: "Siap membantu memastikan pengalaman belanja kebutuhan hewan peliharaan Anda tetap nyaman dan menyenangkan. Kenalan via Instagram yuk!",
       socials: [
         { platform: "instagram", label: "Instagram", handle: "@not.baddddd1", url: "https://www.instagram.com/not.baddddd1/" }
       ]
@@ -333,11 +333,11 @@ window.ARDY_DATA = {
       initials: "SO",
       photo: "",
       roleType: "crew",
-      roleLabel: "Crew Rotasi",
-      branch: "Sekeloa • Teka • Cigadung",
+      roleLabel: "Crew",
+      branch: "Sahabat Anabul",
       tone: "butter",
       quote: "Ceria setiap langkah.",
-      bio: "Bertugas lintas cabang dengan layanan ramah dan sigap. Mari berteman dan saling sapa melalui TikTok!",
+      bio: "Hadir dengan layanan ramah dan sigap untuk membantu kebutuhan anabul kesayangan Anda. Mari berteman dan saling sapa melalui TikTok!",
       socials: [
         { platform: "tiktok", label: "TikTok", handle: "@Putee", url: "https://www.tiktok.com/@Putee" }
       ]
@@ -349,8 +349,8 @@ window.ARDY_DATA = {
       initials: "BD",
       photo: "",
       roleType: "crew",
-      roleLabel: "Crew Rotasi",
-      branch: "Sekeloa • Teka • Cigadung",
+      roleLabel: "Crew",
+      branch: "Sahabat Anabul",
       tone: "sky",
       quote: "Karya berbicara nyata.",
       bio: "Siap membantu kebutuhan pakan, perawatan, dan aksesori anabul di tiga cabang. Yuk saling kenal dan lihat proyek lainnya lewat GitHub!",
