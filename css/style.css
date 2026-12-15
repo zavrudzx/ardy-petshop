@@ -1655,15 +1655,49 @@ code {
     justify-content: flex-start;
   }
 
-  .home-layout,
+  #panel-home {
+    justify-content: center;
+    overflow: hidden;
+    padding: 12px 16px;
+  }
+
+  .home-layout {
+    grid-template-columns: 1fr;
+    gap: clamp(10px, 2vh, 18px);
+    padding-bottom: 0;
+  }
+
   .about-layout {
     grid-template-columns: 1fr;
     gap: 20px;
     padding-bottom: 10px;
   }
 
+  .home-copy {
+    align-items: center;
+    text-align: center;
+    gap: clamp(8px, 1.5vh, 14px);
+  }
+
+  .hero-actions {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* Sembunyikan kartu ringkasan stats hanya di mobile/tablet agar Beranda pas 1 layar tanpa scroll */
+  .hero-stats {
+    display: none;
+  }
+
   .home-visual { order: -1; min-height: 0; }
-  .visual-stage { max-width: 300px; }
+  .visual-stage {
+    width: min(58vw, 245px, 31dvh);
+    max-width: 245px;
+    max-height: 31dvh;
+  }
+  .visual-stage svg {
+    max-height: 31dvh;
+  }
   .branch-float { display: none; }
 
   .product-grid {
@@ -1695,7 +1729,47 @@ code {
   }
 
   .hero-stats {
-    grid-template-columns: 1fr;
+    display: none;
+  }
+
+  #panel-home {
+    padding: 10px 14px;
+  }
+
+  #panel-home .eyebrow {
+    font-size: 0.72rem;
+    padding: 5px 11px;
+  }
+
+  #panel-home .hero-title {
+    font-size: clamp(1.55rem, 6.8vw, 2.05rem);
+    line-height: 1.12;
+  }
+
+  #panel-home .hero-desc {
+    font-size: clamp(0.82rem, 3.5vw, 0.92rem);
+    line-height: 1.48;
+  }
+
+  #panel-home .hero-actions .btn {
+    padding: 9px 13px;
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+
+  #panel-home .hero-actions .btn-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  #panel-home .visual-stage {
+    width: min(55vw, 215px, 29dvh);
+    max-width: 215px;
+    max-height: 29dvh;
+  }
+
+  #panel-home .visual-stage svg {
+    max-height: 29dvh;
   }
 
   .product-grid,
