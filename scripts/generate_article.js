@@ -1,60 +1,81 @@
-const fs = require('fs');
-const path = require('path');
+const fs = require("fs");
+const path = require("path");
 
 const API_KEY = process.env.GEMINI_API_KEY;
 if (!API_KEY) {
-  console.error('Error: GEMINI_API_KEY tidak ditemukan.');
+  console.error("Error: GEMINI_API_KEY tidak ditemukan.");
   process.exit(1);
 }
 
-const ARTICLES_PATH = path.join(__dirname, '..', 'articles.json');
+const ARTICLES_PATH = path.join(__dirname, "..", "articles.json");
 
-const CATEGORIES = [
-  'Kucing',
-  'Anjing',
-  'Kelinci & Hamster',
-  'Tips Perawatan'
+const TOPICS = [
+  { category: "kucing", categoryLabel: "Kucing", tone: "peach", icon: "petCat" },
+  { category: "anjing", categoryLabel: "Anjing", tone: "mint", icon: "petDog" },
+  { category: "kelinci", categoryLabel: "Kelinci", tone: "sky", icon: "petRabbit" },
+  { category: "hamster", categoryLabel: "Hamster", tone: "butter", icon: "petHamster" },
+  { category: "perawatan", categoryLabel: "Perawatan", tone: "peach", icon: "paw" }
 ];
+
+const BULAN_ID = [
+  "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+  "Jul", "Agu", "Sep", "Okt", "Nov", "Des"
+];
+
+function getFormattedDateWIB() {
+  const wib = new Date(Date.now() + 7 * 60 * 60 * 1000);
+  const day = wib.getUTCDate();
+  const month = BULAN_ID[wib.getUTCMonth()];
+  const year = wib.getUTCFullYear();
+  return `${day} ${month} ${year}`;
+}
 
 async function generateArticle() {
   let articles = [];
   if (fs.existsSync(ARTICLES_PATH)) {
-    articles = JSON.parse(fs.readFileSync(ARTICLES_PATH, 'utf8'));
+    try {
+      articles = JSON.parse(fs.readFileSync(ARTICLES_PATH, "utf8"));
+      if (!Array.isArray(articles)) articles = [];
+    } catch (_) {
+      articles = [];
+    }
   }
 
-  const recentTitles = articles.slice(0, 15).map(a => a.title).join('; ');
-  const chosenCategory = CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)];
+  const recentTitles = articles.slice(0, 20).map((a) => a.title).join("; ");
+  const chosen = TOPICS[Math.floor(Math.random() * TOPICS.length)];
 
-  const prompt = `Kamu adalah penulis konten edukasi profesional untuk "Ardy Petshop" (toko kebutuhan anabul yang menjual dry/wet food kucing & anjing, pakan kelinci & hamster, pasir mandi hamster, serbuk kayu, serta mainan dan aksesoris kucing/anjing).
+  const prompt = `Kamu adalah penulis konten edukasi profesional untuk "Ardy Petshop" (toko kebutuhan hewan peliharaan di Bandung yang menjual dry food & wet food kucing/anjing, pelet & rumput hay kelinci, campuran biji-bijian, serbuk alas/bedding & pasir mandi hamster, serta aksesori anabul).
 
-Tugas: Buat 1 artikel blog berbahasa Indonesia yang menarik, informatif, ramah, dan bermanfaat bagi pemilik hewan peliharaan.
-Kategori wajib: "${chosenCategory}"
+Tugas: Buat 1 artikel blog berbahasa Indonesia yang informatif, hangat, praktis, dan ramah bagi pemilik hewan peliharaan.
+Kategori wajib: "${chosen.categoryLabel}"
 Hindari topik yang mirip dengan judul-judul berikut: [${recentTitles}]
 
-Keluarkan HANYA objek JSON valid tanpa format markdown (\`\`\`json) dengan struktur persis seperti ini:
+Keluarkan HANYA objek JSON valid tanpa markdown dengan struktur persis seperti berikut:
 {
-  "title": "Judul artikel yang menarik (maksimal 80 karakter)",
-  "category": "${chosenCategory}",
-  "readTime": "3 menit baca",
-  "excerpt": "Ringkasan singkat 1-2 kalimat yang memancing rasa ingin tahu (maksimal 160 karakter)",
-  "content": [
-    "Paragraf pembuka yang hangat dan relevan...",
-    "Paragraf pembahasan poin pertama secara jelas...",
-    "Paragraf pembahasan poin kedua atau tips praktis...",
-    "Paragraf penutup dengan saran perawatan dari Ardy Petshop..."
+  "title": "Judul artikel yang menarik dan jelas (maksimal 78 karakter)",
+  "readTime": "3 mnt baca",
+  "excerpt": "Ringkasan 1-2 kalimat yang menarik untuk kartu pratinjau (maksimal 165 karakter)",
+  "paragraphs": [
+    "Paragraf pembuka yang relevan dengan keseharian pemilik anabul...",
+    "Paragraf pembahasan inti dengan penjelasan nutrisi atau perawatan yang mudah dipahami..."
+  ],
+  "tips": [
+    "Poin tips praktis pertama...",
+    "Poin tips praktis kedua...",
+    "Poin tips praktis ketiga..."
   ]
 }`;
 
   const response = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,
     {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
           temperature: 0.85,
-          responseMimeType: 'application/json'
+          responseMimeType: "application/json"
         }
       })
     }
@@ -67,39 +88,33 @@ Keluarkan HANYA objek JSON valid tanpa format markdown (\`\`\`json) dengan struk
 
   const data = await response.json();
   const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!rawText) throw new Error('Respons AI kosong.');
+  if (!rawText) throw new Error("Respons AI kosong.");
 
-  const newArticle = JSON.parse(rawText);
+  const parsed = JSON.parse(rawText);
 
-  // Format tanggal WIB (UTC+7)
-  const wibDate = new Date(Date.now() + 7 * 60 * 60 * 1000)
-    .toISOString()
-    .split('T')[0];
-
-  const slug = newArticle.title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-
-  const finalEntry = {
-    id: `${wibDate}-${slug}-${Date.now().toString().slice(-4)}`,
-    title: newArticle.title,
-    category: newArticle.category || chosenCategory,
-    date: wibDate,
-    readTime: newArticle.readTime || '3 menit baca',
-    excerpt: newArticle.excerpt,
-    content: Array.isArray(newArticle.content) ? newArticle.content : [String(newArticle.content)]
+  const newEntry = {
+    id: `auto-${Date.now()}`,
+    title: parsed.title,
+    category: chosen.category,
+    categoryLabel: chosen.categoryLabel,
+    tone: chosen.tone,
+    icon: chosen.icon,
+    readTime: parsed.readTime || "3 mnt baca",
+    date: getFormattedDateWIB(),
+    author: "Tim Ardy Petshop",
+    excerpt: parsed.excerpt,
+    paragraphs: Array.isArray(parsed.paragraphs) ? parsed.paragraphs : [String(parsed.paragraphs)],
+    tips: Array.isArray(parsed.tips) ? parsed.tips : []
   };
 
-  // Tambahkan artikel terbaru di urutan paling atas (maksimal simpan 100 artikel terbaru)
-  articles.unshift(finalEntry);
-  if (articles.length > 100) articles = articles.slice(0, 100);
+  articles.unshift(newEntry);
+  if (articles.length > 90) articles = articles.slice(0, 90);
 
-  fs.writeFileSync(ARTICLES_PATH, JSON.stringify(articles, null, 2), 'utf8');
-  console.log('Berhasil membuat artikel:', finalEntry.title);
+  fs.writeFileSync(ARTICLES_PATH, JSON.stringify(articles, null, 2), "utf8");
+  console.log("Artikel baru berhasil ditambahkan:", newEntry.title);
 }
 
-generateArticle().catch(err => {
+generateArticle().catch((err) => {
   console.error(err);
   process.exit(1);
 });
