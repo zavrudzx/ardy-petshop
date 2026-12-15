@@ -17,8 +17,7 @@ window.ARDY_DATA = {
     closeHour: 21, // 21.00 WIB
     hoursText: "Setiap hari, 08.00–21.00 WIB",
     officialSocials: [
-      { platform: "instagram", label: "Instagram Resmi", handle: "@ardy.petshop", url: "" },
-      { platform: "tiktok", label: "TikTok Resmi", handle: "@ardypetshop", url: "" }
+      { platform: "instagram", label: "Instagram Resmi (@ardypetshop)", handle: "@ardypetshop", url: "https://www.instagram.com/ardypetshop/" }
     ]
   },
 
@@ -29,10 +28,10 @@ window.ARDY_DATA = {
       manager: "Faris",
       tone: "peach",
       hours: "Setiap hari, 08.00–21.00 WIB",
-      address: "Alamat lengkap cabang Sekeloa dapat diisi di js/data.js.",
-      whatsappDisplay: "Isi nomor WhatsApp cabang",
-      whatsappUrl: "",
-      mapsUrl: ""
+      address: "Jl. Sekeloa No.19, Sekeloa, Kecamatan Coblong, Kota Bandung, Jawa Barat 40132",
+      whatsappDisplay: "085282421177",
+      whatsappUrl: "https://wa.me/6285282421177",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Ardy+Petshop+Sekeloa,+Jl.+Sekeloa+No.19,+Sekeloa,+Kecamatan+Coblong,+Kota+Bandung,+Jawa+Barat+40132"
     },
     {
       id: "teka",
@@ -40,10 +39,10 @@ window.ARDY_DATA = {
       manager: "Taufik Al Bukkari",
       tone: "mint",
       hours: "Setiap hari, 08.00–21.00 WIB",
-      address: "Alamat lengkap Teka Petshop dapat diisi di js/data.js.",
-      whatsappDisplay: "Isi nomor WhatsApp cabang",
-      whatsappUrl: "",
-      mapsUrl: ""
+      address: "Jl. Sadang Serang No.11B, Sekeloa, Kecamatan Coblong, Kota Bandung, Jawa Barat 40133",
+      whatsappDisplay: "082115026276",
+      whatsappUrl: "https://wa.me/6282115026276",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Teka+Petshop,+Jl.+Sadang+Serang+No.11B,+Sekeloa,+Kecamatan+Coblong,+Kota+Bandung,+Jawa+Barat+40133"
     },
     {
       id: "cigadung",
@@ -51,10 +50,10 @@ window.ARDY_DATA = {
       manager: "Ikmal",
       tone: "sky",
       hours: "Setiap hari, 08.00–21.00 WIB",
-      address: "Alamat lengkap cabang Cigadung dapat diisi di js/data.js.",
-      whatsappDisplay: "Isi nomor WhatsApp cabang",
-      whatsappUrl: "",
-      mapsUrl: ""
+      address: "Jl. Cigadung Raya Timur No.44, Cigadung, Kec. Cibeunying Kaler, Kota Bandung, Jawa Barat 40191",
+      whatsappDisplay: "085223093820",
+      whatsappUrl: "https://wa.me/6285223093820",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Ardy+Petshop+Cigadung,+Jl.+Cigadung+Raya+Timur+No.44,+Cigadung,+Kec.+Cibeunying+Kaler,+Kota+Bandung,+Jawa+Barat+40191"
     }
   ],
 
