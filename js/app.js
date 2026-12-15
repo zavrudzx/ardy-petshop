@@ -4,13 +4,16 @@
 (function () {
   const DATA = window.ARDY_DATA;
   const ICONS = window.ARDY_ICONS;
-  const PANELS = ["home", "product", "employee", "contact", "about"];
+  const PANELS = ["home", "product", "blog", "employee", "contact", "about"];
 
   const state = {
     activePanel: "home",
     productCategory: "all",
     productSearch: "",
     productPage: 1,
+    blogCategory: "all",
+    blogSearch: "",
+    blogPage: 1,
     employeeFilter: "all"
   };
 
@@ -25,6 +28,13 @@
     prodNext: document.getElementById("prod-next"),
     prodPageInfo: document.getElementById("prod-page-info"),
     productPager: document.getElementById("product-pager"),
+    blogFilters: document.getElementById("blog-filters"),
+    blogSearch: document.getElementById("blog-search"),
+    blogGrid: document.getElementById("blog-grid"),
+    blogPrev: document.getElementById("blog-prev"),
+    blogNext: document.getElementById("blog-next"),
+    blogPageInfo: document.getElementById("blog-page-info"),
+    blogPager: document.getElementById("blog-pager"),
     employeeFilters: document.getElementById("employee-filters"),
     employeeStage: document.getElementById("employee-stage"),
     branchGrid: document.getElementById("branch-grid"),
@@ -32,6 +42,7 @@
     footerDots: document.getElementById("footer-dots"),
     currentYear: document.getElementById("current-year"),
     modalBackdrop: document.getElementById("modal-backdrop"),
+    modalCard: document.querySelector(".modal-card"),
     modalBody: document.getElementById("modal-body"),
     modalClose: document.getElementById("modal-close"),
     toast: document.getElementById("toast")
@@ -105,6 +116,7 @@
       const labels = {
         home: "Beranda",
         product: "Produk",
+        blog: "Blog",
         employee: "Karyawan",
         contact: "Kontak",
         about: "Tentang"
@@ -221,7 +233,113 @@
         <button type="button" class="btn btn-primary btn-sm" data-modal-nav="contact">Tanyakan ke Cabang</button>
       </div>
     `;
-    openModal();
+    openModal(false);
+  }
+
+  /* ---------- Blog & Edukasi Anabul ---------- */
+  function getBlogsPerPage() {
+    if (window.innerWidth <= 960) return 20; // mobile/tablet tampilkan semua dengan scroll panel
+    return 3; // desktop 3 kartu sejajar agar tetap zero-scroll
+  }
+
+  function renderBlogFilters() {
+    if (!els.blogFilters || !Array.isArray(DATA.blogCategories)) return;
+    els.blogFilters.innerHTML = DATA.blogCategories.map((cat) => {
+      const active = state.blogCategory === cat.id ? "is-active" : "";
+      return `<button type="button" class="chip ${active}" data-blog-cat="${cat.id}" role="tab" aria-selected="${active ? "true" : "false"}">${escapeHtml(cat.label)}</button>`;
+    }).join("");
+  }
+
+  function getFilteredBlogs() {
+    const posts = Array.isArray(DATA.blogPosts) ? DATA.blogPosts : [];
+    const q = state.blogSearch.trim().toLowerCase();
+    return posts.filter((post) => {
+      const matchCat = state.blogCategory === "all" || post.category === state.blogCategory;
+      const matchQuery = !q ||
+        post.title.toLowerCase().includes(q) ||
+        post.excerpt.toLowerCase().includes(q) ||
+        post.categoryLabel.toLowerCase().includes(q);
+      return matchCat && matchQuery;
+    });
+  }
+
+  function renderBlogs() {
+    if (!els.blogGrid) return;
+    const items = getFilteredBlogs();
+    const perPage = getBlogsPerPage();
+    const totalPages = Math.max(1, Math.ceil(items.length / perPage));
+    if (state.blogPage > totalPages) state.blogPage = totalPages;
+
+    const start = (state.blogPage - 1) * perPage;
+    const pageItems = items.slice(start, start + perPage);
+
+    els.blogPager.style.visibility = totalPages > 1 ? "visible" : "hidden";
+    els.blogPageInfo.textContent = `${state.blogPage} / ${totalPages}`;
+    els.blogPrev.disabled = state.blogPage <= 1;
+    els.blogNext.disabled = state.blogPage >= totalPages;
+
+    if (!pageItems.length) {
+      els.blogGrid.innerHTML = `<div class="empty-state">Artikel belum ditemukan. Coba kata kunci atau topik lain.</div>`;
+      return;
+    }
+
+    els.blogGrid.innerHTML = pageItems.map((post) => `
+      <article class="blog-card" data-blog-id="${escapeHtml(post.id)}" tabindex="0" role="button" aria-label="Baca artikel ${escapeHtml(post.title)}">
+        <div class="blog-card-top">
+          <div class="blog-card-badges">
+            <span class="pill-badge tone-${escapeHtml(post.tone)}">${escapeHtml(post.categoryLabel)}</span>
+            <span class="blog-read-time">${escapeHtml(post.readTime)}</span>
+          </div>
+          <span class="blog-art">${ICONS[post.icon] || ICONS.paw}</span>
+        </div>
+        <h3>${escapeHtml(post.title)}</h3>
+        <p>${escapeHtml(post.excerpt)}</p>
+        <div class="blog-card-foot">
+          <span class="blog-meta-date">${escapeHtml(post.date)}</span>
+          <span class="blog-read-cta">Baca artikel &rarr;</span>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function openBlogModal(blogId) {
+    const post = (DATA.blogPosts || []).find((b) => b.id === blogId);
+    if (!post) return;
+
+    const paragraphsHtml = (post.paragraphs || [])
+      .map((p) => `<p class="article-paragraph">${escapeHtml(p)}</p>`)
+      .join("");
+
+    const tipsHtml = Array.isArray(post.tips) && post.tips.length
+      ? `
+        <div class="article-tips-box">
+          <h4>Poin Penting Perawatan</h4>
+          <ul class="article-tips-list">
+            ${post.tips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join("")}
+          </ul>
+        </div>
+      `
+      : "";
+
+    els.modalBody.innerHTML = `
+      <div class="article-modal-head">
+        <div class="modal-badges">
+          <span class="pill-badge tone-${escapeHtml(post.tone)}">${escapeHtml(post.categoryLabel)}</span>
+          <span class="pill-badge tone-butter">${escapeHtml(post.readTime)}</span>
+        </div>
+        <h3 class="modal-title article-modal-title" id="modal-title">${escapeHtml(post.title)}</h3>
+        <p class="modal-sub">Ditulis oleh ${escapeHtml(post.author)} &bull; ${escapeHtml(post.date)}</p>
+      </div>
+      <div class="article-modal-body">
+        ${paragraphsHtml}
+        ${tipsHtml}
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="modal-close-secondary">Tutup</button>
+        <button type="button" class="btn btn-primary btn-sm" data-modal-nav="product">Lihat Pakan &amp; Produk</button>
+      </div>
+    `;
+    openModal(true);
   }
 
   /* ---------- Karyawan ---------- */
@@ -340,7 +458,7 @@
           <button type="button" class="btn btn-primary btn-sm" id="modal-close-secondary">Tutup</button>
         </div>
       `;
-      openModal();
+      openModal(false);
       return;
     }
 
@@ -387,7 +505,7 @@
         <button type="button" class="btn btn-primary btn-sm" id="modal-close-secondary">Tutup</button>
       </div>
     `;
-    openModal();
+    openModal(false);
   }
 
   /* ---------- Kontak & Cabang ---------- */
@@ -436,13 +554,19 @@
   }
 
   /* ---------- Modal Helper ---------- */
-  function openModal() {
+  function openModal(isArticle) {
+    if (els.modalCard) {
+      els.modalCard.classList.toggle("is-article-modal", Boolean(isArticle));
+    }
     els.modalBackdrop.hidden = false;
     els.modalClose.focus();
   }
 
   function closeModal() {
     els.modalBackdrop.hidden = true;
+    if (els.modalCard) {
+      els.modalCard.classList.remove("is-article-modal");
+    }
     els.modalBody.innerHTML = "";
   }
 
@@ -479,6 +603,16 @@
       return;
     }
 
+    // 4b. Filter blog
+    const blogCat = e.target.closest("[data-blog-cat]");
+    if (blogCat) {
+      state.blogCategory = blogCat.getAttribute("data-blog-cat");
+      state.blogPage = 1;
+      renderBlogFilters();
+      renderBlogs();
+      return;
+    }
+
     // 5. Filter karyawan
     const empFilter = e.target.closest("[data-emp-filter]");
     if (empFilter) {
@@ -490,7 +624,7 @@
       return;
     }
 
-    // 6. Klik tombol sosmed karyawan (belum ada URL -> tampilkan pemberitahuan & buka profil)
+    // 6. Klik tombol sosmed karyawan
     const empSocial = e.target.closest("[data-emp-social]");
     if (empSocial) {
       e.stopPropagation();
@@ -531,6 +665,13 @@
       return;
     }
 
+    // 10b. Klik kartu blog
+    const blogCard = e.target.closest("[data-blog-id]");
+    if (blogCard) {
+      openBlogModal(blogCard.getAttribute("data-blog-id"));
+      return;
+    }
+
     // 11. Klik kartu karyawan
     const empCard = e.target.closest("[data-employee-id]");
     if (empCard) {
@@ -539,7 +680,7 @@
     }
   });
 
-  // Keyboard support untuk kartu karyawan
+  // Keyboard support untuk kartu karyawan & kartu blog
   els.employeeStage.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       const card = e.target.closest("[data-employee-id]");
@@ -549,6 +690,18 @@
       }
     }
   });
+
+  if (els.blogGrid) {
+    els.blogGrid.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const card = e.target.closest("[data-blog-id]");
+        if (card && e.target === card) {
+          e.preventDefault();
+          openBlogModal(card.getAttribute("data-blog-id"));
+        }
+      }
+    });
+  }
 
   els.productSearch.addEventListener("input", (e) => {
     state.productSearch = e.target.value;
@@ -568,6 +721,30 @@
     renderProducts();
   });
 
+  if (els.blogSearch) {
+    els.blogSearch.addEventListener("input", (e) => {
+      state.blogSearch = e.target.value;
+      state.blogPage = 1;
+      renderBlogs();
+    });
+  }
+
+  if (els.blogPrev) {
+    els.blogPrev.addEventListener("click", () => {
+      if (state.blogPage > 1) {
+        state.blogPage -= 1;
+        renderBlogs();
+      }
+    });
+  }
+
+  if (els.blogNext) {
+    els.blogNext.addEventListener("click", () => {
+      state.blogPage += 1;
+      renderBlogs();
+    });
+  }
+
   els.modalClose.addEventListener("click", closeModal);
   els.modalBackdrop.addEventListener("click", (e) => {
     if (e.target === els.modalBackdrop) closeModal();
@@ -578,7 +755,6 @@
       closeModal();
       return;
     }
-    // Abaikan panah kiri/kanan saat mengetik di input atau modal terbuka
     const tag = document.activeElement?.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || !els.modalBackdrop.hidden) return;
     const idx = PANELS.indexOf(state.activePanel);
@@ -591,6 +767,7 @@
 
   window.addEventListener("resize", () => {
     renderProducts();
+    renderBlogs();
   });
 
   /* ---------- Inisialisasi ---------- */
@@ -602,6 +779,8 @@
   renderDots();
   renderProductFilters();
   renderProducts();
+  renderBlogFilters();
+  renderBlogs();
   renderEmployees();
   renderBranches();
 })();
