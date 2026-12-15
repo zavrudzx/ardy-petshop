@@ -39,6 +39,10 @@
           <span class="nav-icon" data-icon="bag"></span>
           <span>Produk</span>
         </button>
+        <button type="button" class="nav-btn" data-nav="blog">
+          <span class="nav-icon" data-icon="book"></span>
+          <span>Blog</span>
+        </button>
         <button type="button" class="nav-btn" data-nav="employee">
           <span class="nav-icon" data-icon="users"></span>
           <span>Karyawan</span>
@@ -85,9 +89,13 @@
                 <span class="btn-icon" data-icon="bag"></span>
                 <span>Jelajahi Produk</span>
               </button>
-              <button type="button" class="btn btn-secondary" data-nav="employee">
+              <button type="button" class="btn btn-secondary hero-btn-desktop" data-nav="employee">
                 <span class="btn-icon" data-icon="users"></span>
                 <span>Kenalan dengan Tim</span>
+              </button>
+              <button type="button" class="btn btn-secondary hero-btn-mobile" data-nav="blog">
+                <span class="btn-icon" data-icon="book"></span>
+                <span>Baca Blog</span>
               </button>
             </div>
             <div class="hero-stats" aria-label="Ringkasan Ardy Petshop">
@@ -148,6 +156,39 @@
           </div>
 
           <div class="product-grid" id="product-grid"></div>
+        </div>
+      </section>
+
+      <!-- 2B. BLOG -->
+      <section class="panel" id="panel-blog" data-panel="blog" aria-label="Blog dan Edukasi Anabul">
+        <div class="section-shell">
+          <div class="section-head head-row">
+            <div>
+              <h2 class="section-title">Blog &amp; Edukasi Anabul</h2>
+              <p class="section-sub">Catatan perawatan, panduan nutrisi, dan tips harian untuk kucing, anjing, kelinci, dan hamster.</p>
+            </div>
+            <div class="blog-head-actions">
+              <div class="search-box">
+                <span class="search-icon" data-icon="search"></span>
+                <input type="search" id="blog-search" placeholder="Cari artikel..." aria-label="Cari artikel blog" autocomplete="off" />
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm blog-back-btn" data-nav="home">
+                <span class="btn-icon" data-icon="arrowLeft"></span>
+                <span>Beranda</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="chip-group" id="blog-filters" role="tablist" aria-label="Filter topik blog"></div>
+            <div class="pager" id="blog-pager" aria-label="Halaman artikel blog">
+              <button type="button" class="pager-btn" id="blog-prev" aria-label="Halaman artikel sebelumnya">&lsaquo;</button>
+              <span class="pager-info" id="blog-page-info">1 / 1</span>
+              <button type="button" class="pager-btn" id="blog-next" aria-label="Halaman artikel berikutnya">&rsaquo;</button>
+            </div>
+          </div>
+
+          <div class="blog-grid" id="blog-grid"></div>
         </div>
       </section>
 
