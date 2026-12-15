@@ -29,6 +29,8 @@
   --tt-ink: #111111;
   --tw-bg: #e7f4fd;
   --tw-ink: #1d9bf0;
+  --gh-bg: #eef1f5;
+  --gh-ink: #24292f;
 
   --font-display: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -836,6 +838,39 @@ code {
   font-size: 1.08rem;
 }
 
+.avatar.has-photo,
+.modal-avatar.has-photo,
+.modal-photo-frame.has-photo {
+  padding: 0;
+  overflow: hidden;
+}
+
+.avatar-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.emp-quote {
+  margin: 0;
+  font-size: 0.72rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bio-hint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
 .emp-meta {
   min-width: 0;
   flex: 1;
@@ -939,6 +974,11 @@ code {
 .social-btn.is-twitter {
   background: var(--tw-bg);
   color: var(--tw-ink);
+}
+
+.social-btn.is-github {
+  background: var(--gh-bg);
+  color: var(--gh-ink);
 }
 
 .social-btn.icon-only {
@@ -1421,6 +1461,71 @@ code {
 .modal-social-link.is-instagram { background: var(--ig-bg); color: var(--ig-ink); }
 .modal-social-link.is-tiktok { background: var(--tt-bg); color: var(--tt-ink); }
 .modal-social-link.is-twitter { background: var(--tw-bg); color: var(--tw-ink); }
+.modal-social-link.is-github { background: var(--gh-bg); color: var(--gh-ink); }
+
+.modal-quote {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--peach-soft);
+  color: var(--peach-ink);
+  font-size: 0.8rem;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.modal-manager-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 4px;
+}
+
+.modal-manager-hero .modal-badges {
+  justify-content: center;
+}
+
+.modal-photo-frame {
+  width: 88px;
+  height: 88px;
+  border-radius: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 10px 24px rgba(45, 36, 30, 0.12);
+}
+
+.modal-bio-card {
+  margin-top: 16px;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+}
+
+.modal-bio-card h4 {
+  margin: 0 0 6px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.modal-bio-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-main);
+}
 
 .modal-social-left {
   display: inline-flex;
@@ -1486,8 +1591,9 @@ code {
 @media (max-height: 700px) and (min-width: 901px) {
   :root { --topbar-h: 60px; --footer-h: 34px; }
   .panel { padding: 10px clamp(16px, 2.8vw, 36px); }
-  .emp-card { padding: 9px 12px; gap: 6px; }
-  .avatar, .emp-card.is-manager .avatar { width: 40px; height: 40px; font-size: 0.9rem; }
+  .emp-card { padding: 8px 12px; gap: 5px; }
+  .emp-quote { font-size: 0.68rem; }
+  .avatar, .emp-card.is-manager .avatar { width: 38px; height: 38px; font-size: 0.88rem; }
   .product-card { padding: 11px; gap: 6px; }
   .product-art { width: 44px; height: 44px; }
   .branch-card { padding: 14px; gap: 8px; }
