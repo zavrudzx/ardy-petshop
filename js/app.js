@@ -5,6 +5,9 @@
   const DATA = window.ARDY_DATA;
   const ICONS = window.ARDY_ICONS;
   const PANELS = ["home", "product", "blog", "employee", "contact", "about"];
+  const THEME_STORAGE_KEY = "ardy-petshop-theme";
+  let lastFocusedEl = null;
+
 
   const state = {
     activePanel: "home",
@@ -20,6 +23,9 @@
   const els = {
     brandLogo: document.getElementById("brand-logo-icon"),
     heroIllustration: document.getElementById("hero-illustration"),
+    themeToggle: document.getElementById("theme-toggle"),
+    themeToggleIcon: document.getElementById("theme-toggle-icon"),
+    themeToggleLabel: document.getElementById("theme-toggle-label"),
     statusPill: document.getElementById("store-status-pill"),
     productFilters: document.getElementById("product-filters"),
     productSearch: document.getElementById("product-search"),
@@ -88,10 +94,99 @@
     return "Media Sosial";
   }
 
-  /* ---------- Status Buka / Tutup (WIB = UTC+7) ---------- */
+  /* ---------- Manajemen Tema (Light & Dark Mode) ---------- */
+  function getCurrentTheme() {
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "dark" || attr === "light") return attr;
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (_) {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  }
+
+  function applyTheme(theme, persist = false) {
+    const normalized = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", normalized);
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", normalized === "dark" ? "#15110f" : "#e06b3a");
+    }
+
+    const isDark = normalized === "dark";
+    if (els.themeToggle) {
+      els.themeToggle.setAttribute("aria-pressed", isDark ? "true" : "false");
+      els.themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap"
+      );
+      els.themeToggle.setAttribute(
+        "title",
+        isDark ? "Beralih ke Mode Terang" : "Beralih ke Mode Gelap"
+      );
+    }
+    if (els.themeToggleIcon) {
+      els.themeToggleIcon.innerHTML = isDark ? ICONS.sun : ICONS.moon;
+    }
+    if (els.themeToggleLabel) {
+      els.themeToggleLabel.textContent = isDark ? "Terang" : "Gelap";
+    }
+
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, normalized);
+      } catch (_) {}
+    }
+  }
+
+  function initTheme() {
+    applyTheme(getCurrentTheme(), false);
+
+    if (els.themeToggle) {
+      els.themeToggle.addEventListener("click", () => {
+        const nextTheme = getCurrentTheme() === "dark" ? "light" : "dark";
+        applyTheme(nextTheme, true);
+        showToast(nextTheme === "dark" ? "Mode gelap diaktifkan" : "Mode terang diaktifkan");
+      });
+    }
+
+    if (window.matchMedia) {
+      const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+      const handleSystemChange = (event) => {
+        try {
+          const saved = localStorage.getItem(THEME_STORAGE_KEY);
+          if (saved === "dark" || saved === "light") return;
+        } catch (_) {}
+        applyTheme(event.matches ? "dark" : "light", false);
+      };
+      if (typeof mediaQuery.addEventListener === "function") {
+        mediaQuery.addEventListener("change", handleSystemChange);
+      } else if (typeof mediaQuery.addListener === "function") {
+        mediaQuery.addListener(handleSystemChange);
+      }
+    }
+  }
+
+  /* ---------- Status Buka / Tutup (WIB / Asia/Jakarta) ---------- */
+  function getWibHour() {
+    try {
+      const formatted = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Jakarta",
+        hour: "numeric",
+        hour12: false
+      }).format(new Date());
+      const parsed = Number.parseInt(formatted, 10);
+      if (!Number.isNaN(parsed)) return parsed % 24;
+    } catch (_) {}
+    return (new Date().getUTCHours() + 7) % 24;
+  }
+
   function updateStoreStatus() {
-    const now = new Date();
-    const wibHour = (now.getUTCHours() + 7) % 24;
+    if (!els.statusPill) return;
+    const wibHour = getWibHour();
     const isOpen = wibHour >= DATA.store.openHour && wibHour < DATA.store.closeHour;
     els.statusPill.classList.toggle("is-closed", !isOpen);
     const label = els.statusPill.querySelector(".status-label");
@@ -555,6 +650,7 @@
 
   /* ---------- Modal Helper ---------- */
   function openModal(isArticle) {
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (els.modalCard) {
       els.modalCard.classList.toggle("is-article-modal", Boolean(isArticle));
     }
@@ -568,6 +664,10 @@
       els.modalCard.classList.remove("is-article-modal");
     }
     els.modalBody.innerHTML = "";
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
   }
 
   /* ---------- Event Listeners ---------- */
@@ -775,7 +875,9 @@
     els.currentYear.textContent = String(new Date().getFullYear());
   }
   hydrateIcons();
+  initTheme();
   updateStoreStatus();
+  setInterval(updateStoreStatus, 60000);
   renderDots();
   renderProductFilters();
   renderProducts();
