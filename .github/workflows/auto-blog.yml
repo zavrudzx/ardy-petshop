@@ -2,10 +2,10 @@ name: Auto Publish Artikel Ardy Petshop
 
 on:
   schedule:
-    # Berjalan 2x sehari: 01:00 UTC (08:00 WIB) & 12:00 UTC (19:00 WIB)
+    # Berjalan otomatis 2x sehari: 08.00 WIB (01:00 UTC) dan 19.00 WIB (12:00 UTC)
     - cron: '0 1 * * *'
     - cron: '0 12 * * *'
-  workflow_dispatch: # Tombol manual untuk tes langsung
+  workflow_dispatch:
 
 permissions:
   contents: write
