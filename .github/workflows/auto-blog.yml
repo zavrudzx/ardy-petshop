@@ -1,0 +1,35 @@
+name: Auto Publish Artikel Ardy Petshop
+
+on:
+  schedule:
+    # Berjalan 2x sehari: 01:00 UTC (08:00 WIB) & 12:00 UTC (19:00 WIB)
+    - cron: '0 1 * * *'
+    - cron: '0 12 * * *'
+  workflow_dispatch: # Tombol manual untuk tes langsung
+
+permissions:
+  contents: write
+
+jobs:
+  publish-article:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generate Artikel Baru
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/generate_article.js
+
+      - name: Commit dan Push ke GitHub
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Ardy Petshop Bot"
+          git add articles.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(blog): tambah artikel otomatis harian" && git push)
