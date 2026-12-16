@@ -2,7 +2,7 @@
    Service Worker — Ardy Petshop PWA
    Memenuhi syarat instalasi PWA & caching aset utama
    ========================================================= */
-const CACHE_NAME = "ardy-petshop-pwa-v6";
+const CACHE_NAME = "ardy-petshop-pwa-v7";
 
 const CORE_ASSETS = [
   "./",
