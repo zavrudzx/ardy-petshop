@@ -1,0 +1,671 @@
+/* =========================================================
+   Ardy Petshop - Mini Games Styles (V1)
+   File: css/game.css
+   Fitur: Lobby Pilihan Game, Tangkap Pakan Anabul, & Kuis Anabul
+   ========================================================= */
+
+.ap-game-shell {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* --- Header Lobby --- */
+.ap-game-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-soft, rgba(43, 38, 35, 0.09));
+  box-shadow: 0 8px 24px rgba(43, 38, 35, 0.04);
+}
+
+.ap-game-hero-text h2 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--text-main, #2b2623);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ap-game-hero-text p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted, #6e655f);
+}
+
+.ap-game-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #fff3e6;
+  color: #b85d19;
+}
+
+/* --- Lobby Grid (2 Pilihan Game) --- */
+.ap-game-lobby-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ap-game-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-soft, rgba(43, 38, 35, 0.09));
+  box-shadow: 0 10px 26px rgba(43, 38, 35, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ap-game-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(43, 38, 35, 0.08);
+}
+
+.ap-game-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ap-game-icon-wrap {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ap-game-icon-wrap svg {
+  width: 32px;
+  height: 32px;
+}
+
+.ap-tone-peach {
+  background: #ffe8d9;
+  color: #c75b26;
+}
+
+.ap-tone-mint {
+  background: #dff5ea;
+  color: #1f7a53;
+}
+
+.ap-tone-sky {
+  background: #e1f1fd;
+  color: #1f6ca8;
+}
+
+.ap-tone-butter {
+  background: #fff3cf;
+  color: #9e6b0b;
+}
+
+.ap-game-record-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--bg-soft, #f7f4f0);
+  color: var(--text-main, #2b2623);
+}
+
+.ap-game-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  color: var(--text-main, #2b2623);
+}
+
+.ap-game-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted, #6e655f);
+}
+
+.ap-game-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.ap-game-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-soft, #f7f4f0);
+  color: var(--text-muted, #6e655f);
+}
+
+/* --- Tombol Umum Game --- */
+.ap-game-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 14px;
+  padding: 11px 18px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.ap-game-btn:active {
+  transform: scale(0.97);
+}
+
+.ap-game-btn-primary {
+  background: #ff7f50;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(255, 127, 80, 0.28);
+}
+
+.ap-game-btn-primary:hover {
+  background: #f26d3d;
+}
+
+.ap-game-btn-mint {
+  background: #279667;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(39, 150, 103, 0.25);
+}
+
+.ap-game-btn-mint:hover {
+  background: #208057;
+}
+
+.ap-game-btn-ghost {
+  background: var(--bg-soft, #f5f1ec);
+  color: var(--text-main, #2b2623);
+  padding: 8px 14px;
+  font-size: 0.85rem;
+}
+
+.ap-game-btn-ghost:hover {
+  opacity: 0.88;
+}
+
+/* --- Top Bar Arena Bermain --- */
+.ap-game-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-soft, rgba(43, 38, 35, 0.09));
+}
+
+.ap-game-hud {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ap-hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: var(--bg-soft, #f7f4f0);
+  color: var(--text-main, #2b2623);
+}
+
+.ap-hud-chip strong {
+  color: #e05d2b;
+}
+
+.ap-hearts {
+  letter-spacing: 2px;
+  color: #e5484d;
+  font-size: 0.95rem;
+}
+
+/* --- Game 1: Tangkap Pakan Anabul --- */
+.ap-catcher-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 22px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-soft, rgba(43, 38, 35, 0.09));
+}
+
+.ap-pet-selector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ap-pet-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-soft, rgba(43, 38, 35, 0.12));
+  background: var(--bg-soft, #f8f5f1);
+  color: var(--text-main, #2b2623);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ap-pet-chip svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ap-pet-chip.is-selected {
+  border-color: #ff7f50;
+  background: #fff1eb;
+  color: #c74f1e;
+}
+
+.ap-catcher-arena {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  border-radius: 18px;
+  overflow: hidden;
+  touch-action: none;
+  background: linear-gradient(180deg, #eef8ff 0%, #fffaf2 78%, #f5e6d3 78%, #edd7be 100%);
+  border: 1px solid rgba(43, 38, 35, 0.08);
+}
+
+.ap-catcher-player {
+  position: absolute;
+  bottom: 14px;
+  width: 64px;
+  height: 64px;
+  transform: translateX(-50%);
+  border-radius: 18px;
+  background: #ffffff;
+  border: 2.5px solid #ff7f50;
+  box-shadow: 0 8px 18px rgba(43, 38, 35, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  transition: transform 0.06s linear;
+}
+
+.ap-catcher-player svg {
+  width: 40px;
+  height: 40px;
+}
+
+.ap-falling-item {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  z-index: 3;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.ap-falling-item.type-food {
+  background: #ffffff;
+  border: 2px solid #8fd3b6;
+}
+
+.ap-falling-item.type-bonus {
+  background: #fff4c2;
+  border: 2px solid #f5b700;
+}
+
+.ap-falling-item.type-hazard {
+  background: #ffe5e5;
+  border: 2px solid #f06565;
+}
+
+.ap-float-score {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 0.9rem;
+  font-weight: 800;
+  pointer-events: none;
+  z-index: 6;
+  animation: apFloatUp 0.65s ease-out forwards;
+}
+
+.ap-float-score.is-good {
+  color: #1c8556;
+}
+
+.ap-float-score.is-bonus {
+  color: #c47f00;
+}
+
+.ap-float-score.is-bad {
+  color: #d9383a;
+}
+
+@keyframes apFloatUp {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -30%) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -140%) scale(1.1);
+  }
+}
+
+.ap-catcher-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(255, 252, 248, 0.92);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  gap: 10px;
+}
+
+.ap-catcher-overlay h4 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #2b2623;
+}
+
+.ap-catcher-overlay p {
+  margin: 0;
+  max-width: 380px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #635a54;
+}
+
+.ap-catcher-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ap-pad-btn {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-soft, rgba(43, 38, 35, 0.12));
+  background: var(--bg-soft, #f7f4f0);
+  color: var(--text-main, #2b2623);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ap-pad-btn:active {
+  background: #ffe8d9;
+  border-color: #ff7f50;
+}
+
+/* --- Game 2: Kuis Sahabat Anabul --- */
+.ap-quiz-card {
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-soft, rgba(43, 38, 35, 0.09));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ap-quiz-progress-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-soft, #f2ede7);
+  overflow: hidden;
+}
+
+.ap-quiz-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff8a5b, #279667);
+  transition: width 0.3s ease;
+}
+
+.ap-quiz-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted, #6e655f);
+}
+
+.ap-quiz-category {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #dff5ea;
+  color: #1f7a53;
+}
+
+.ap-quiz-question {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.45;
+  color: var(--text-main, #2b2623);
+}
+
+.ap-quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ap-quiz-option {
+  text-align: left;
+  padding: 13px 15px;
+  border-radius: 15px;
+  border: 1.5px solid var(--border-soft, rgba(43, 38, 35, 0.12));
+  background: var(--bg-soft, #faf7f4);
+  color: var(--text-main, #2b2623);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  transition: all 0.15s ease;
+}
+
+.ap-quiz-option:hover:not(:disabled) {
+  border-color: #ff7f50;
+  background: #fff6f1;
+}
+
+.ap-quiz-option:disabled {
+  cursor: default;
+}
+
+.ap-quiz-option.is-correct {
+  border-color: #279667;
+  background: #e3f7ee;
+  color: #155c3e;
+}
+
+.ap-quiz-option.is-wrong {
+  border-color: #e5484d;
+  background: #ffebeb;
+  color: #9e2125;
+}
+
+.ap-quiz-letter {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: rgba(43, 38, 35, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.ap-quiz-feedback {
+  padding: 13px 16px;
+  border-radius: 15px;
+  background: #f6faf8;
+  border: 1px solid #cde9dc;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ap-quiz-feedback p {
+  margin: 0;
+  flex: 1 1 260px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #264739;
+}
+
+.ap-quiz-summary {
+  text-align: center;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.ap-quiz-summary h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--text-main, #2b2623);
+}
+
+.ap-quiz-summary p {
+  margin: 0;
+  max-width: 440px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-muted, #6e655f);
+}
+
+.ap-quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* --- Dukungan Mode Gelap (jika diaktifkan di website) --- */
+[data-theme="dark"] .ap-game-hero,
+[data-theme="dark"] .ap-game-card,
+[data-theme="dark"] .ap-game-topbar,
+[data-theme="dark"] .ap-catcher-wrap,
+[data-theme="dark"] .ap-quiz-card {
+  background: var(--bg-card, #1e2229);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .ap-game-hero-text h2,
+[data-theme="dark"] .ap-game-card h3,
+[data-theme="dark"] .ap-quiz-question,
+[data-theme="dark"] .ap-quiz-summary h3,
+[data-theme="dark"] .ap-hud-chip,
+[data-theme="dark"] .ap-game-record-pill,
+[data-theme="dark"] .ap-game-btn-ghost,
+[data-theme="dark"] .ap-pad-btn,
+[data-theme="dark"] .ap-pet-chip {
+  color: #f3f4f6;
+}
+
+[data-theme="dark"] .ap-hud-chip,
+[data-theme="dark"] .ap-game-record-pill,
+[data-theme="dark"] .ap-game-btn-ghost,
+[data-theme="dark"] .ap-pad-btn,
+[data-theme="dark"] .ap-pet-chip,
+[data-theme="dark"] .ap-game-tag {
+  background: #282d37;
+}
+
+[data-theme="dark"] .ap-quiz-option {
+  background: #262b34;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f3f4f6;
+}
+
+[data-theme="dark"] .ap-quiz-option:hover:not(:disabled) {
+  background: #313743;
+}
+
+/* --- Responsif Layar HP --- */
+@media (max-width: 720px) {
+  .ap-game-lobby-grid,
+  .ap-quiz-options {
+    grid-template-columns: 1fr;
+  }
+
+  .ap-catcher-arena {
+    height: 270px;
+  }
+
+  .ap-game-card,
+  .ap-quiz-card {
+    padding: 16px;
+  }
+}
