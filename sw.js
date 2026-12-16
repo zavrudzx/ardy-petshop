@@ -1,34 +1,37 @@
 /* =========================================================
-   Service Worker — Ardy Petshop PWA
-   Memenuhi syarat instalasi PWA & caching aset utama
+   Ardy Petshop - Service Worker (PWA Offline & Cache)
+   File: sw.js
+   Versi: v11 (CSS terpisah: css/styles.css & css/game.css)
    ========================================================= */
-const CACHE_NAME = "ardy-petshop-pwa-v9";
 
-const CORE_ASSETS = [
+const CACHE_NAME = "ardy-petshop-pwa-v11";
+
+const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./css/style.css",
+  "./404.html",
+  "./css/styles.css",
+  "./css/game.css",
   "./js/icons.js",
   "./js/data.js",
   "./js/app.js",
-  "./assets/favicon.svg",
-  "./assets/icon-192.png",
-  "./assets/icon-512.png"
+  "./js/game.js"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      for (const url of CORE_ASSETS) {
-        try {
-          await cache.add(url);
-        } catch (err) {
-          // Abaikan jika salah satu aset opsional gagal agar instalasi tetap sukses
-        }
-      }
-    }).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(
+        ASSETS_TO_CACHE.map((url) =>
+          fetch(url).then((res) => {
+            if (res && res.ok) return cache.put(url, res);
+          })
+        )
+      )
+    )
   );
+  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -37,56 +40,69 @@ self.addEventListener("activate", (event) => {
       Promise.all(
         keys
           .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
+          .map((oldKey) => caches.delete(oldKey))
       )
-    ).then(() => self.clients.claim())
+    )
   );
+  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return;
+  const { request } = event;
+  if (request.method !== "GET") return;
 
-  const url = new URL(req.url);
-  if (url.protocol !== "http:" && url.protocol !== "https:") return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
 
-  // Navigasi halaman & kode aplikasi: Network-first agar pembaruan GitHub Pages langsung terlihat,
-  // namun tetap bisa dibuka saat offline dari cache
-  const isAppShell =
-    req.mode === "navigate" ||
-    url.origin === self.location.origin &&
-    /\.(html|css|js|json)$/i.test(url.pathname);
-
-  if (isAppShell) {
+  /* 1. Artikel otomatis (articles.json): selalu utamakan jaringan */
+  if (url.pathname.endsWith("articles.json")) {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
-          return res;
+          return response;
         })
-        .catch(() =>
-          caches.match(req).then((cached) => cached || caches.match("./index.html"))
-        )
+        .catch(() => caches.match(request))
     );
     return;
   }
 
-  // Gambar (foto karyawan/ikon) & font: Cache-first dengan pembaruan di latar belakang
-  event.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+  /* 2. Navigasi halaman HTML: Network-First dengan fallback ke index.html */
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
-          return res;
+          return response;
         })
-        .catch(() => new Response("", { status: 408, statusText: "Offline" }));
+        .catch(async () => {
+          const cachedPage = await caches.match(request);
+          return cachedPage || caches.match("./index.html");
+        })
+    );
+    return;
+  }
+
+  /* 3. Aset statis (CSS, JS, gambar): Cache-First dengan pembaruan latar belakang */
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      const networkFetch = fetch(request)
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => cached);
+
+      return cached || networkFetch;
     })
   );
 });
