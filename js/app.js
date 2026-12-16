@@ -4,7 +4,7 @@
 (function () {
   const DATA = window.ARDY_DATA;
   const ICONS = window.ARDY_ICONS;
-  const PANELS = ["home", "product", "blog", "employee", "contact", "about"];
+  const PANELS = ["home", "product", "blog", "game", "employee", "contact", "about"];
   const THEME_STORAGE_KEY = "ardy-petshop-theme";
   let lastFocusedEl = null;
 
@@ -212,6 +212,7 @@
         home: "Beranda",
         product: "Produk",
         blog: "Blog",
+        game: "Game",
         employee: "Karyawan",
         contact: "Kontak",
         about: "Tentang"
@@ -222,6 +223,7 @@
 
   function switchPanel(panelId) {
     if (!PANELS.includes(panelId)) return;
+    const prevPanel = state.activePanel;
     state.activePanel = panelId;
 
     document.querySelectorAll(".panel").forEach((panel) => {
@@ -237,6 +239,14 @@
         btn.classList.toggle("is-active", btn.getAttribute("data-nav") === panelId);
       }
     });
+
+    if (window.ARDY_GAME) {
+      if (prevPanel === "game" && panelId !== "game" && typeof window.ARDY_GAME.onLeavePanel === "function") {
+        window.ARDY_GAME.onLeavePanel();
+      } else if (panelId === "game" && typeof window.ARDY_GAME.onEnterPanel === "function") {
+        window.ARDY_GAME.onEnterPanel();
+      }
+    }
   }
 
   /* ---------- Produk ---------- */
@@ -857,6 +867,9 @@
     }
     const tag = document.activeElement?.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || !els.modalBackdrop.hidden) return;
+    if (state.activePanel === "game" && window.ARDY_GAME && typeof window.ARDY_GAME.isPlaying === "function" && window.ARDY_GAME.isPlaying()) {
+      return;
+    }
     const idx = PANELS.indexOf(state.activePanel);
     if (e.key === "ArrowRight" && idx < PANELS.length - 1) {
       switchPanel(PANELS[idx + 1]);
