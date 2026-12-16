@@ -1,909 +1,522 @@
 /* =========================================================
-   Logika Aplikasi Single-Page Ardy Petshop (Bahasa Indonesia)
+   Ardy Petshop - Aplikasi Utama SPA (Single-Page Application)
+   File: js/app.js
    ========================================================= */
 (function () {
-  const DATA = window.ARDY_DATA;
-  const ICONS = window.ARDY_ICONS;
-  const PANELS = ["home", "product", "blog", "employee", "contact", "about"];
-  const THEME_STORAGE_KEY = "ardy-petshop-theme";
-  let lastFocusedEl = null;
+  "use strict";
 
-
-  const state = {
-    activePanel: "home",
-    productCategory: "all",
-    productSearch: "",
-    productPage: 1,
-    blogCategory: "all",
-    blogSearch: "",
-    blogPage: 1,
-    employeeFilter: "all"
+  const FALLBACK_ICONS = {
+    petCat: '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="34" r="20" fill="#FFB085"/><path d="M16 22L14 10L25 17Z" fill="#FFB085"/><path d="M48 22L50 10L39 17Z" fill="#FFB085"/><circle cx="25" cy="32" r="2.8" fill="#2B2623"/><circle cx="39" cy="32" r="2.8" fill="#2B2623"/><path d="M29 38Q32 41 35 38" stroke="#2B2623" stroke-width="2.5" stroke-linecap="round"/></svg>',
+    petDog: '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="34" r="20" fill="#D9A066"/><ellipse cx="13" cy="32" rx="6" ry="13" fill="#9C6635"/><ellipse cx="51" cy="32" rx="6" ry="13" fill="#9C6635"/><circle cx="25" cy="31" r="2.8" fill="#2B2623"/><circle cx="39" cy="31" r="2.8" fill="#2B2623"/><ellipse cx="32" cy="37" rx="4" ry="3" fill="#2B2623"/></svg>',
+    petRabbit: '<svg viewBox="0 0 64 64" fill="none"><ellipse cx="24" cy="17" rx="5" ry="13" fill="#F3DCE2"/><ellipse cx="40" cy="17" rx="5" ry="13" fill="#F3DCE2"/><circle cx="32" cy="38" r="18" fill="#F8ECEF"/><circle cx="26" cy="36" r="2.6" fill="#2B2623"/><circle cx="38" cy="36" r="2.6" fill="#2B2623"/><circle cx="32" cy="41" r="2.5" fill="#E87A90"/></svg>',
+    petHamster: '<svg viewBox="0 0 64 64" fill="none"><circle cx="18" cy="21" r="6" fill="#F2B880"/><circle cx="46" cy="21" r="6" fill="#F2B880"/><circle cx="32" cy="36" r="19" fill="#FAD2A8"/><circle cx="22" cy="40" r="5" fill="#FFAE9E" opacity="0.6"/><circle cx="42" cy="40" r="5" fill="#FFAE9E" opacity="0.6"/><circle cx="25" cy="33" r="2.6" fill="#2B2623"/><circle cx="39" cy="33" r="2.6" fill="#2B2623"/></svg>',
+    petAccessory: '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="34" r="18" fill="#9BD1F5"/><path d="M22 34H42M32 24V44" stroke="#1F6CA8" stroke-width="3.5" stroke-linecap="round"/></svg>',
+    paw: '<svg viewBox="0 0 64 64" fill="none"><circle cx="20" cy="22" r="5.5" fill="currentColor"/><circle cx="32" cy="18" r="5.5" fill="currentColor"/><circle cx="44" cy="22" r="5.5" fill="currentColor"/><path d="M20 39C20 32 25 28 32 28C39 28 44 32 44 39C44 45 39 48 32 48C25 48 20 45 20 39Z" fill="currentColor"/></svg>'
   };
 
-  const els = {
-    brandLogo: document.getElementById("brand-logo-icon"),
-    heroIllustration: document.getElementById("hero-illustration"),
-    themeToggle: document.getElementById("theme-toggle"),
-    themeToggleIcon: document.getElementById("theme-toggle-icon"),
-    themeToggleLabel: document.getElementById("theme-toggle-label"),
-    statusPill: document.getElementById("store-status-pill"),
-    productFilters: document.getElementById("product-filters"),
-    productSearch: document.getElementById("product-search"),
-    productGrid: document.getElementById("product-grid"),
-    prodPrev: document.getElementById("prod-prev"),
-    prodNext: document.getElementById("prod-next"),
-    prodPageInfo: document.getElementById("prod-page-info"),
-    productPager: document.getElementById("product-pager"),
-    blogFilters: document.getElementById("blog-filters"),
-    blogSearch: document.getElementById("blog-search"),
-    blogGrid: document.getElementById("blog-grid"),
-    blogPrev: document.getElementById("blog-prev"),
-    blogNext: document.getElementById("blog-next"),
-    blogPageInfo: document.getElementById("blog-page-info"),
-    blogPager: document.getElementById("blog-pager"),
-    employeeFilters: document.getElementById("employee-filters"),
-    employeeStage: document.getElementById("employee-stage"),
-    branchGrid: document.getElementById("branch-grid"),
-    officialSocials: document.getElementById("shop-official-socials"),
-    footerDots: document.getElementById("footer-dots"),
-    currentYear: document.getElementById("current-year"),
-    modalBackdrop: document.getElementById("modal-backdrop"),
-    modalCard: document.querySelector(".modal-card"),
-    modalBody: document.getElementById("modal-body"),
-    modalClose: document.getElementById("modal-close"),
-    toast: document.getElementById("toast")
-  };
+  function iconSvg(name) {
+    if (window.ARDY_ICONS && typeof window.ARDY_ICONS[name] === "string") {
+      return window.ARDY_ICONS[name];
+    }
+    return FALLBACK_ICONS[name] || FALLBACK_ICONS.paw;
+  }
 
-  let toastTimer = null;
-
-  function escapeHtml(text) {
-    return String(text ?? "")
+  function escapeHtml(str) {
+    return String(str || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+      .replace(/"/g, "&quot;");
   }
 
-  function showToast(message) {
-    els.toast.textContent = message;
-    els.toast.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      els.toast.hidden = true;
-    }, 3400);
+  const state = {
+    currentView: "home",
+    productCategory: "all",
+    blogCategory: "all",
+    allBlogPosts: []
+  };
+
+  /* =========================================================
+     1. TEMA GELAP / TERANG
+     ========================================================= */
+  function initTheme() {
+    const saved = localStorage.getItem("ardy_petshop_theme");
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const initial = saved || (prefersDark ? "dark" : "light");
+    applyTheme(initial);
+
+    const btn = document.getElementById("ap-theme-toggle");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme") || "light";
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+    }
   }
 
-  function isRealUrl(url) {
-    return typeof url === "string" && /^https?:\/\//i.test(url.trim());
-  }
-
-  function getSocialIcon(platform) {
-    if (platform === "instagram") return ICONS.instagram;
-    if (platform === "tiktok") return ICONS.tiktok;
-    if (platform === "twitter") return ICONS.twitter;
-    if (platform === "github") return ICONS.github;
-    return ICONS.external;
-  }
-
-  function getSocialLabel(platform) {
-    if (platform === "instagram") return "Instagram";
-    if (platform === "tiktok") return "TikTok";
-    if (platform === "twitter") return "Twitter";
-    if (platform === "github") return "GitHub";
-    return "Media Sosial";
-  }
-
-  /* ---------- Manajemen Tema (Light & Dark Mode) ---------- */
-  function getCurrentTheme() {
-    const attr = document.documentElement.getAttribute("data-theme");
-    if (attr === "dark" || attr === "light") return attr;
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
     try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY);
-      if (saved === "dark" || saved === "light") return saved;
+      localStorage.setItem("ardy_petshop_theme", theme);
     } catch (_) {}
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
+    const iconEl = document.getElementById("ap-theme-icon");
+    if (iconEl) {
+      iconEl.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
   }
 
-  function applyTheme(theme, persist = false) {
-    const normalized = theme === "dark" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", normalized);
+  /* =========================================================
+     2. STATUS JAM BUKA TOKO (WIB / UTC+7)
+     ========================================================= */
+  function updateStoreStatus() {
+    const data = window.ARDY_DATA;
+    const statusEl = document.getElementById("ap-store-status");
+    if (!data || !statusEl) return;
 
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute("content", normalized === "dark" ? "#15110f" : "#e06b3a");
-    }
+    const nowUtc = new Date();
+    const wibHour = (nowUtc.getUTCHours() + 7) % 24;
+    const isOpen = wibHour >= data.store.openHour && wibHour < data.store.closeHour;
 
-    const isDark = normalized === "dark";
-    if (els.themeToggle) {
-      els.themeToggle.setAttribute("aria-pressed", isDark ? "true" : "false");
-      els.themeToggle.setAttribute(
-        "aria-label",
-        isDark ? "Aktifkan mode terang" : "Aktifkan mode gelap"
-      );
-      els.themeToggle.setAttribute(
-        "title",
-        isDark ? "Beralih ke Mode Terang" : "Beralih ke Mode Gelap"
-      );
-    }
-    if (els.themeToggleIcon) {
-      els.themeToggleIcon.innerHTML = isDark ? ICONS.sun : ICONS.moon;
-    }
-    if (els.themeToggleLabel) {
-      els.themeToggleLabel.textContent = isDark ? "Terang" : "Gelap";
-    }
+    statusEl.textContent = isOpen ? "Buka • 08.00–21.00 WIB" : "Tutup • Buka 08.00 WIB";
+    statusEl.classList.toggle("is-open", isOpen);
+    statusEl.classList.toggle("is-closed", !isOpen);
+  }
 
-    if (persist) {
+  /* =========================================================
+     3. NAVIGASI SPA & HASH ROUTING
+     ========================================================= */
+  function switchView(viewName, updateHash) {
+    const validViews = ["home", "products", "blog", "game", "employees", "contact", "about"];
+    const target = validViews.includes(viewName) ? viewName : "home";
+    state.currentView = target;
+
+    document.querySelectorAll(".ap-view").forEach((sec) => {
+      const match = sec.id === `view-${target}`;
+      sec.hidden = !match;
+      sec.classList.toggle("is-active", match);
+      sec.classList.toggle("active", match);
+    });
+
+    document.querySelectorAll(".ap-nav-btn").forEach((btn) => {
+      const navTarget = btn.getAttribute("data-nav");
+      btn.classList.toggle("is-active", navTarget === target);
+    });
+
+    const mainEl = document.getElementById("ap-main");
+    if (mainEl) mainEl.scrollTop = 0;
+
+    if (updateHash !== false) {
       try {
-        localStorage.setItem(THEME_STORAGE_KEY, normalized);
+        history.replaceState(null, "", target === "home" ? "#" : `#${target}`);
       } catch (_) {}
     }
   }
 
-  function initTheme() {
-    applyTheme(getCurrentTheme(), false);
-
-    if (els.themeToggle) {
-      els.themeToggle.addEventListener("click", () => {
-        const nextTheme = getCurrentTheme() === "dark" ? "light" : "dark";
-        applyTheme(nextTheme, true);
-        showToast(nextTheme === "dark" ? "Mode gelap diaktifkan" : "Mode terang diaktifkan");
-      });
-    }
-
-    if (window.matchMedia) {
-      const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-      const handleSystemChange = (event) => {
-        try {
-          const saved = localStorage.getItem(THEME_STORAGE_KEY);
-          if (saved === "dark" || saved === "light") return;
-        } catch (_) {}
-        applyTheme(event.matches ? "dark" : "light", false);
-      };
-      if (typeof mediaQuery.addEventListener === "function") {
-        mediaQuery.addEventListener("change", handleSystemChange);
-      } else if (typeof mediaQuery.addListener === "function") {
-        mediaQuery.addListener(handleSystemChange);
-      }
-    }
-  }
-
-  /* ---------- Status Buka / Tutup (WIB / Asia/Jakarta) ---------- */
-  function getWibHour() {
-    try {
-      const formatted = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Asia/Jakarta",
-        hour: "numeric",
-        hour12: false
-      }).format(new Date());
-      const parsed = Number.parseInt(formatted, 10);
-      if (!Number.isNaN(parsed)) return parsed % 24;
-    } catch (_) {}
-    return (new Date().getUTCHours() + 7) % 24;
-  }
-
-  function updateStoreStatus() {
-    if (!els.statusPill) return;
-    const wibHour = getWibHour();
-    const isOpen = wibHour >= DATA.store.openHour && wibHour < DATA.store.closeHour;
-    els.statusPill.classList.toggle("is-closed", !isOpen);
-    const label = els.statusPill.querySelector(".status-label");
-    if (label) {
-      label.textContent = isOpen ? "Buka • 08.00–21.00" : "Tutup • Buka 08.00";
-    }
-  }
-
-  /* ---------- Injeksi Ikon Statis ---------- */
-  function hydrateIcons() {
-    if (els.brandLogo) els.brandLogo.innerHTML = ICONS.paw;
-    if (els.heroIllustration) els.heroIllustration.innerHTML = ICONS.heroCollage;
-    document.querySelectorAll("[data-icon]").forEach((node) => {
-      const key = node.getAttribute("data-icon");
-      if (ICONS[key]) node.innerHTML = ICONS[key];
-    });
-  }
-
-  /* ---------- Navigasi Antar Panel ---------- */
-  function renderDots() {
-    els.footerDots.innerHTML = PANELS.map((id) => {
-      const labels = {
-        home: "Beranda",
-        product: "Produk",
-        blog: "Blog",
-        employee: "Karyawan",
-        contact: "Kontak",
-        about: "Tentang"
-      };
-      return `<button type="button" class="dot-btn ${state.activePanel === id ? "is-active" : ""}" data-nav="${id}" aria-label="Buka bagian ${labels[id]}"></button>`;
-    }).join("");
-  }
-
-  function switchPanel(panelId) {
-    if (!PANELS.includes(panelId)) return;
-    state.activePanel = panelId;
-
-    document.querySelectorAll(".panel").forEach((panel) => {
-      const active = panel.getAttribute("data-panel") === panelId;
-      panel.classList.toggle("is-active", active);
-      if (active && window.innerWidth <= 960) {
-        panel.scrollTop = 0;
-      }
+  function initNavigation() {
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-nav]");
+      if (!trigger) return;
+      e.preventDefault();
+      const target = trigger.getAttribute("data-nav");
+      switchView(target, true);
     });
 
-    document.querySelectorAll("[data-nav]").forEach((btn) => {
-      if (btn.classList.contains("nav-btn") || btn.classList.contains("mob-btn") || btn.classList.contains("dot-btn")) {
-        btn.classList.toggle("is-active", btn.getAttribute("data-nav") === panelId);
-      }
+    window.addEventListener("hashchange", () => {
+      const hash = (window.location.hash || "").replace("#", "").trim();
+      if (hash) switchView(hash, false);
     });
+
+    const initialHash = (window.location.hash || "").replace("#", "").trim();
+    switchView(initialHash || "home", false);
   }
 
-  /* ---------- Produk ---------- */
-  function getProductsPerPage() {
-    if (window.innerWidth <= 960) return 10; // mobile tampilkan semua dengan scroll panel
-    if (window.innerHeight <= 700) return 4;
-    return 8;
-  }
-
-  function renderProductFilters() {
-    els.productFilters.innerHTML = DATA.productCategories.map((cat) => {
-      const active = state.productCategory === cat.id ? "is-active" : "";
-      return `<button type="button" class="chip ${active}" data-prod-cat="${cat.id}" role="tab" aria-selected="${active ? "true" : "false"}">${escapeHtml(cat.label)}</button>`;
-    }).join("");
-  }
-
-  function getFilteredProducts() {
-    const q = state.productSearch.trim().toLowerCase();
-    return DATA.products.filter((item) => {
-      const matchCat = state.productCategory === "all" || item.category === state.productCategory;
-      const matchQuery = !q ||
-        item.name.toLowerCase().includes(q) ||
-        item.summary.toLowerCase().includes(q) ||
-        item.categoryLabel.toLowerCase().includes(q) ||
-        item.badge.toLowerCase().includes(q);
-      return matchCat && matchQuery;
-    });
-  }
-
-  function renderProducts() {
-    const items = getFilteredProducts();
-    const perPage = getProductsPerPage();
-    const totalPages = Math.max(1, Math.ceil(items.length / perPage));
-    if (state.productPage > totalPages) state.productPage = totalPages;
-
-    const start = (state.productPage - 1) * perPage;
-    const pageItems = items.slice(start, start + perPage);
-
-    els.productPager.style.visibility = totalPages > 1 ? "visible" : "hidden";
-    els.prodPageInfo.textContent = `${state.productPage} / ${totalPages}`;
-    els.prodPrev.disabled = state.productPage <= 1;
-    els.prodNext.disabled = state.productPage >= totalPages;
-
-    if (!pageItems.length) {
-      els.productGrid.innerHTML = `<div class="empty-state">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>`;
-      return;
-    }
-
-    els.productGrid.innerHTML = pageItems.map((item) => `
-      <button type="button" class="product-card" data-product-id="${escapeHtml(item.id)}">
-        <div class="product-top">
-          <span class="product-art">${ICONS[item.icon] || ICONS.petAccessory}</span>
-          <span class="pill-badge tone-${escapeHtml(item.tone)}">${escapeHtml(item.badge)}</span>
-        </div>
-        <h3>${escapeHtml(item.name)}</h3>
-        <p>${escapeHtml(item.summary)}</p>
-        <div class="product-foot">
-          <span>${escapeHtml(item.categoryLabel)}</span>
-          <span>Lihat detail &rarr;</span>
-        </div>
-      </button>
-    `).join("");
-  }
-
-  function openProductModal(productId) {
-    const item = DATA.products.find((p) => p.id === productId);
-    if (!item) return;
-
-    els.modalBody.innerHTML = `
-      <div class="modal-header">
-        <div class="modal-avatar">${ICONS[item.icon] || ICONS.petAccessory}</div>
-        <div>
-          <h3 class="modal-title" id="modal-title">${escapeHtml(item.name)}</h3>
-          <div class="modal-badges">
-            <span class="pill-badge tone-${escapeHtml(item.tone)}">${escapeHtml(item.categoryLabel)}</span>
-            <span class="pill-badge tone-butter">${escapeHtml(item.badge)}</span>
-          </div>
-        </div>
-      </div>
-      <p class="modal-text">${escapeHtml(item.summary)} ${escapeHtml(item.details)}</p>
-      <div class="modal-social-box">
-        <h4>Ketersediaan</h4>
-        <div class="modal-hint" style="margin-top:0">
-          Tersedia di <strong>Ardy Petshop Sekeloa</strong>, <strong>Teka Petshop</strong>, dan <strong>Ardy Petshop Cigadung</strong>. Hubungi cabang terdekat untuk memastikan stok dan varian ukuran.
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-secondary btn-sm" id="modal-close-secondary">Tutup</button>
-        <button type="button" class="btn btn-primary btn-sm" data-modal-nav="contact">Tanyakan ke Cabang</button>
-      </div>
-    `;
-    openModal(false);
-  }
-
-  /* ---------- Blog & Edukasi Anabul ---------- */
-  function getBlogsPerPage() {
-    if (window.innerWidth <= 960) return 20; // mobile/tablet tampilkan semua dengan scroll panel
-    return 3; // desktop 3 kartu sejajar agar tetap zero-scroll
-  }
-
-  function renderBlogFilters() {
-    if (!els.blogFilters || !Array.isArray(DATA.blogCategories)) return;
-    els.blogFilters.innerHTML = DATA.blogCategories.map((cat) => {
-      const active = state.blogCategory === cat.id ? "is-active" : "";
-      return `<button type="button" class="chip ${active}" data-blog-cat="${cat.id}" role="tab" aria-selected="${active ? "true" : "false"}">${escapeHtml(cat.label)}</button>`;
-    }).join("");
-  }
-
-  function getFilteredBlogs() {
-    const posts = Array.isArray(DATA.blogPosts) ? DATA.blogPosts : [];
-    const q = state.blogSearch.trim().toLowerCase();
-    return posts.filter((post) => {
-      const matchCat = state.blogCategory === "all" || post.category === state.blogCategory;
-      const matchQuery = !q ||
-        post.title.toLowerCase().includes(q) ||
-        post.excerpt.toLowerCase().includes(q) ||
-        post.categoryLabel.toLowerCase().includes(q);
-      return matchCat && matchQuery;
-    });
-  }
-
-  function renderBlogs() {
-    if (!els.blogGrid) return;
-    const items = getFilteredBlogs();
-    const perPage = getBlogsPerPage();
-    const totalPages = Math.max(1, Math.ceil(items.length / perPage));
-    if (state.blogPage > totalPages) state.blogPage = totalPages;
-
-    const start = (state.blogPage - 1) * perPage;
-    const pageItems = items.slice(start, start + perPage);
-
-    els.blogPager.style.visibility = totalPages > 1 ? "visible" : "hidden";
-    els.blogPageInfo.textContent = `${state.blogPage} / ${totalPages}`;
-    els.blogPrev.disabled = state.blogPage <= 1;
-    els.blogNext.disabled = state.blogPage >= totalPages;
-
-    if (!pageItems.length) {
-      els.blogGrid.innerHTML = `<div class="empty-state">Artikel belum ditemukan. Coba kata kunci atau topik lain.</div>`;
-      return;
-    }
-
-    els.blogGrid.innerHTML = pageItems.map((post) => `
-      <article class="blog-card" data-blog-id="${escapeHtml(post.id)}" tabindex="0" role="button" aria-label="Baca artikel ${escapeHtml(post.title)}">
-        <div class="blog-card-top">
-          <div class="blog-card-badges">
-            <span class="pill-badge tone-${escapeHtml(post.tone)}">${escapeHtml(post.categoryLabel)}</span>
-            <span class="blog-read-time">${escapeHtml(post.readTime)}</span>
-          </div>
-          <span class="blog-art">${ICONS[post.icon] || ICONS.paw}</span>
-        </div>
-        <h3>${escapeHtml(post.title)}</h3>
-        <p>${escapeHtml(post.excerpt)}</p>
-        <div class="blog-card-foot">
-          <span class="blog-meta-date">${escapeHtml(post.date)}</span>
-          <span class="blog-read-cta">Baca artikel &rarr;</span>
-        </div>
-      </article>
-    `).join("");
-  }
-
-  function openBlogModal(blogId) {
-    const post = (DATA.blogPosts || []).find((b) => b.id === blogId);
-    if (!post) return;
-
-    const paragraphsHtml = (post.paragraphs || [])
-      .map((p) => `<p class="article-paragraph">${escapeHtml(p)}</p>`)
-      .join("");
-
-    const tipsHtml = Array.isArray(post.tips) && post.tips.length
-      ? `
-        <div class="article-tips-box">
-          <h4>Poin Penting Perawatan</h4>
-          <ul class="article-tips-list">
-            ${post.tips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join("")}
-          </ul>
-        </div>
-      `
-      : "";
-
-    els.modalBody.innerHTML = `
-      <div class="article-modal-head">
-        <div class="modal-badges">
-          <span class="pill-badge tone-${escapeHtml(post.tone)}">${escapeHtml(post.categoryLabel)}</span>
-          <span class="pill-badge tone-butter">${escapeHtml(post.readTime)}</span>
-        </div>
-        <h3 class="modal-title article-modal-title" id="modal-title">${escapeHtml(post.title)}</h3>
-        <p class="modal-sub">Ditulis oleh ${escapeHtml(post.author)} &bull; ${escapeHtml(post.date)}</p>
-      </div>
-      <div class="article-modal-body">
-        ${paragraphsHtml}
-        ${tipsHtml}
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-secondary btn-sm" id="modal-close-secondary">Tutup</button>
-        <button type="button" class="btn btn-primary btn-sm" data-modal-nav="product">Lihat Pakan &amp; Produk</button>
-      </div>
-    `;
-    openModal(true);
-  }
-
-  /* ---------- Karyawan ---------- */
-  function hasPhoto(emp) {
-    return typeof emp.photo === "string" && emp.photo.trim().length > 0;
-  }
-
-  function renderAvatarContent(emp) {
-    if (hasPhoto(emp)) {
-      const safeInitials = escapeHtml(emp.initials);
-      return `<img src="${escapeHtml(emp.photo)}" alt="Foto ${escapeHtml(emp.name)}" class="avatar-photo" loading="lazy" onerror="if(!this.dataset.triedJpg && /\.jpeg$/i.test(this.src)){this.dataset.triedJpg='1';this.src=this.src.replace(/\.jpeg$/i,'.jpg');return;}this.parentElement.classList.remove('has-photo');this.outerHTML='<span>${safeInitials}</span>';" />`;
-    }
-    return `<span>${escapeHtml(emp.initials)}</span>`;
-  }
-
-  function buildSocialButton(emp, social, compact) {
-    const pName = getSocialLabel(social.platform);
-    const hasUrl = isRealUrl(social.url);
-    const ariaLabel = `Kenalan dengan ${emp.nickname} via ${pName}`;
-    const cls = `social-btn is-${escapeHtml(social.platform)} ${compact ? "icon-only" : ""}`;
-    const inner = compact
-      ? `${getSocialIcon(social.platform)}`
-      : `${getSocialIcon(social.platform)}<span>${escapeHtml(pName)}</span>`;
-
-    if (hasUrl) {
-      return `<a href="${escapeHtml(social.url)}" target="_blank" rel="noopener noreferrer" class="${cls}" title="${escapeHtml(ariaLabel)} (${escapeHtml(social.handle)})" aria-label="${escapeHtml(ariaLabel)}" data-stop-card="true">${inner}</a>`;
-    }
-
-    return `<button type="button" class="${cls}" title="${escapeHtml(ariaLabel)}" aria-label="${escapeHtml(ariaLabel)}" data-emp-social="${escapeHtml(emp.id)}" data-social-platform="${escapeHtml(social.platform)}" data-stop-card="true">${inner}</button>`;
-  }
-
-  function buildEmployeeCard(emp) {
-    const isManager = emp.roleType === "manager";
-    const socials = Array.isArray(emp.socials) ? emp.socials : [];
-    const compactIcons = isManager && socials.length > 1;
-    const socialsHtml = socials.map((s) => buildSocialButton(emp, s, compactIcons)).join("");
-    const quoteHtml = emp.quote
-      ? `<p class="emp-quote" title="${escapeHtml(emp.quote)}">&ldquo;${escapeHtml(emp.quote)}&rdquo;</p>`
-      : "";
-
-    const rightActionHtml = isManager || socials.length === 0
-      ? `<span class="bio-hint">Lihat bio &rarr;</span>`
-      : `<div class="social-row">${socialsHtml}</div>`;
-
-    return `
-      <article class="emp-card ${isManager ? "is-manager" : ""}" data-employee-id="${escapeHtml(emp.id)}" tabindex="0" role="button" aria-label="Lihat profil ${escapeHtml(emp.name)}">
-        <div class="emp-top">
-          <div class="avatar tone-${escapeHtml(emp.tone)} ${hasPhoto(emp) ? "has-photo" : ""}" aria-hidden="true">${renderAvatarContent(emp)}</div>
-          <div class="emp-meta">
-            <h3 class="emp-name" title="${escapeHtml(emp.name)}">${escapeHtml(emp.name)}</h3>
-            <p class="emp-branch" title="${escapeHtml(emp.branch)}">${escapeHtml(emp.branch)}</p>
-          </div>
-        </div>
-        ${quoteHtml}
-        <div class="emp-bottom">
-          <span class="role-badge ${isManager ? "role-manager" : "role-crew"}">${escapeHtml(emp.roleLabel)}</span>
-          ${rightActionHtml}
-        </div>
-      </article>
-    `;
-  }
-
-  function renderEmployees() {
-    const managers = DATA.employees.filter((e) => e.roleType === "manager");
-    const crew = DATA.employees.filter((e) => e.roleType === "crew");
-    let html = "";
-
-    if (state.employeeFilter === "all" || state.employeeFilter === "manager") {
-      html += `
-        <div>
-          <div class="emp-group-label">Kepala Toko (3 Cabang)</div>
-          <div class="manager-grid">${managers.map(buildEmployeeCard).join("")}</div>
-        </div>
-      `;
-    }
-
-    if (state.employeeFilter === "all" || state.employeeFilter === "crew") {
-      html += `
-        <div>
-          <div class="emp-group-label">Tim Crew</div>
-          <div class="crew-grid">${crew.map(buildEmployeeCard).join("")}</div>
-        </div>
-      `;
-    }
-
-    els.employeeStage.innerHTML = html;
-  }
-
-  function openEmployeeModal(empId) {
-    const emp = DATA.employees.find((e) => e.id === empId);
-    if (!emp) return;
-    const isManager = emp.roleType === "manager";
-    const socials = Array.isArray(emp.socials) ? emp.socials : [];
-    const quoteBanner = emp.quote
-      ? `<div class="modal-quote">&ldquo;${escapeHtml(emp.quote)}&rdquo;</div>`
-      : "";
-
-    if (isManager || socials.length === 0) {
-      els.modalBody.innerHTML = `
-        <div class="modal-manager-hero">
-          <div class="modal-photo-frame tone-${escapeHtml(emp.tone)} ${hasPhoto(emp) ? "has-photo" : ""}">
-            ${renderAvatarContent(emp)}
-          </div>
-          <h3 class="modal-title" id="modal-title">${escapeHtml(emp.name)}</h3>
-          <p class="modal-sub">${escapeHtml(emp.branch)}</p>
-          <div class="modal-badges">
-            <span class="role-badge role-manager">${escapeHtml(emp.roleLabel)}</span>
-          </div>
-          ${quoteBanner}
-        </div>
-        <div class="modal-bio-card">
-          <h4>Tentang Kepala Toko</h4>
-          <p class="modal-bio-text">${escapeHtml(emp.bio)}</p>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-primary btn-sm" id="modal-close-secondary">Tutup</button>
-        </div>
-      `;
-      openModal(false);
-      return;
-    }
-
-    const socialItems = socials.map((s) => {
-      const pName = getSocialLabel(s.platform);
-      const hasUrl = isRealUrl(s.url);
-      if (hasUrl) {
-        return `
-          <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="modal-social-link is-${escapeHtml(s.platform)}">
-            <span class="modal-social-left">${getSocialIcon(s.platform)}<span>${escapeHtml(pName)} &bull; ${escapeHtml(s.handle)}</span></span>
-            <span class="modal-social-right">Buka profil ${ICONS.external}</span>
-          </a>
-        `;
-      }
-      return `
-        <button type="button" class="modal-social-link is-${escapeHtml(s.platform)}" data-placeholder-notice="${escapeHtml(emp.name)}|${escapeHtml(pName)}">
-          <span class="modal-social-left">${getSocialIcon(s.platform)}<span>${escapeHtml(pName)} &bull; ${escapeHtml(s.handle)}</span></span>
-          <span class="modal-social-right">Belum diisi</span>
-        </button>
-      `;
-    }).join("");
-
-    const hasPendingLink = socials.some((s) => !isRealUrl(s.url));
-
-    els.modalBody.innerHTML = `
-      <div class="modal-header">
-        <div class="modal-avatar tone-${escapeHtml(emp.tone)} ${hasPhoto(emp) ? "has-photo" : ""}">${renderAvatarContent(emp)}</div>
-        <div>
-          <h3 class="modal-title" id="modal-title">${escapeHtml(emp.name)}</h3>
-          <p class="modal-sub">${escapeHtml(emp.branch)}</p>
-          <div class="modal-badges">
-            <span class="role-badge role-crew">${escapeHtml(emp.roleLabel)}</span>
-          </div>
-        </div>
-      </div>
-      ${quoteBanner}
-      <p class="modal-text">${escapeHtml(emp.bio)}</p>
-      <div class="modal-social-box">
-        <h4>Yuk Saling Berkenalan</h4>
-        <div class="modal-social-list">${socialItems}</div>
-        ${hasPendingLink ? `<p class="modal-hint">Catatan pemilik: tautan profil asli belum diisi. Tambahkan <code>url</code> dan <code>handle</code> di file <code>js/data.js</code> agar tombol langsung membuka akun asli.</p>` : ""}
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="modal-close-secondary">Tutup</button>
-      </div>
-    `;
-    openModal(false);
-  }
-
-  /* ---------- Kontak & Cabang ---------- */
-  function renderBranches() {
-    els.branchGrid.innerHTML = DATA.branches.map((branch) => {
-      const hasWa = isRealUrl(branch.whatsappUrl);
-      const hasMaps = isRealUrl(branch.mapsUrl);
-
-      const waBtn = hasWa
-        ? `<a href="${escapeHtml(branch.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm"><span class="btn-icon">${ICONS.phone}</span><span>WhatsApp</span></a>`
-        : `<button type="button" class="btn btn-primary btn-sm" data-branch-notice="Nomor WhatsApp ${escapeHtml(branch.name)} belum diisi. Perbarui di file js/data.js."><span class="btn-icon">${ICONS.phone}</span><span>WhatsApp</span></button>`;
-
-      const mapsBtn = hasMaps
-        ? `<a href="${escapeHtml(branch.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm"><span class="btn-icon">${ICONS.pin}</span><span>Buka Peta</span></a>`
-        : `<button type="button" class="btn btn-secondary btn-sm" data-branch-notice="Tautan Google Maps ${escapeHtml(branch.name)} belum diisi. Perbarui di file js/data.js."><span class="btn-icon">${ICONS.pin}</span><span>Buka Peta</span></button>`;
-
-      return `
-        <article class="branch-card">
-          <div class="branch-head">
-            <div class="branch-icon tone-${escapeHtml(branch.tone)}">${ICONS.store}</div>
-            <div>
-              <h3>${escapeHtml(branch.name)}</h3>
-              <small>Kepala Toko: ${escapeHtml(branch.manager)}</small>
-            </div>
-          </div>
-          <div class="branch-details">
-            <div class="detail-line">${ICONS.clock}<span>${escapeHtml(branch.hours)}</span></div>
-            <div class="detail-line">${ICONS.pin}<span>${escapeHtml(branch.address)}</span></div>
-            <div class="detail-line">${ICONS.phone}<span>${escapeHtml(branch.whatsappDisplay)}</span></div>
-          </div>
-          <div class="branch-actions">
-            ${waBtn}
-            ${mapsBtn}
-          </div>
-        </article>
-      `;
-    }).join("");
-
-    els.officialSocials.innerHTML = DATA.store.officialSocials.map((s) => {
-      const pName = getSocialLabel(s.platform);
-      if (isRealUrl(s.url)) {
-        return `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="social-btn is-${escapeHtml(s.platform)}">${getSocialIcon(s.platform)}<span>${escapeHtml(s.label)}</span></a>`;
-      }
-      return `<button type="button" class="social-btn is-${escapeHtml(s.platform)}" data-branch-notice="Tautan ${escapeHtml(pName)} resmi Ardy Petshop belum diisi di file js/data.js.">${getSocialIcon(s.platform)}<span>${escapeHtml(s.label)}</span></button>`;
-    }).join("");
-  }
-
-  /* ---------- Modal Helper ---------- */
-  function openModal(isArticle) {
-    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    if (els.modalCard) {
-      els.modalCard.classList.toggle("is-article-modal", Boolean(isArticle));
-    }
-    els.modalBackdrop.hidden = false;
-    els.modalClose.focus();
+  /* =========================================================
+     4. MODAL DETAIL
+     ========================================================= */
+  function openModal(html) {
+    const modal = document.getElementById("ap-modal");
+    const body = document.getElementById("ap-modal-body");
+    if (!modal || !body) return;
+    body.innerHTML = html;
+    modal.hidden = false;
   }
 
   function closeModal() {
-    els.modalBackdrop.hidden = true;
-    if (els.modalCard) {
-      els.modalCard.classList.remove("is-article-modal");
-    }
-    els.modalBody.innerHTML = "";
-    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
-      lastFocusedEl.focus();
-      lastFocusedEl = null;
-    }
+    const modal = document.getElementById("ap-modal");
+    if (modal) modal.hidden = true;
   }
 
-  /* ---------- Event Listeners ---------- */
-  document.addEventListener("click", (e) => {
-    // 1. Klik navigasi antar panel
-    const navTarget = e.target.closest("[data-nav]");
-    if (navTarget) {
-      switchPanel(navTarget.getAttribute("data-nav"));
-      return;
-    }
-
-    // 2. Navigasi dari dalam modal
-    const modalNav = e.target.closest("[data-modal-nav]");
-    if (modalNav) {
-      closeModal();
-      switchPanel(modalNav.getAttribute("data-modal-nav"));
-      return;
-    }
-
-    // 3. Tutup modal tombol sekunder
-    if (e.target.closest("#modal-close-secondary")) {
-      closeModal();
-      return;
-    }
-
-    // 4. Filter produk
-    const prodCat = e.target.closest("[data-prod-cat]");
-    if (prodCat) {
-      state.productCategory = prodCat.getAttribute("data-prod-cat");
-      state.productPage = 1;
-      renderProductFilters();
-      renderProducts();
-      return;
-    }
-
-    // 4b. Filter blog
-    const blogCat = e.target.closest("[data-blog-cat]");
-    if (blogCat) {
-      state.blogCategory = blogCat.getAttribute("data-blog-cat");
-      state.blogPage = 1;
-      renderBlogFilters();
-      renderBlogs();
-      return;
-    }
-
-    // 5. Filter karyawan
-    const empFilter = e.target.closest("[data-emp-filter]");
-    if (empFilter) {
-      state.employeeFilter = empFilter.getAttribute("data-emp-filter");
-      els.employeeFilters.querySelectorAll(".chip").forEach((c) => {
-        c.classList.toggle("is-active", c === empFilter);
+  function initModal() {
+    const modal = document.getElementById("ap-modal");
+    const closeBtn = document.getElementById("ap-modal-close");
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    if (modal) {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
       });
-      renderEmployees();
-      return;
     }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+  }
 
-    // 6. Klik tombol sosmed karyawan
-    const empSocial = e.target.closest("[data-emp-social]");
-    if (empSocial) {
-      e.stopPropagation();
-      const empId = empSocial.getAttribute("data-emp-social");
-      const platform = empSocial.getAttribute("data-social-platform");
-      const emp = DATA.employees.find((x) => x.id === empId);
-      if (emp) {
-        openEmployeeModal(empId);
-        showToast(`Tautan ${getSocialLabel(platform)} ${emp.nickname} dapat diisi di file js/data.js.`);
-      }
-      return;
-    }
+  /* =========================================================
+     5. RENDER KATALOG PRODUK
+     ========================================================= */
+  function renderProducts() {
+    const data = window.ARDY_DATA;
+    if (!data) return;
 
-    // 7. Klik link sosmed eksternal di dalam kartu -> jangan buka modal kartu
-    if (e.target.closest("[data-stop-card]")) {
-      return;
-    }
+    const filterWrap = document.getElementById("ap-product-filters");
+    const gridWrap = document.getElementById("ap-product-grid");
+    if (!filterWrap || !gridWrap) return;
 
-    // 8. Klik pemberitahuan placeholder di modal
-    const placeholderNotice = e.target.closest("[data-placeholder-notice]");
-    if (placeholderNotice) {
-      const [name, platform] = placeholderNotice.getAttribute("data-placeholder-notice").split("|");
-      showToast(`Tautan ${platform} ${name} belum diisi. Edit bagian url di js/data.js.`);
-      return;
-    }
+    filterWrap.innerHTML = data.productCategories
+      .map(
+        (cat) => `
+          <button type="button" class="ap-filter-chip ${state.productCategory === cat.id ? "is-active" : ""}" data-prod-cat="${cat.id}">
+            ${escapeHtml(cat.label)}
+          </button>
+        `
+      )
+      .join("");
 
-    // 9. Klik pemberitahuan cabang
-    const branchNotice = e.target.closest("[data-branch-notice]");
-    if (branchNotice) {
-      showToast(branchNotice.getAttribute("data-branch-notice"));
-      return;
-    }
+    filterWrap.querySelectorAll("[data-prod-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.productCategory = btn.getAttribute("data-prod-cat");
+        renderProducts();
+      });
+    });
 
-    // 10. Klik kartu produk
-    const prodCard = e.target.closest("[data-product-id]");
-    if (prodCard) {
-      openProductModal(prodCard.getAttribute("data-product-id"));
-      return;
-    }
+    const filtered =
+      state.productCategory === "all"
+        ? data.products
+        : data.products.filter((p) => p.category === state.productCategory);
 
-    // 10b. Klik kartu blog
-    const blogCard = e.target.closest("[data-blog-id]");
-    if (blogCard) {
-      openBlogModal(blogCard.getAttribute("data-blog-id"));
-      return;
-    }
+    gridWrap.innerHTML = filtered
+      .map(
+        (item) => `
+          <article class="ap-item-card">
+            <div class="ap-item-top">
+              <span class="ap-icon-box ap-tone-${escapeHtml(item.tone || "peach")}">
+                ${iconSvg(item.icon)}
+              </span>
+              <span class="ap-tag-pill">${escapeHtml(item.badge || item.categoryLabel)}</span>
+            </div>
+            <h3>${escapeHtml(item.name)}</h3>
+            <p>${escapeHtml(item.summary)}</p>
+            <button type="button" class="ap-link-btn" data-prod-id="${escapeHtml(item.id)}">
+              Detail Produk →
+            </button>
+          </article>
+        `
+      )
+      .join("");
 
-    // 11. Klik kartu karyawan
-    const empCard = e.target.closest("[data-employee-id]");
-    if (empCard) {
-      openEmployeeModal(empCard.getAttribute("data-employee-id"));
-      return;
-    }
-  });
-
-  // Keyboard support untuk kartu karyawan & kartu blog
-  els.employeeStage.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      const card = e.target.closest("[data-employee-id]");
-      if (card && e.target === card) {
-        e.preventDefault();
-        openEmployeeModal(card.getAttribute("data-employee-id"));
-      }
-    }
-  });
-
-  if (els.blogGrid) {
-    els.blogGrid.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        const card = e.target.closest("[data-blog-id]");
-        if (card && e.target === card) {
-          e.preventDefault();
-          openBlogModal(card.getAttribute("data-blog-id"));
+    gridWrap.querySelectorAll("[data-prod-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-prod-id");
+        const prod = data.products.find((p) => p.id === id);
+        if (!prod) return;
+        openModal(`
+          <div class="ap-modal-head">
+            <span class="ap-icon-box ap-tone-${escapeHtml(prod.tone || "peach")}">${iconSvg(prod.icon)}</span>
+            <div>
+              <span class="ap-tag-pill">${escapeHtml(prod.categoryLabel)} • ${escapeHtml(prod.badge)}</span>
+              <h3 id="ap-modal-title" style="margin:6px 0 0;">${escapeHtml(prod.name)}</h3>
+            </div>
+          </div>
+          <p class="ap-modal-text">${escapeHtml(prod.summary)}</p>
+          <p class="ap-modal-text">${escapeHtml(prod.details)}</p>
+          <div class="ap-hero-cta" style="margin-top:14px;">
+            <button type="button" class="ap-btn ap-btn-primary" id="ap-modal-ask-branch">Tanya Stok Cabang</button>
+          </div>
+        `);
+        const askBtn = document.getElementById("ap-modal-ask-branch");
+        if (askBtn) {
+          askBtn.addEventListener("click", () => {
+            closeModal();
+            switchView("contact", true);
+          });
         }
-      }
+      });
     });
   }
 
-  els.productSearch.addEventListener("input", (e) => {
-    state.productSearch = e.target.value;
-    state.productPage = 1;
-    renderProducts();
-  });
+  /* =========================================================
+     6. RENDER BLOG & ARTIKEL OTOMATIS (articles.json)
+     ========================================================= */
+  async function loadAllBlogPosts() {
+    const data = window.ARDY_DATA;
+    const basePosts = data && Array.isArray(data.blogPosts) ? data.blogPosts.slice() : [];
 
-  els.prodPrev.addEventListener("click", () => {
-    if (state.productPage > 1) {
-      state.productPage -= 1;
-      renderProducts();
-    }
-  });
-
-  els.prodNext.addEventListener("click", () => {
-    state.productPage += 1;
-    renderProducts();
-  });
-
-  if (els.blogSearch) {
-    els.blogSearch.addEventListener("input", (e) => {
-      state.blogSearch = e.target.value;
-      state.blogPage = 1;
-      renderBlogs();
-    });
-  }
-
-  if (els.blogPrev) {
-    els.blogPrev.addEventListener("click", () => {
-      if (state.blogPage > 1) {
-        state.blogPage -= 1;
-        renderBlogs();
-      }
-    });
-  }
-
-  if (els.blogNext) {
-    els.blogNext.addEventListener("click", () => {
-      state.blogPage += 1;
-      renderBlogs();
-    });
-  }
-
-  els.modalClose.addEventListener("click", closeModal);
-  els.modalBackdrop.addEventListener("click", (e) => {
-    if (e.target === els.modalBackdrop) closeModal();
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !els.modalBackdrop.hidden) {
-      closeModal();
-      return;
-    }
-    const tag = document.activeElement?.tagName;
-    if (tag === "INPUT" || tag === "TEXTAREA" || !els.modalBackdrop.hidden) return;
-    const idx = PANELS.indexOf(state.activePanel);
-    if (e.key === "ArrowRight" && idx < PANELS.length - 1) {
-      switchPanel(PANELS[idx + 1]);
-    } else if (e.key === "ArrowLeft" && idx > 0) {
-      switchPanel(PANELS[idx - 1]);
-    }
-  });
-
-  window.addEventListener("resize", () => {
-    renderProducts();
-    renderBlogs();
-  });
-
-  /* ---------- Muat Artikel Otomatis dari articles.json ---------- */
-  async function loadDynamicArticles() {
     try {
-      const response = await fetch("./articles.json?v=" + Date.now());
-      if (!response.ok) return;
-      const autoPosts = await response.json();
-      if (!Array.isArray(autoPosts) || !autoPosts.length) return;
+      const res = await fetch(`./articles.json?v=${Date.now()}`);
+      if (res.ok) {
+        const payload = await res.json();
+        const rawList = Array.isArray(payload) ? payload : Array.isArray(payload.articles) ? payload.articles : [];
 
-      const existingIds = new Set((DATA.blogPosts || []).map((p) => p.id));
-      const newUniquePosts = autoPosts.filter((p) => p && p.id && !existingIds.has(p.id));
+        const normalized = rawList
+          .filter((a) => a && a.title)
+          .map((a, idx) => {
+            const cat = (a.category || "perawatan").toLowerCase();
+            const iconMap = {
+              kucing: "petCat",
+              anjing: "petDog",
+              kelinci: "petRabbit",
+              hamster: "petHamster"
+            };
+            const toneMap = {
+              kucing: "peach",
+              anjing: "mint",
+              kelinci: "sky",
+              hamster: "butter"
+            };
+            const paragraphs = Array.isArray(a.paragraphs)
+              ? a.paragraphs
+              : typeof a.content === "string"
+                ? a.content.split(/\n+/).filter(Boolean)
+                : [a.excerpt || ""];
 
-      if (newUniquePosts.length) {
-        DATA.blogPosts = [...newUniquePosts, ...(DATA.blogPosts || [])];
-        renderBlogs();
+            return {
+              id: a.id || `auto-${idx}`,
+              title: a.title,
+              category: cat,
+              categoryLabel: a.categoryLabel || cat.charAt(0).toUpperCase() + cat.slice(1),
+              tone: a.tone || toneMap[cat] || "peach",
+              icon: a.icon || iconMap[cat] || "paw",
+              readTime: a.readTime || "3 mnt baca",
+              date: a.date || "Terbaru",
+              author: a.author || "Tim Ardy Petshop",
+              excerpt: a.excerpt || paragraphs[0] || "",
+              paragraphs,
+              tips: Array.isArray(a.tips) ? a.tips : []
+            };
+          });
+
+        const seenTitles = new Set(normalized.map((p) => p.title.toLowerCase().trim()));
+        const uniqueBase = basePosts.filter((p) => !seenTitles.has(p.title.toLowerCase().trim()));
+        state.allBlogPosts = [...normalized, ...uniqueBase];
+        renderBlog();
+        return;
       }
-    } catch (_) {
-      // Tetap gunakan artikel bawaan di js/data.js jika articles.json belum tersedia
+    } catch (_) {}
+
+    state.allBlogPosts = basePosts;
+    renderBlog();
+  }
+
+  function renderBlog() {
+    const data = window.ARDY_DATA;
+    const filterWrap = document.getElementById("ap-blog-filters");
+    const gridWrap = document.getElementById("ap-blog-grid");
+    if (!data || !filterWrap || !gridWrap) return;
+
+    filterWrap.innerHTML = data.blogCategories
+      .map(
+        (cat) => `
+          <button type="button" class="ap-filter-chip ${state.blogCategory === cat.id ? "is-active" : ""}" data-blog-cat="${cat.id}">
+            ${escapeHtml(cat.label)}
+          </button>
+        `
+      )
+      .join("");
+
+    filterWrap.querySelectorAll("[data-blog-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.blogCategory = btn.getAttribute("data-blog-cat");
+        renderBlog();
+      });
+    });
+
+    const filtered =
+      state.blogCategory === "all"
+        ? state.allBlogPosts
+        : state.allBlogPosts.filter((post) => post.category === state.blogCategory);
+
+    gridWrap.innerHTML = filtered
+      .map(
+        (post) => `
+          <article class="ap-item-card">
+            <div class="ap-item-top">
+              <span class="ap-icon-box ap-tone-${escapeHtml(post.tone || "peach")}">
+                ${iconSvg(post.icon)}
+              </span>
+              <span class="ap-tag-pill">${escapeHtml(post.categoryLabel)} • ${escapeHtml(post.readTime)}</span>
+            </div>
+            <h3>${escapeHtml(post.title)}</h3>
+            <p>${escapeHtml(post.excerpt)}</p>
+            <div class="ap-card-foot">
+              <small>${escapeHtml(post.date)}</small>
+              <button type="button" class="ap-link-btn" data-blog-id="${escapeHtml(post.id)}">
+                Baca Artikel →
+              </button>
+            </div>
+          </article>
+        `
+      )
+      .join("");
+
+    gridWrap.querySelectorAll("[data-blog-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-blog-id");
+        const post = state.allBlogPosts.find((p) => p.id === id);
+        if (!post) return;
+
+        const parasHtml = (post.paragraphs || [])
+          .map((p) => `<p class="ap-modal-text">${escapeHtml(p)}</p>`)
+          .join("");
+
+        const tipsHtml =
+          post.tips && post.tips.length
+            ? `
+              <div class="ap-modal-tips">
+                <strong>Tips Praktis:</strong>
+                <ul>
+                  ${post.tips.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
+                </ul>
+              </div>
+            `
+            : "";
+
+        openModal(`
+          <div class="ap-modal-head">
+            <span class="ap-icon-box ap-tone-${escapeHtml(post.tone || "peach")}">${iconSvg(post.icon)}</span>
+            <div>
+              <span class="ap-tag-pill">${escapeHtml(post.categoryLabel)} • ${escapeHtml(post.date)} • ${escapeHtml(post.readTime)}</span>
+              <h3 id="ap-modal-title" style="margin:6px 0 0;">${escapeHtml(post.title)}</h3>
+            </div>
+          </div>
+          ${parasHtml}
+          ${tipsHtml}
+        `);
+      });
+    });
+  }
+
+  /* =========================================================
+     7. RENDER TIM & KARYAWAN (KEPALA TOKO + CREW)
+     ========================================================= */
+  function renderEmployees() {
+    const data = window.ARDY_DATA;
+    if (!data || !Array.isArray(data.employees)) return;
+
+    const managersWrap = document.getElementById("ap-managers-grid");
+    const crewWrap = document.getElementById("ap-crew-grid");
+    if (!managersWrap || !crewWrap) return;
+
+    const renderCard = (emp) => {
+      const socialsHtml =
+        emp.socials && emp.socials.length
+          ? emp.socials
+              .map((s) =>
+                s.url
+                  ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="ap-social-pill">${escapeHtml(s.label)}: ${escapeHtml(s.handle)}</a>`
+                  : `<span class="ap-social-pill">${escapeHtml(s.handle)}</span>`
+              )
+              .join("")
+          : "";
+
+      return `
+        <article class="ap-emp-card">
+          <div class="ap-emp-top">
+            <div class="ap-avatar ap-tone-${escapeHtml(emp.tone || "peach")}">
+              <img
+                src="${escapeHtml(emp.photo)}"
+                alt="${escapeHtml(emp.name)}"
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <span class="ap-avatar-initials" style="display:none;">${escapeHtml(emp.initials)}</span>
+            </div>
+            <div>
+              <span class="ap-tag-pill">${escapeHtml(emp.roleLabel)} • ${escapeHtml(emp.branch)}</span>
+              <h3>${escapeHtml(emp.name)}</h3>
+              <em class="ap-emp-quote">“${escapeHtml(emp.quote)}”</em>
+            </div>
+          </div>
+          <p>${escapeHtml(emp.bio)}</p>
+          ${socialsHtml ? `<div class="ap-emp-socials">${socialsHtml}</div>` : ""}
+        </article>
+      `;
+    };
+
+    const managers = data.employees.filter((e) => e.roleType === "manager");
+    const crew = data.employees.filter((e) => e.roleType !== "manager");
+
+    managersWrap.innerHTML = managers.map(renderCard).join("");
+    crewWrap.innerHTML = crew.map(renderCard).join("");
+  }
+
+  /* =========================================================
+     8. RENDER CABANG & KONTAK
+     ========================================================= */
+  function renderBranches() {
+    const data = window.ARDY_DATA;
+    const grid = document.getElementById("ap-branches-grid");
+    if (!data || !grid) return;
+
+    grid.innerHTML = data.branches
+      .map(
+        (b) => `
+          <article class="ap-branch-card">
+            <div class="ap-branch-top">
+              <span class="ap-icon-box ap-tone-${escapeHtml(b.tone || "peach")}">${iconSvg("paw")}</span>
+              <div>
+                <h3>${escapeHtml(b.name)}</h3>
+                <small>Kepala Toko: <strong>${escapeHtml(b.manager)}</strong></small>
+              </div>
+            </div>
+            <p class="ap-branch-addr">${escapeHtml(b.address)}</p>
+            <p class="ap-branch-hours">${escapeHtml(b.hours)}</p>
+            <div class="ap-branch-actions">
+              <a href="${escapeHtml(b.whatsappUrl)}" target="_blank" rel="noopener noreferrer" class="ap-btn ap-btn-mint ap-btn-sm">
+                WhatsApp (${escapeHtml(b.whatsappDisplay)})
+              </a>
+              <a href="${escapeHtml(b.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="ap-btn ap-btn-soft ap-btn-sm">
+                Google Maps
+              </a>
+            </div>
+          </article>
+        `
+      )
+      .join("");
+  }
+
+  /* =========================================================
+     9. INISIALISASI IKON STATIS & SERVICE WORKER
+     ========================================================= */
+  function hydrateStaticIcons() {
+    const brandLogo = document.getElementById("ap-brand-logo");
+    if (brandLogo) brandLogo.innerHTML = iconSvg("paw");
+
+    document.querySelectorAll("[data-icon]").forEach((el) => {
+      const name = el.getAttribute("data-icon");
+      el.innerHTML = iconSvg(name);
+    });
+
+    const yearEl = document.getElementById("ap-year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  function registerServiceWorker() {
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
     }
   }
 
-  /* ---------- Inisialisasi ---------- */
-  if (els.currentYear) {
-    els.currentYear.textContent = String(new Date().getFullYear());
-  }
-  hydrateIcons();
-  initTheme();
-  updateStoreStatus();
-  setInterval(updateStoreStatus, 60000);
-  renderDots();
-  renderProductFilters();
-  renderProducts();
-  renderBlogFilters();
-  renderBlogs();
-  renderEmployees();
-  renderBranches();
-  loadDynamicArticles();
+  document.addEventListener("DOMContentLoaded", () => {
+    initTheme();
+    hydrateStaticIcons();
+    updateStoreStatus();
+    initModal();
+    initNavigation();
+    renderProducts();
+    renderEmployees();
+    renderBranches();
+    loadAllBlogPosts();
+    registerServiceWorker();
+  });
 })();
