@@ -32,6 +32,7 @@
     })();
   </script>
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/game.css" />
 </head>
 <body>
   <div class="app-shell">
@@ -58,11 +59,10 @@
           <span class="nav-icon" data-icon="book"></span>
           <span>Blog</span>
         </button>
-        <span class="nav-btn is-coming-soon" aria-disabled="true">
-          <span class="nav-soon-tag">Coming Soon</span>
+        <button type="button" class="nav-btn" data-nav="game">
           <span class="nav-icon" data-icon="gamepad"></span>
           <span>Game</span>
-        </span>
+        </button>
         <button type="button" class="nav-btn" data-nav="contact">
           <span class="nav-icon" data-icon="pin"></span>
           <span>Kontak</span>
@@ -215,6 +215,245 @@
         </div>
       </section>
 
+      <!-- 2C. GAME -->
+      <section class="panel" id="panel-game" data-panel="game" aria-label="Zona Game Anabul">
+        <div class="section-shell game-shell">
+          <!-- Tampilan 1: Pilihan Game (Hub) -->
+          <div class="game-view is-active" id="game-view-hub">
+            <div class="section-head head-row">
+              <div>
+                <h2 class="section-title">Zona Bermain Anabul</h2>
+                <p class="section-sub">Pilih mini-game seru bertema anabul untuk menguji refleks dan daya ingatmu.</p>
+              </div>
+              <div class="game-hub-stats" aria-label="Rekor skor tertinggi">
+                <span class="pill-badge tone-peach" id="hub-best-catcher">Rekor Tangkap: 0</span>
+                <span class="pill-badge tone-mint" id="hub-best-memory">Rekor Kartu: -</span>
+              </div>
+            </div>
+
+            <div class="game-hub-grid">
+              <article class="game-select-card tone-card-peach" data-launch-game="catcher" tabindex="0" role="button" aria-label="Mainkan game Tangkap Pakan Anabul">
+                <div class="game-card-top">
+                  <span class="pill-badge tone-peach">Refleks &amp; Ketangkasan</span>
+                  <span class="game-card-record" id="card-best-catcher">Skor Terbaik: 0</span>
+                </div>
+                <div class="game-card-body">
+                  <div class="game-card-art" id="hub-art-catcher" aria-hidden="true"></div>
+                  <div class="game-card-info">
+                    <h3>Tangkap Pakan Anabul</h3>
+                    <p>Geser mangkuk makan untuk menangkap dry food, ikan, dan wet food favorit anabul sambil menghindari benda nakal!</p>
+                  </div>
+                </div>
+                <div class="game-card-foot">
+                  <span class="game-control-hint">Sentuh / Mouse / Panah &larr; &rarr;</span>
+                  <span class="btn btn-primary btn-sm">Mainkan &rarr;</span>
+                </div>
+              </article>
+
+              <article class="game-select-card tone-card-mint" data-launch-game="memory" tabindex="0" role="button" aria-label="Mainkan game Cocokkan Kartu Anabul">
+                <div class="game-card-top">
+                  <span class="pill-badge tone-mint">Memori &amp; Fokus</span>
+                  <span class="game-card-record" id="card-best-memory">Belum dimainkan</span>
+                </div>
+                <div class="game-card-body">
+                  <div class="game-card-art" id="hub-art-memory" aria-hidden="true"></div>
+                  <div class="game-card-info">
+                    <h3>Cocokkan Kartu Anabul</h3>
+                    <p>Buka dan temukan pasangan kartu karakter serta perlengkapan anabul dengan jumlah langkah sesedikit mungkin!</p>
+                  </div>
+                </div>
+                <div class="game-card-foot">
+                  <span class="game-control-hint">3 Tingkat Kesulitan</span>
+                  <span class="btn btn-primary btn-sm">Mainkan &rarr;</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Tampilan 2: Game 1 — Tangkap Pakan Anabul -->
+          <div class="game-view" id="game-view-catcher" hidden>
+            <div class="game-topbar">
+              <button type="button" class="btn btn-secondary btn-sm" id="catcher-back-btn">
+                <span class="btn-icon" data-icon="arrowLeft"></span>
+                <span>Pilih Game</span>
+              </button>
+
+              <div class="game-hud" aria-live="polite">
+                <div class="hud-pill hud-score">
+                  <small>Skor</small>
+                  <strong id="catcher-score">0</strong>
+                </div>
+                <div class="hud-pill hud-lives" aria-label="Sisa nyawa">
+                  <small>Nyawa</small>
+                  <strong id="catcher-lives">&hearts;&hearts;&hearts;</strong>
+                </div>
+                <div class="hud-pill hud-level">
+                  <small>Level</small>
+                  <strong id="catcher-level">1</strong>
+                </div>
+                <div class="hud-pill hud-best">
+                  <small>Rekor</small>
+                  <strong id="catcher-best">0</strong>
+                </div>
+              </div>
+
+              <div class="game-controls-right">
+                <button type="button" class="game-icon-btn" id="catcher-sound-btn" aria-label="Suara permainan" title="Suara aktif">
+                  <span id="catcher-sound-icon">🔊</span>
+                </button>
+                <button type="button" class="game-icon-btn" id="catcher-pause-btn" aria-label="Jeda permainan" title="Jeda / Lanjut">
+                  <span id="catcher-pause-icon">⏸</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="catcher-arena" id="catcher-arena">
+              <canvas id="catcher-canvas"></canvas>
+
+              <!-- Overlay Mulai / Instruksi -->
+              <div class="game-overlay" id="catcher-start-overlay">
+                <div class="overlay-card">
+                  <span class="pill-badge tone-peach">Game 1 &bull; Tangkap Pakan Anabul</span>
+                  <h3>Siap Memberi Makan Anabul?</h3>
+                  <p>Pilih anabul penjaga mangkukmu, lalu tangkap pakan bergizi dan hindari bola kusut maupun cabai!</p>
+                  <div class="mascot-picker" id="catcher-mascot-picker" role="radiogroup" aria-label="Pilih karakter anabul">
+                    <button type="button" class="mascot-opt is-active" data-mascot="cat" aria-checked="true">🐱 Kucing</button>
+                    <button type="button" class="mascot-opt" data-mascot="dog" aria-checked="false">🐶 Anjing</button>
+                    <button type="button" class="mascot-opt" data-mascot="rabbit" aria-checked="false">🐰 Kelinci</button>
+                    <button type="button" class="mascot-opt" data-mascot="hamster" aria-checked="false">🐹 Hamster</button>
+                  </div>
+                  <div class="legend-strip">
+                    <span>🐟 Ikan +20</span>
+                    <span>🥫 Wet Food +35</span>
+                    <span>❤️ Vitamin +1 Nyawa</span>
+                    <span>🌶️ Hindari!</span>
+                  </div>
+                  <button type="button" class="btn btn-primary" id="catcher-start-btn">Mulai Bermain</button>
+                </div>
+              </div>
+
+              <!-- Overlay Jeda -->
+              <div class="game-overlay" id="catcher-pause-overlay" hidden>
+                <div class="overlay-card">
+                  <span class="pill-badge tone-butter">Permainan Dijeda</span>
+                  <h3>Istirahat Sejenak</h3>
+                  <p>Lanjutkan menangkap pakan atau kembali ke menu pilihan game.</p>
+                  <div class="overlay-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="catcher-pause-hub-btn">Pilih Game</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="catcher-resume-btn">Lanjutkan</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Overlay Game Over -->
+              <div class="game-overlay" id="catcher-gameover-overlay" hidden>
+                <div class="overlay-card">
+                  <span class="pill-badge tone-peach" id="catcher-result-badge">Selesai!</span>
+                  <h3 id="catcher-result-title">Anabul Sudah Kenyang!</h3>
+                  <div class="result-grid">
+                    <div class="result-box">
+                      <small>Skor Akhir</small>
+                      <strong id="catcher-final-score">0</strong>
+                    </div>
+                    <div class="result-box">
+                      <small>Rekor Terbaik</small>
+                      <strong id="catcher-final-best">0</strong>
+                    </div>
+                    <div class="result-box">
+                      <small>Pakan Tertangkap</small>
+                      <strong id="catcher-final-caught">0</strong>
+                    </div>
+                    <div class="result-box">
+                      <small>Kombo Maks</small>
+                      <strong id="catcher-final-combo">0x</strong>
+                    </div>
+                  </div>
+                  <div class="overlay-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="catcher-over-hub-btn">Ganti Game</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="catcher-retry-btn">Main Lagi</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tampilan 3: Game 2 — Cocokkan Kartu Anabul -->
+          <div class="game-view" id="game-view-memory" hidden>
+            <div class="game-topbar">
+              <button type="button" class="btn btn-secondary btn-sm" id="memory-back-btn">
+                <span class="btn-icon" data-icon="arrowLeft"></span>
+                <span>Pilih Game</span>
+              </button>
+
+              <div class="chip-group memory-diff-group" id="memory-diff-group" role="tablist" aria-label="Tingkat kesulitan kartu">
+                <button type="button" class="chip is-active" data-mem-diff="easy">Santai (6)</button>
+                <button type="button" class="chip" data-mem-diff="medium">Seru (8)</button>
+                <button type="button" class="chip" data-mem-diff="hard">Tantangan (10)</button>
+              </div>
+
+              <div class="game-hud" aria-live="polite">
+                <div class="hud-pill hud-score">
+                  <small>Cocok</small>
+                  <strong id="memory-pairs">0/6</strong>
+                </div>
+                <div class="hud-pill hud-level">
+                  <small>Langkah</small>
+                  <strong id="memory-moves">0</strong>
+                </div>
+                <div class="hud-pill hud-best">
+                  <small>Waktu</small>
+                  <strong id="memory-timer">00:00</strong>
+                </div>
+              </div>
+
+              <div class="game-controls-right">
+                <button type="button" class="game-icon-btn" id="memory-sound-btn" aria-label="Suara permainan" title="Suara aktif">
+                  <span id="memory-sound-icon">🔊</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="memory-restart-btn" title="Acak ulang kartu">
+                  <span>Acak Ulang</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="memory-stage">
+              <div class="memory-board diff-easy" id="memory-board" aria-label="Papan kartu memori anabul"></div>
+
+              <!-- Overlay Menang -->
+              <div class="game-overlay" id="memory-win-overlay" hidden>
+                <div class="overlay-card">
+                  <span class="pill-badge tone-mint" id="memory-win-badge">Luar Biasa!</span>
+                  <div class="win-stars" id="memory-win-stars" aria-label="Peringkat bintang">⭐⭐⭐</div>
+                  <h3>Semua Anabul Bertemu Pasangannya!</h3>
+                  <div class="result-grid">
+                    <div class="result-box">
+                      <small>Total Langkah</small>
+                      <strong id="memory-final-moves">0</strong>
+                    </div>
+                    <div class="result-box">
+                      <small>Waktu Selesai</small>
+                      <strong id="memory-final-time">00:00</strong>
+                    </div>
+                    <div class="result-box">
+                      <small>Mode</small>
+                      <strong id="memory-final-mode">Santai</strong>
+                    </div>
+                    <div class="result-box">
+                      <small>Rekor Langkah</small>
+                      <strong id="memory-final-best">-</strong>
+                    </div>
+                  </div>
+                  <div class="overlay-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="memory-win-hub-btn">Ganti Game</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="memory-win-retry-btn">Main Lagi</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 3. KARYAWAN -->
       <section class="panel" id="panel-employee" data-panel="employee" aria-label="Tim Karyawan">
         <div class="section-shell">
@@ -364,11 +603,10 @@
         <span class="mob-icon" data-icon="bag"></span>
         <span>Produk</span>
       </button>
-      <span class="mob-btn is-coming-soon" aria-disabled="true">
-        <span class="mob-soon-tag">Coming Soon</span>
+      <button type="button" class="mob-btn" data-nav="game">
         <span class="mob-icon" data-icon="gamepad"></span>
         <span>Game</span>
-      </span>
+      </button>
       <button type="button" class="mob-btn" data-nav="contact">
         <span class="mob-icon" data-icon="pin"></span>
         <span>Kontak</span>
@@ -399,6 +637,7 @@
   <script src="js/icons.js"></script>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/game.js"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
