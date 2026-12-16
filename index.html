@@ -20,6 +20,7 @@
   <meta property="og:image" content="assets/og-image.png" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="assets/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -46,7 +47,10 @@
     <!-- Navigasi Atas -->
     <header class="topbar" role="banner">
       <button type="button" class="brand" data-nav="home" aria-label="Kembali ke Beranda Ardy Petshop">
-        <span class="brand-mark" id="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-mark" aria-hidden="true" style="background: transparent; box-shadow: none; padding: 0; overflow: visible;">
+          <img src="assets/logo-transparent.png" alt="" style="width: 100%; height: 100%; object-fit: contain; display: block;" />
+          <span id="brand-logo-icon" hidden></span>
+        </span>
         <span class="brand-text">
           <strong class="brand-name">Ardy Petshop</strong>
           <small class="brand-sub">Sekeloa &bull; Teka &bull; Cigadung</small>
