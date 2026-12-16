@@ -4,7 +4,7 @@
    Versi: v12 (Aktivasi Zona Game: Tangkap Pakan & Cocokkan Kartu)
    ========================================================= */
 
-const CACHE_NAME = "ardy-petshop-pwa-v13";
+const CACHE_NAME = "ardy-petshop-pwa-v14";
 
 const ASSETS_TO_CACHE = [
   "./",
