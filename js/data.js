@@ -32,7 +32,7 @@ window.ARDY_DATA = {
     {
       id: "sekeloa",
       name: "Ardy Petshop Sekeloa",
-      manager: "Faris",
+      manager: "Faris Fadillah",
       tone: "peach",
       hours: "Setiap hari, 08.00–21.00 WIB",
       address: "Jl. Sekeloa No.19, Sekeloa, Kecamatan Coblong, Kota Bandung, Jawa Barat 40132",
@@ -332,9 +332,9 @@ window.ARDY_DATA = {
     // --- KEPALA TOKO (3) ---
     {
       id: "faris",
-      name: "Faris",
+      name: "Faris Fadillah",
       nickname: "Faris",
-      initials: "FA",
+      initials: "FF",
       photo: "assets/faris.jpeg",
       roleType: "manager",
       roleLabel: "Kepala Toko",
