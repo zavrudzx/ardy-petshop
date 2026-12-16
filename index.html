@@ -2,205 +2,407 @@
 <html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#ff7f50" />
-  <meta name="description" content="Ardy Petshop Bandung — Sahabat nutrisi, pakan, dan perlengkapan harian untuk kucing, anjing, kelinci, dan hamster kesayangan Anda." />
-  <title>Ardy Petshop — Sahabat Anabul Bandung</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ardy Petshop — Pilihan pakan berkualitas, camilan, dan aksesori terpercaya untuk kucing, anjing, kelinci, dan hamster di cabang Sekeloa, Teka Petshop, dan Cigadung." />
+  <title>Ardy Petshop — Kebutuhan Anabul Terpercaya</title>
+  <meta name="theme-color" content="#e06b3a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ardy Petshop" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ardy-petshop-theme");
+        var theme = (saved === "dark" || saved === "light")
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute("content", theme === "dark" ? "#15110f" : "#e06b3a");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/game.css" />
 </head>
 <body>
-  <div class="ap-app-shell">
-    <!-- HEADER & NAVIGASI UTAMA -->
-    <header class="ap-header">
-      <div class="ap-header-inner">
-        <button type="button" class="ap-brand" data-nav="home" aria-label="Kembali ke Beranda Ardy Petshop">
-          <span class="ap-brand-logo" id="ap-brand-logo" aria-hidden="true"></span>
-          <span class="ap-brand-text">
-            <strong>Ardy Petshop</strong>
-            <small id="ap-store-status" class="ap-status-pill">08.00–21.00 WIB</small>
-          </span>
+  <div class="app-shell">
+    <!-- Navigasi Atas -->
+    <header class="topbar" role="banner">
+      <button type="button" class="brand" data-nav="home" aria-label="Kembali ke Beranda Ardy Petshop">
+        <span class="brand-mark" id="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong class="brand-name">Ardy Petshop</strong>
+          <small class="brand-sub">Sekeloa &bull; Teka &bull; Cigadung</small>
+        </span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <button type="button" class="nav-btn is-active" data-nav="home">
+          <span class="nav-icon" data-icon="home"></span>
+          <span>Beranda</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="product">
+          <span class="nav-icon" data-icon="bag"></span>
+          <span>Produk</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="blog">
+          <span class="nav-icon" data-icon="book"></span>
+          <span>Blog</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="employee">
+          <span class="nav-icon" data-icon="users"></span>
+          <span>Karyawan</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="contact">
+          <span class="nav-icon" data-icon="pin"></span>
+          <span>Kontak</span>
+        </button>
+        <span class="nav-btn is-coming-soon" aria-disabled="true">
+          <span class="nav-soon-tag">Coming Soon</span>
+          <span class="nav-icon" data-icon="chat"></span>
+          <span>Konsultasi</span>
+        </span>
+        <button type="button" class="nav-btn" data-nav="about">
+          <span class="nav-icon" data-icon="heart"></span>
+          <span>Tentang</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Aktifkan mode gelap" aria-pressed="false" title="Ganti mode terang / gelap">
+          <span class="theme-toggle-icon" id="theme-toggle-icon" data-icon="moon"></span>
+          <span class="theme-toggle-label" id="theme-toggle-label">Gelap</span>
         </button>
 
-        <nav class="ap-nav" aria-label="Navigasi Utama">
-          <button type="button" class="ap-nav-btn is-active" data-nav="home">Beranda</button>
-          <button type="button" class="ap-nav-btn" data-nav="products">Produk</button>
-          <button type="button" class="ap-nav-btn" data-nav="blog">Blog</button>
-          <button type="button" class="ap-nav-btn" data-nav="game">Game</button>
-          <button type="button" class="ap-nav-btn" data-nav="contact">Kontak</button>
-          <button type="button" class="ap-nav-btn" data-nav="about">Tentang</button>
-        </nav>
-
-        <div class="ap-header-actions">
-          <button type="button" class="ap-theme-btn" id="ap-theme-toggle" aria-label="Ganti Tema Terang atau Gelap" title="Ganti Tema">
-            <span id="ap-theme-icon">🌙</span>
-          </button>
+        <div class="topbar-status" id="store-status-pill" aria-live="polite">
+          <span class="status-dot"></span>
+          <span class="status-label">Buka &bull; 08.00–21.00</span>
         </div>
       </div>
     </header>
 
-    <!-- AREA KONTEN UTAMA (SINGLE-PAGE PANEL) -->
-    <main class="ap-main" id="ap-main">
+    <!-- Area Konten Utama (Zero Vertical Scroll di Desktop) -->
+    <main class="stage" id="main-stage">
       <!-- 1. BERANDA -->
-      <section id="view-home" class="ap-view is-active active">
-        <div class="ap-home-grid">
-          <div class="ap-hero-card">
-            <span class="ap-pill-badge">Bandung • Buka Setiap Hari 08.00–21.00 WIB</span>
-            <h1>Nutrisi Hangat &amp; Perlengkapan Terbaik untuk Sahabat Berbulumu</h1>
-            <p>
-              Melayani kebutuhan pakan harian, camilan sehat, pasir mandi, hingga aksesori mainan untuk kucing, anjing, kelinci, dan hamster di tiga cabang Kota Bandung.
+      <section class="panel is-active" id="panel-home" data-panel="home" aria-label="Beranda">
+        <div class="home-layout">
+          <div class="home-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-icon" data-icon="paw"></span>
+              <span>Sahabat Terbaik Hewan Kesayangan Anda</span>
+            </div>
+            <h1 class="hero-title">
+              Pilihan Pakan &amp; Nutrisi Terbaik untuk <span class="accent-word">Anabul</span> Kesayangan
+            </h1>
+            <p class="hero-desc">
+              Ardy Petshop menyediakan berbagai pakan pilihan, camilan bernutrisi, serta perlengkapan harian untuk kucing, anjing, kelinci, dan hamster di tiga cabang kami setiap hari.
             </p>
-            <div class="ap-hero-cta">
-              <button type="button" class="ap-btn ap-btn-primary" data-nav="products">Lihat Katalog Produk</button>
-              <button type="button" class="ap-btn ap-btn-mint" data-nav="game">Main Mini-Game</button>
-              <button type="button" class="ap-btn ap-btn-soft" data-nav="employees">Kenalan dengan Tim</button>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary hero-btn-desktop" data-nav="product">
+                <span class="btn-icon" data-icon="bag"></span>
+                <span>Jelajahi Produk</span>
+              </button>
+              <button type="button" class="btn btn-secondary hero-btn-desktop" data-nav="employee">
+                <span class="btn-icon" data-icon="users"></span>
+                <span>Kenalan dengan Tim</span>
+              </button>
+              <button type="button" class="btn btn-secondary hero-btn-mobile" data-nav="blog">
+                <span class="btn-icon" data-icon="book"></span>
+                <span>Baca Artikel</span>
+              </button>
+            </div>
+            <div class="hero-stats" aria-label="Ringkasan Ardy Petshop">
+              <div class="stat-pill stat-peach">
+                <strong>3 Cabang</strong>
+                <span>Sekeloa, Sadang &amp; Cigadung</span>
+              </div>
+              <div class="stat-pill stat-mint">
+                <strong>11 Staf</strong>
+                <span>3 Kepala Toko &amp; 8 Crew</span>
+              </div>
+              <div class="stat-pill stat-butter">
+                <strong>08.00–21.00</strong>
+                <span>Buka Setiap Hari</span>
+              </div>
             </div>
           </div>
 
-          <div class="ap-home-side">
-            <div class="ap-mini-card ap-tone-peach" data-nav="products" role="button" tabindex="0">
-              <div class="ap-mini-icon" data-icon="petCat"></div>
-              <div>
-                <h3>Kucing &amp; Anjing</h3>
-                <p>Dry food, wet food, vitamin, dan camilan harian berbagai usia.</p>
-              </div>
+          <div class="home-visual" aria-hidden="true">
+            <div class="visual-stage" id="hero-illustration"></div>
+            <div class="branch-float branch-float-1">
+              <span class="mini-dot dot-peach"></span>
+              <span>Ardy Petshop Sekeloa</span>
             </div>
-
-            <div class="ap-mini-card ap-tone-mint" data-nav="products" role="button" tabindex="0">
-              <div class="ap-mini-icon" data-icon="petRabbit"></div>
-              <div>
-                <h3>Kelinci &amp; Hamster</h3>
-                <p>Rumput hay segar, pelet berserat, biji-bijian, dan pasir mandi.</p>
-              </div>
+            <div class="branch-float branch-float-2">
+              <span class="mini-dot dot-mint"></span>
+              <span>Teka Petshop</span>
             </div>
-
-            <div class="ap-mini-card ap-tone-sky" data-nav="contact" role="button" tabindex="0">
-              <div class="ap-mini-icon" data-icon="paw"></div>
-              <div>
-                <h3>3 Cabang Bandung</h3>
-                <p>Sekeloa, Sadang Serang (Teka Petshop), dan Cigadung Raya Timur.</p>
-              </div>
+            <div class="branch-float branch-float-3">
+              <span class="mini-dot dot-sky"></span>
+              <span>Ardy Petshop Cigadung</span>
             </div>
           </div>
         </div>
       </section>
 
       <!-- 2. PRODUK -->
-      <section id="view-products" class="ap-view" hidden>
-        <div class="ap-section-head">
-          <div>
-            <h2>Katalog Produk Anabul</h2>
-            <p>Pilihan pakan dan perlengkapan harian yang tersedia di cabang Ardy Petshop.</p>
-          </div>
-          <div class="ap-filter-bar" id="ap-product-filters"></div>
-        </div>
-        <div class="ap-cards-grid" id="ap-product-grid"></div>
-      </section>
-
-      <!-- 3. BLOG -->
-      <section id="view-blog" class="ap-view" hidden>
-        <div class="ap-section-head">
-          <div>
-            <h2>Artikel &amp; Tips Perawatan</h2>
-            <p>Panduan nutrisi dan perawatan harian untuk menjaga kesehatan anabul kesayangan.</p>
-          </div>
-          <div class="ap-filter-bar" id="ap-blog-filters"></div>
-        </div>
-        <div class="ap-cards-grid" id="ap-blog-grid"></div>
-      </section>
-
-      <!-- 4. GAME (MINI GAMES V1) -->
-      <section id="view-game" class="ap-view" hidden>
-        <div id="game-root"></div>
-      </section>
-
-      <!-- 5. TIM & KARYAWAN -->
-      <section id="view-employees" class="ap-view" hidden>
-        <div class="ap-section-head">
-          <div>
-            <h2>Tim Sahabat Anabul</h2>
-            <p>Kepala toko dan crew Ardy Petshop yang siap membantu kebutuhan hewan kesayangan Anda.</p>
-          </div>
-          <button type="button" class="ap-btn ap-btn-soft ap-btn-sm" data-nav="home">← Kembali ke Beranda</button>
-        </div>
-
-        <h3 class="ap-sub-heading">Kepala Toko</h3>
-        <div class="ap-team-grid ap-managers-grid" id="ap-managers-grid"></div>
-
-        <h3 class="ap-sub-heading" style="margin-top: 18px;">Crew Sahabat Anabul</h3>
-        <div class="ap-team-grid ap-crew-grid" id="ap-crew-grid"></div>
-      </section>
-
-      <!-- 6. KONTAK & CABANG -->
-      <section id="view-contact" class="ap-view" hidden>
-        <div class="ap-section-head">
-          <div>
-            <h2>Cabang &amp; Kontak WhatsApp</h2>
-            <p>Kunjungi cabang terdekat atau hubungi kepala toko kami untuk cek ketersediaan stok.</p>
-          </div>
-          <a href="https://www.instagram.com/ardypetshop/" target="_blank" rel="noopener noreferrer" class="ap-btn ap-btn-soft ap-btn-sm">
-            Instagram @ardypetshop
-          </a>
-        </div>
-        <div class="ap-branches-grid" id="ap-branches-grid"></div>
-      </section>
-
-      <!-- 7. TENTANG -->
-      <section id="view-about" class="ap-view" hidden>
-        <div class="ap-about-card">
-          <span class="ap-pill-badge">Tentang Kami</span>
-          <h2>Hadir Mendampingi Pemilik Hewan di Bandung</h2>
-          <p>
-            <strong>Ardy Petshop</strong> berawal dari kepedulian sederhana agar setiap pemilik hewan peliharaan—baik kucing, anjing, kelinci, maupun hamster—dapat menemukan pakan bernutrisi dan perlengkapan harian yang aman dengan pelayanan yang ramah dan jujur.
-          </p>
-          <div class="ap-about-highlights">
-            <div class="ap-about-box">
-              <strong>3 Cabang Strategis</strong>
-              <span>Melayani wilayah Sekeloa, Sadang Serang (Teka Petshop), hingga Cigadung setiap hari.</span>
+      <section class="panel" id="panel-product" data-panel="product" aria-label="Katalog Produk">
+        <div class="section-shell">
+          <div class="section-head head-row">
+            <div>
+              <h2 class="section-title">Katalog Produk</h2>
+              <p class="section-sub">Pilihan pakan harian, camilan, dan aksesori yang tersedia di ketiga cabang kami.</p>
             </div>
-            <div class="ap-about-box">
-              <strong>Pilihan Lengkap &amp; Terjangkau</strong>
-              <span>Tersedia kemasan eceran maupun karung untuk menyesuaikan kebutuhan harian anabul Anda.</span>
-            </div>
-            <div class="ap-about-box">
-              <strong>Jam Operasional Konsisten</strong>
-              <span>Buka setiap hari Senin–Minggu pukul 08.00–21.00 WIB.</span>
+            <div class="search-box">
+              <span class="search-icon" data-icon="search"></span>
+              <input type="search" id="product-search" placeholder="Cari produk..." aria-label="Cari produk" autocomplete="off" />
             </div>
           </div>
-          <div class="ap-hero-cta" style="margin-top: 16px;">
-            <button type="button" class="ap-btn ap-btn-primary" data-nav="contact">Hubungi Cabang Terdekat</button>
-            <button type="button" class="ap-btn ap-btn-soft" data-nav="employees">Kenalan dengan Tim</button>
+
+          <div class="toolbar-row">
+            <div class="chip-group" id="product-filters" role="tablist" aria-label="Filter kategori produk"></div>
+            <div class="pager" id="product-pager" aria-label="Halaman produk">
+              <button type="button" class="pager-btn" id="prod-prev" aria-label="Halaman produk sebelumnya">&lsaquo;</button>
+              <span class="pager-info" id="prod-page-info">1 / 1</span>
+              <button type="button" class="pager-btn" id="prod-next" aria-label="Halaman produk berikutnya">&rsaquo;</button>
+            </div>
+          </div>
+
+          <div class="product-grid" id="product-grid"></div>
+        </div>
+      </section>
+
+      <!-- 2B. BLOG -->
+      <section class="panel" id="panel-blog" data-panel="blog" aria-label="Blog dan Edukasi Anabul">
+        <div class="section-shell">
+          <div class="section-head head-row">
+            <div>
+              <h2 class="section-title">Blog &amp; Edukasi Anabul</h2>
+              <p class="section-sub">Catatan perawatan, panduan nutrisi, dan tips harian untuk kucing, anjing, kelinci, dan hamster.</p>
+            </div>
+            <div class="blog-head-actions">
+              <div class="search-box">
+                <span class="search-icon" data-icon="search"></span>
+                <input type="search" id="blog-search" placeholder="Cari artikel..." aria-label="Cari artikel blog" autocomplete="off" />
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm blog-back-btn" data-nav="home">
+                <span class="btn-icon" data-icon="arrowLeft"></span>
+                <span>Beranda</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="chip-group" id="blog-filters" role="tablist" aria-label="Filter topik blog"></div>
+            <div class="pager" id="blog-pager" aria-label="Halaman artikel blog">
+              <button type="button" class="pager-btn" id="blog-prev" aria-label="Halaman artikel sebelumnya">&lsaquo;</button>
+              <span class="pager-info" id="blog-page-info">1 / 1</span>
+              <button type="button" class="pager-btn" id="blog-next" aria-label="Halaman artikel berikutnya">&rsaquo;</button>
+            </div>
+          </div>
+
+          <div class="blog-grid" id="blog-grid"></div>
+        </div>
+      </section>
+
+      <!-- 3. KARYAWAN -->
+      <section class="panel" id="panel-employee" data-panel="employee" aria-label="Tim Karyawan">
+        <div class="section-shell">
+          <div class="section-head head-row">
+            <div>
+              <h2 class="section-title">Tim Ardy Petshop</h2>
+              <p class="section-sub">Kenalan dengan kepala toko dan crew kami. Klik kartu untuk melihat profil &amp; bio, atau klik media sosial crew untuk berkenalan!</p>
+            </div>
+            <div class="chip-group" id="employee-filters" role="tablist" aria-label="Filter peran karyawan">
+              <button type="button" class="chip is-active" data-emp-filter="all">Semua (11)</button>
+              <button type="button" class="chip" data-emp-filter="manager">Kepala Toko (3)</button>
+              <button type="button" class="chip" data-emp-filter="crew">Crew (8)</button>
+            </div>
+          </div>
+
+          <div class="employee-stage" id="employee-stage"></div>
+        </div>
+      </section>
+
+      <!-- 4. KONTAK -->
+      <section class="panel" id="panel-contact" data-panel="contact" aria-label="Kontak dan Cabang">
+        <div class="section-shell">
+          <div class="section-head">
+            <h2 class="section-title">Cabang &amp; Kontak</h2>
+            <p class="section-sub">Kunjungi cabang terdekat atau hubungi kami langsung melalui WhatsApp untuk menanyakan ketersediaan stok pakan.</p>
+          </div>
+
+          <div class="branch-grid" id="branch-grid"></div>
+
+          <div class="contact-strip">
+            <div class="strip-item">
+              <span class="strip-icon" data-icon="clock"></span>
+              <div>
+                <strong>Jam Operasional Seragam</strong>
+                <span>Senin–Minggu, 08.00–21.00 WIB</span>
+              </div>
+            </div>
+            <div class="strip-item">
+              <span class="strip-icon" data-icon="paw"></span>
+              <div>
+                <strong>Fokus Produk Pakan</strong>
+                <span>Pakan Kucing, Anjing, Hamster &amp; Kelinci</span>
+              </div>
+            </div>
+            <div class="strip-socials" id="shop-official-socials"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. TENTANG -->
+      <section class="panel" id="panel-about" data-panel="about" aria-label="Tentang Ardy Petshop">
+        <div class="about-layout">
+          <div class="about-left">
+            <div class="eyebrow">
+              <span class="eyebrow-icon" data-icon="heart"></span>
+              <span>Tentang Kami &bull; Sejak 2019</span>
+            </div>
+            <h2 class="section-title about-title">Berawal dari Keresahan Pecinta Anabul, Hadir Dekat Sejak 2019</h2>
+            <div class="about-story">
+              <span class="story-year">2019</span>
+              <p>
+                <strong>Ardy Petshop</strong> lahir pada tahun <strong>2019</strong> dari keresahan sederhana para pecinta anabul di kawasan Sekeloa dan sekitarnya yang kala itu masih kesulitan menjangkau stok pakan hewan peliharaan berkualitas secara mudah dan dekat dari rumah.
+              </p>
+            </div>
+            <p class="about-desc">
+              Berangkat dari niat menjadi solusi pakan yang dekat dan terpercaya, kini kami bertumbuh melalui tiga cabang — <strong>Ardy Petshop Sekeloa</strong>, <strong>Teka Petshop</strong>, dan <strong>Ardy Petshop Cigadung</strong> — dengan dukungan tim yang hangat, informatif, dan siap menemani kebutuhan harian sahabat berbulu Anda.
+            </p>
+            <div class="value-grid">
+              <article class="value-card tone-peach">
+                <span class="value-icon" data-icon="shield"></span>
+                <h3>Produk Terkurasi</h3>
+                <p>Pakan kering, pakan basah, camilan bernutrisi, hingga aksesori pilihan untuk anabul.</p>
+              </article>
+              <article class="value-card tone-mint">
+                <span class="value-icon" data-icon="users"></span>
+                <h3>Tim Ramah &amp; Sigap</h3>
+                <p>Kepala toko berdedikasi bersama 8 crew yang sigap membantu kebutuhan belanja Anda.</p>
+              </article>
+              <article class="value-card tone-sky">
+                <span class="value-icon" data-icon="clock"></span>
+                <h3>Jadwal Fleksibel</h3>
+                <p>Buka setiap hari pukul 08.00–21.00 WIB dengan jam operasional seragam di tiga lokasi.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="about-right">
+            <div class="overview-card">
+              <h3>Ringkasan Ekosistem</h3>
+              <div class="overview-list">
+                <div class="overview-row">
+                  <span class="ov-badge tone-butter">2019</span>
+                  <div>
+                    <strong>Tahun Berdiri</strong>
+                    <small>Menjawab akses pakan anabul lebih dekat</small>
+                  </div>
+                </div>
+                <div class="overview-row">
+                  <span class="ov-badge tone-peach">3</span>
+                  <div>
+                    <strong>Cabang Aktif</strong>
+                    <small>Sekeloa &bull; Sadang Serang &bull; Cigadung</small>
+                  </div>
+                </div>
+                <div class="overview-row">
+                  <span class="ov-badge tone-mint">11</span>
+                  <div>
+                    <strong>Anggota Tim</strong>
+                    <small>3 Kepala Toko &amp; 8 Crew</small>
+                  </div>
+                </div>
+                <div class="overview-row">
+                  <span class="ov-badge tone-sky">13 Jam</span>
+                  <div>
+                    <strong>Layanan Harian</strong>
+                    <small>Setiap hari pukul 08.00–21.00 WIB</small>
+                  </div>
+                </div>
+              </div>
+              <div class="overview-note">
+                Ingin menyapa tim kami atau menanyakan ketersediaan produk?
+                <div class="overview-cta">
+                  <button type="button" class="btn btn-primary btn-sm" data-nav="employee">Lihat Tim &amp; Sosmed</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-nav="contact">Hubungi Cabang</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- FOOTER RINGKAS -->
-    <footer class="ap-footer">
-      <div class="ap-footer-inner">
-        <span>&copy; <span id="ap-year">2026</span> Ardy Petshop Bandung</span>
-        <span class="ap-footer-quote">“Merawat dengan kasih, melayani sepenuh hati.”</span>
-      </div>
+    <!-- Footer Desktop Tipis -->
+    <footer class="desktop-footer" role="contentinfo">
+      <div class="footer-left">&copy; <span id="current-year">2026</span> Ardy Petshop &bull; Seluruh cabang buka 08.00–21.00 WIB</div>
+      <div class="footer-dots" id="footer-dots" aria-label="Indikator halaman"></div>
+      <div class="footer-right">Gunakan tombol panah <strong>&larr;</strong> <strong>&rarr;</strong> untuk berpindah halaman</div>
     </footer>
+
+    <!-- Navigasi Bawah Khusus Mobile -->
+    <nav class="mobile-nav" aria-label="Navigasi seluler">
+      <button type="button" class="mob-btn is-active" data-nav="home">
+        <span class="mob-icon" data-icon="home"></span>
+        <span>Beranda</span>
+      </button>
+      <button type="button" class="mob-btn" data-nav="product">
+        <span class="mob-icon" data-icon="bag"></span>
+        <span>Produk</span>
+      </button>
+      <button type="button" class="mob-btn" data-nav="employee">
+        <span class="mob-icon" data-icon="users"></span>
+        <span>Karyawan</span>
+      </button>
+      <button type="button" class="mob-btn" data-nav="contact">
+        <span class="mob-icon" data-icon="pin"></span>
+        <span>Kontak</span>
+      </button>
+      <span class="mob-btn is-coming-soon" aria-disabled="true">
+        <span class="mob-soon-tag">Coming Soon</span>
+        <span class="mob-icon" data-icon="chat"></span>
+        <span>Konsultasi</span>
+      </span>
+      <button type="button" class="mob-btn" data-nav="about">
+        <span class="mob-icon" data-icon="heart"></span>
+        <span>Tentang</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- MODAL DETAIL PRODUK / ARTIKEL / KARYAWAN -->
-  <div class="ap-modal-backdrop" id="ap-modal" hidden>
-    <div class="ap-modal-box" role="dialog" aria-modal="true" aria-labelledby="ap-modal-title">
-      <button type="button" class="ap-modal-close" id="ap-modal-close" aria-label="Tutup">&times;</button>
-      <div id="ap-modal-body"></div>
+  <!-- Modal Detail (Produk / Profil Karyawan) -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Tutup jendela">&times;</button>
+      <div id="modal-body"></div>
     </div>
   </div>
+
+  <!-- Notifikasi Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="js/icons.js"></script>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/game.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
