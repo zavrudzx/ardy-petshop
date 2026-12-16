@@ -1,17 +1,17 @@
 /* =========================================================
    Ardy Petshop - Service Worker (PWA Offline & Cache)
    File: sw.js
-   Versi: v11 (CSS terpisah: css/styles.css & css/game.css)
+   Versi: v12 (Aktivasi Zona Game: Tangkap Pakan & Cocokkan Kartu)
    ========================================================= */
 
-const CACHE_NAME = "ardy-petshop-pwa-v11";
+const CACHE_NAME = "ardy-petshop-pwa-v12";
 
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.json",
   "./404.html",
-  "./css/styles.css",
+  "./css/style.css",
   "./css/game.css",
   "./js/icons.js",
   "./js/data.js",
