@@ -6,6 +6,9 @@
   const ICONS = window.ARDY_ICONS;
   const PANELS = ["home", "product", "blog", "game", "employee", "contact", "about"];
   const THEME_STORAGE_KEY = "ardy-petshop-theme";
+  const MOBILE_MERGE_MQ = window.matchMedia
+    ? window.matchMedia("(max-width: 580px)")
+    : null;
   let lastFocusedEl = null;
 
 
@@ -43,6 +46,10 @@
     blogPager: document.getElementById("blog-pager"),
     employeeFilters: document.getElementById("employee-filters"),
     employeeStage: document.getElementById("employee-stage"),
+    contactPanel: document.getElementById("panel-contact"),
+    contactShell: document.querySelector("#panel-contact > .section-shell"),
+    aboutPanel: document.getElementById("panel-about"),
+    aboutTitle: document.querySelector("#panel-about .about-title"),
     branchGrid: document.getElementById("branch-grid"),
     officialSocials: document.getElementById("shop-official-socials"),
     footerDots: document.getElementById("footer-dots"),
@@ -51,7 +58,9 @@
     modalCard: document.querySelector(".modal-card"),
     modalBody: document.getElementById("modal-body"),
     modalClose: document.getElementById("modal-close"),
-    toast: document.getElementById("toast")
+    toast: document.getElementById("toast"),
+    aboutMergedContact: null,
+    aboutContactJump: null
   };
 
   let toastTimer = null;
@@ -76,6 +85,14 @@
 
   function isRealUrl(url) {
     return typeof url === "string" && /^https?:\/\//i.test(url.trim());
+  }
+
+  function isMobileContactMerged() {
+    return MOBILE_MERGE_MQ ? MOBILE_MERGE_MQ.matches : window.innerWidth <= 580;
+  }
+
+  function getActivePanelList() {
+    return isMobileContactMerged() ? PANELS.filter((id) => id !== "contact") : PANELS;
   }
 
   function getSocialIcon(platform) {
@@ -205,6 +222,80 @@
     });
   }
 
+  /* ---------- Penggabungan Kontak ke Tentang (Khusus Mobile <= 580px) ---------- */
+  function scrollToMergedContact() {
+    if (!els.aboutPanel || !els.aboutMergedContact) return;
+    const targetTop = els.aboutMergedContact.offsetParent === els.aboutPanel
+      ? Math.max(0, els.aboutMergedContact.offsetTop - 12)
+      : Math.max(
+          0,
+          els.aboutPanel.scrollTop +
+            (els.aboutMergedContact.getBoundingClientRect().top -
+              els.aboutPanel.getBoundingClientRect().top) -
+            12
+        );
+    els.aboutPanel.scrollTo({ top: targetTop, behavior: "smooth" });
+  }
+
+  function syncContactLayout() {
+    if (!els.contactPanel || !els.contactShell || !els.aboutPanel) return;
+
+    const merged = isMobileContactMerged();
+
+    if (merged) {
+      if (!els.aboutMergedContact) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "about-merged-contact";
+        wrapper.id = "about-merged-contact";
+        wrapper.setAttribute("aria-label", "Cabang dan Kontak Ardy Petshop");
+        els.aboutMergedContact = wrapper;
+      }
+
+      if (els.contactShell.parentElement !== els.aboutMergedContact) {
+        els.aboutMergedContact.appendChild(els.contactShell);
+      }
+      if (els.aboutMergedContact.parentElement !== els.aboutPanel) {
+        els.aboutPanel.appendChild(els.aboutMergedContact);
+      }
+
+      if (els.aboutTitle && !els.aboutContactJump) {
+        const jumpBtn = document.createElement("button");
+        jumpBtn.type = "button";
+        jumpBtn.className = "btn btn-secondary btn-sm about-contact-jump";
+        jumpBtn.setAttribute("data-nav", "contact");
+        jumpBtn.innerHTML = `<span class="btn-icon">${ICONS.pin || ""}</span><span>Lihat Cabang &amp; Kontak &darr;</span>`;
+        els.aboutTitle.insertAdjacentElement("afterend", jumpBtn);
+        els.aboutContactJump = jumpBtn;
+      }
+
+      if (state.activePanel === "contact") {
+        switchPanel("about", { scrollToContact: true });
+      }
+    } else {
+      if (els.contactShell.parentElement !== els.contactPanel) {
+        els.contactPanel.appendChild(els.contactShell);
+      }
+      if (els.aboutMergedContact && els.aboutMergedContact.parentElement) {
+        els.aboutMergedContact.remove();
+      }
+      if (els.aboutContactJump && els.aboutContactJump.parentElement) {
+        els.aboutContactJump.remove();
+        els.aboutContactJump = null;
+      }
+    }
+  }
+
+  function initContactMerge() {
+    syncContactLayout();
+    if (MOBILE_MERGE_MQ) {
+      if (typeof MOBILE_MERGE_MQ.addEventListener === "function") {
+        MOBILE_MERGE_MQ.addEventListener("change", syncContactLayout);
+      } else if (typeof MOBILE_MERGE_MQ.addListener === "function") {
+        MOBILE_MERGE_MQ.addListener(syncContactLayout);
+      }
+    }
+  }
+
   /* ---------- Navigasi Antar Panel ---------- */
   function renderDots() {
     els.footerDots.innerHTML = PANELS.map((id) => {
@@ -221,29 +312,37 @@
     }).join("");
   }
 
-  function switchPanel(panelId) {
+  function switchPanel(panelId, options = {}) {
     if (!PANELS.includes(panelId)) return;
+
+    const merged = isMobileContactMerged();
+    const shouldScrollToContact = Boolean(options.scrollToContact) || (merged && panelId === "contact");
+    const targetPanelId = merged && panelId === "contact" ? "about" : panelId;
     const prevPanel = state.activePanel;
-    state.activePanel = panelId;
+    state.activePanel = targetPanelId;
 
     document.querySelectorAll(".panel").forEach((panel) => {
-      const active = panel.getAttribute("data-panel") === panelId;
+      const active = panel.getAttribute("data-panel") === targetPanelId;
       panel.classList.toggle("is-active", active);
-      if (active && window.innerWidth <= 960) {
+      if (active && window.innerWidth <= 960 && !shouldScrollToContact) {
         panel.scrollTop = 0;
       }
     });
 
     document.querySelectorAll("[data-nav]").forEach((btn) => {
       if (btn.classList.contains("nav-btn") || btn.classList.contains("mob-btn") || btn.classList.contains("dot-btn")) {
-        btn.classList.toggle("is-active", btn.getAttribute("data-nav") === panelId);
+        btn.classList.toggle("is-active", btn.getAttribute("data-nav") === targetPanelId);
       }
     });
 
+    if (merged && shouldScrollToContact) {
+      requestAnimationFrame(() => scrollToMergedContact());
+    }
+
     if (window.ARDY_GAME) {
-      if (prevPanel === "game" && panelId !== "game" && typeof window.ARDY_GAME.onLeavePanel === "function") {
+      if (prevPanel === "game" && targetPanelId !== "game" && typeof window.ARDY_GAME.onLeavePanel === "function") {
         window.ARDY_GAME.onLeavePanel();
-      } else if (panelId === "game" && typeof window.ARDY_GAME.onEnterPanel === "function") {
+      } else if (targetPanelId === "game" && typeof window.ARDY_GAME.onEnterPanel === "function") {
         window.ARDY_GAME.onEnterPanel();
       }
     }
@@ -870,15 +969,17 @@
     if (state.activePanel === "game" && window.ARDY_GAME && typeof window.ARDY_GAME.isPlaying === "function" && window.ARDY_GAME.isPlaying()) {
       return;
     }
-    const idx = PANELS.indexOf(state.activePanel);
-    if (e.key === "ArrowRight" && idx < PANELS.length - 1) {
-      switchPanel(PANELS[idx + 1]);
+    const activePanels = getActivePanelList();
+    const idx = activePanels.indexOf(state.activePanel);
+    if (e.key === "ArrowRight" && idx < activePanels.length - 1) {
+      switchPanel(activePanels[idx + 1]);
     } else if (e.key === "ArrowLeft" && idx > 0) {
-      switchPanel(PANELS[idx - 1]);
+      switchPanel(activePanels[idx - 1]);
     }
   });
 
   window.addEventListener("resize", () => {
+    syncContactLayout();
     renderProducts();
     renderBlogs();
   });
@@ -918,5 +1019,6 @@
   renderBlogs();
   renderEmployees();
   renderBranches();
+  initContactMerge();
   loadDynamicArticles();
 })();
