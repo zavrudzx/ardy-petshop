@@ -1657,6 +1657,12 @@ code {
   flex-wrap: wrap;
 }
 
+/* Wadah penggabungan Kontak di dalam Tentang (hanya aktif di Mobile <= 580px) */
+.about-contact-jump,
+.about-merged-contact {
+  display: none;
+}
+
 /* ---------- Footer Desktop ---------- */
 .desktop-footer {
   height: var(--footer-h);
@@ -2189,6 +2195,64 @@ code {
   }
   .theme-toggle-label {
     display: none;
+  }
+
+  /* Khusus Mobile (<= 580px): 5 tombol nav bawah, Kontak menyatu ke Tentang */
+  .mobile-nav {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .mobile-nav .mob-btn[data-nav="contact"] {
+    display: none;
+  }
+
+  .mob-btn {
+    font-size: 0.65rem;
+    gap: 4px;
+  }
+
+  .mob-soon-tag {
+    font-size: 0.44rem;
+    padding: 1px 5px;
+  }
+
+  #panel-about .about-layout {
+    flex: 0 0 auto;
+    width: 100%;
+    padding-bottom: 18px;
+  }
+
+  .about-contact-jump {
+    display: inline-flex;
+    width: fit-content;
+    align-self: flex-start;
+    margin-top: -2px;
+  }
+
+  .about-merged-contact {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 1200px;
+    margin: 6px auto 0;
+    padding-top: 22px;
+    padding-bottom: 10px;
+    border-top: 1px dashed var(--border-warm);
+    scroll-margin-top: 12px;
+  }
+
+  .about-merged-contact .section-shell {
+    height: auto;
+    gap: 14px;
+  }
+
+  .about-merged-contact .section-head {
+    text-align: left;
+  }
+
+  .about-merged-contact .contact-strip {
+    padding: 14px 16px;
+    gap: 12px;
   }
 
   .hero-stats {
