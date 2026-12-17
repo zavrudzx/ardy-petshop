@@ -2318,3 +2318,305 @@ code {
     white-space: normal;
   }
 }
+
+/* ---------- Gambar Produk & Modal Multi-Varian ---------- */
+.product-photo,
+.product-fallback-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.product-photo {
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.product-fallback-svg svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.product-photo[hidden],
+.product-fallback-svg[hidden] {
+  display: none;
+}
+
+.product-art {
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.modal-avatar {
+  overflow: hidden;
+}
+
+.modal-card.is-product-modal {
+  max-width: 680px;
+  max-height: 86dvh;
+  overflow-y: auto;
+}
+
+.product-modal-header {
+  align-items: flex-start;
+}
+
+.product-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.product-highlight-chip {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+  color: var(--text-muted);
+  font-size: 0.71rem;
+  font-weight: 700;
+}
+
+.product-modal-desc {
+  margin: 12px 0 14px;
+}
+
+.variant-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.variant-section-head h4 {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.variant-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.variant-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 13px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.variant-card:hover {
+  border-color: rgba(224, 107, 58, 0.35);
+  box-shadow: var(--shadow-sm);
+}
+
+.variant-thumb {
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border: 1px solid var(--border-warm);
+}
+
+.variant-thumb .product-photo {
+  border-radius: 10px;
+}
+
+.variant-thumb svg {
+  width: 100%;
+  height: 100%;
+}
+
+.variant-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.variant-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.variant-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.variant-meta-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.variant-size {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.variant-price {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  white-space: nowrap;
+}
+
+.variant-price.is-ask {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.variant-desc {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.48;
+  color: var(--text-muted);
+}
+
+.variant-wa-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.variant-wa-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.variant-wa-buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.variant-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(39, 99, 74, 0.18);
+  background: var(--mint-soft);
+  color: var(--mint-ink);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+  white-space: nowrap;
+}
+
+.variant-wa-btn svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.variant-wa-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.96);
+}
+
+.variant-wa-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .variant-wa-btn {
+  border-color: rgba(141, 224, 186, 0.24);
+}
+
+@media (max-width: 580px) {
+  .modal-card.is-product-modal {
+    padding: 18px;
+    max-height: 88dvh;
+  }
+
+  .variant-card {
+    gap: 10px;
+    padding: 11px;
+  }
+
+  .variant-thumb {
+    width: 54px;
+    height: 54px;
+    padding: 4px;
+  }
+
+  .variant-wa-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
+
+/* ---------- Sub-Filter Jenis Pakan (Dry / Wet Pouch / Wet Kaleng) ---------- */
+.sub-chip-group {
+  margin-top: -2px;
+  gap: 6px;
+}
+
+.sub-chip-group[hidden] {
+  display: none;
+}
+
+.chip.chip-sub {
+  font-size: 0.74rem;
+  padding: 5px 12px;
+  background: var(--bg-cream);
+  border-color: var(--border-warm);
+}
+
+.chip.chip-sub:hover {
+  background: var(--mint-soft);
+  color: var(--mint-ink);
+  border-color: rgba(39, 99, 74, 0.25);
+}
+
+.chip.chip-sub.is-active {
+  background: var(--mint-ink);
+  color: #FFFFFF;
+  border-color: var(--mint-ink);
+  box-shadow: 0 3px 8px rgba(39, 99, 74, 0.22);
+}
+
+[data-theme="dark"] .chip.chip-sub.is-active {
+  background: var(--mint-soft);
+  color: var(--mint-ink);
+  border-color: rgba(141, 224, 186, 0.35);
+}
