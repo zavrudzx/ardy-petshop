@@ -1,10 +1,10 @@
 /* =========================================================
    Ardy Petshop - Service Worker (PWA Offline & Cache)
    File: sw.js
-   Versi: v15 (Gabung Kontak ke Tentang Khusus Mobile + Aset Logo)
+   Versi: v20 (Langsung 3 sub-filter: Dry Food, Wet Food Pouch, Wet Food Kaleng)
    ========================================================= */
 
-const CACHE_NAME = "ardy-petshop-pwa-v15";
+const CACHE_NAME = "ardy-petshop-pwa-v20";
 
 const ASSETS_TO_CACHE = [
   "./",
@@ -30,7 +30,7 @@ self.addEventListener("install", (event) => {
     caches.open(CACHE_NAME).then((cache) =>
       Promise.allSettled(
         ASSETS_TO_CACHE.map((url) =>
-          fetch(url).then((res) => {
+          fetch(url, { cache: "reload" }).then((res) => {
             if (res && res.ok) return cache.put(url, res);
           })
         )
