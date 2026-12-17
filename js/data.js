@@ -16,6 +16,19 @@
         otomatis menampilkan inisial nama tanpa gambar rusak.
    3. Ganti alamat, nomor WhatsApp, dan tautan Maps cabang
       pada bagian `branches`.
+   4. Daftar id kategori produk (`productCategories`):
+      - "kucing"       : Kucing (sub-kategori: "dry-food", "wet-food-pouch", "wet-food-kaleng")
+      - "anjing"       : Anjing (sub-kategori: "dry-food", "wet-food-pouch", "wet-food-kaleng")
+      - "kelinci"      : Kelinci
+      - "hamster"      : Hamster
+      - "aksesori"     : Aksesori
+      - "obat-nutrisi" : Obat-obatan & Nutrisi
+   5. Untuk produk multi-varian (seperti Cat Choize):
+      - Isi `size` sesuai ukuran kemasan asli tiap varian (contoh: "800gr", "1kg").
+      - Isi `price` (contoh: "Rp 25.000") jika ingin menampilkan harga.
+      - Unggah foto produk ke folder `assets/products/` sesuai nama file
+        pada properti `image`. Selama foto belum diunggah, tampilan
+        otomatis menampilkan ikon SVG tanpa gambar rusak.
    ========================================================= */
 window.ARDY_DATA = {
   store: {
@@ -70,120 +83,384 @@ window.ARDY_DATA = {
     { id: "anjing", label: "Anjing" },
     { id: "kelinci", label: "Kelinci" },
     { id: "hamster", label: "Hamster" },
-    { id: "aksesori", label: "Aksesori" }
+    { id: "aksesori", label: "Aksesori" },
+    { id: "obat-nutrisi", label: "Obat-obatan & Nutrisi" }
   ],
+
+  productSubCategories: {
+    kucing: [
+      { id: "dry-food", label: "Dry Food" },
+      { id: "wet-food-pouch", label: "Wet Food Pouch" },
+      { id: "wet-food-kaleng", label: "Wet Food Kaleng" }
+    ],
+    anjing: [
+      { id: "dry-food", label: "Dry Food" },
+      { id: "wet-food-pouch", label: "Wet Food Pouch" },
+      { id: "wet-food-kaleng", label: "Wet Food Kaleng" }
+    ]
+  },
 
   products: [
     {
-      id: "p1",
-      name: "Dry Food Kucing Dewasa",
+      id: "cat-choize",
+      name: "Cat Choize",
       category: "kucing",
       categoryLabel: "Kucing",
+      subCategory: "dry-food",
+      subCategoryLabel: "Dry Food",
       tone: "peach",
       icon: "petCat",
-      badge: "Pakan Harian",
-      summary: "Nutrisi seimbang untuk menjaga bulu halus, pencernaan sehat, dan energi kucing dewasa.",
-      details: "Tersedia dalam beberapa varian rasa (ayam, tuna, dan salmon) serta pilihan kemasan eceran maupun karung. Tanyakan stok merek favorit Anda di cabang terdekat."
+      badge: "5 Varian",
+      image: "assets/products/cat-choize.jpg",
+      summary: "Dry food kucing tanpa kandungan babi dan tanpa pewarna buatan, tersedia dalam 5 varian (800gr untuk Adult & Mother & Baby, 1kg untuk Kitten).",
+      details: "Pilih varian sesuai usia dan kebutuhan nutrisi kucing kesayangan Anda. Harga dan ketersediaan stok dapat ditanyakan langsung ke cabang terdekat melalui WhatsApp.",
+      highlights: ["Tanpa Babi", "Tanpa Pewarna Buatan", "Adult & M&B: 800gr", "Kitten: 1kg"],
+      variants: [
+        {
+          id: "cat-choize-adult-tuna",
+          name: "Adult Tuna",
+          stage: "Dewasa",
+          size: "800gr",
+          tone: "sky",
+          price: "",
+          image: "assets/products/cat-choize-adult-tuna.jpg",
+          benefit: "Nutrisi harian untuk kucing dewasa guna menjaga kesehatan bulu, pencernaan, dan daya tahan tubuh dengan cita rasa tuna."
+        },
+        {
+          id: "cat-choize-adult-salmon",
+          name: "Adult Salmon",
+          stage: "Dewasa",
+          size: "800gr",
+          tone: "peach",
+          price: "",
+          image: "assets/products/cat-choize-adult-salmon.jpg",
+          benefit: "Diformulasikan untuk kucing dewasa dengan rasa salmon untuk mendukung kilau bulu, kulit sehat, dan kesehatan pencernaan."
+        },
+        {
+          id: "cat-choize-mother-baby",
+          name: "Mother & Baby",
+          stage: "Induk & Anak",
+          size: "800gr",
+          tone: "butter",
+          price: "",
+          image: "assets/products/cat-choize-mother-baby.jpg",
+          benefit: "Asupan nutrisi tambahan untuk mendukung kebutuhan energi induk kucing serta pertumbuhan awal anak kucing."
+        },
+        {
+          id: "cat-choize-kitten-tuna",
+          name: "Kitten Tuna",
+          stage: "Kitten",
+          size: "1kg",
+          tone: "mint",
+          price: "",
+          image: "assets/products/cat-choize-kitten-tuna.jpg",
+          benefit: "Mendukung masa pertumbuhan kitten dengan nutrisi seimbang untuk tulang, energi bermain, dan pencernaan rasa tuna."
+        },
+        {
+          id: "cat-choize-kitten-salmon",
+          name: "Kitten Salmon",
+          stage: "Kitten",
+          size: "1kg",
+          tone: "peach",
+          price: "",
+          image: "assets/products/cat-choize-kitten-salmon.jpg",
+          benefit: "Mendukung tumbuh kembang kitten agar tetap aktif dengan nutrisi seimbang untuk bulu lembut dan pencernaan sehat rasa salmon."
+        }
+      ]
     },
     {
-      id: "p2",
-      name: "Wet Food Kucing Sachet & Kaleng",
+      id: "bolt-cat",
+      name: "Bolt Cat",
       category: "kucing",
       categoryLabel: "Kucing",
+      subCategory: "dry-food",
+      subCategoryLabel: "Dry Food",
+      tone: "sky",
+      icon: "petCat",
+      badge: "6 Varian",
+      image: "assets/products/bolt-cat.jpg",
+      summary: "Dry food kucing ekonomis bernutrisi lengkap dalam 6 varian pilihan untuk Dewasa serta Induk & Kitten (kemasan 800gr & 500gr).",
+      details: "Pilih varian bentuk kibble (ikan/donat), rasa, dan ukuran kemasan sesuai kebutuhan kucing kesayangan Anda. Harga dan ketersediaan stok dapat ditanyakan langsung ke cabang terdekat melalui WhatsApp.",
+      highlights: ["Dewasa & Mother & Kitten", "Kibble Ikan & Donat", "Adult: 800gr / 500gr Repack", "M&K: 500gr"],
+      variants: [
+        {
+          id: "bolt-cat-adult-tuna-ikan-800",
+          name: "Adult Tuna Ikan",
+          stage: "Dewasa",
+          size: "800gr",
+          tone: "sky",
+          price: "",
+          image: "assets/products/bolt-cat-adult-tuna-ikan-800gr.jpg",
+          benefit: "Nutrisi harian untuk kucing dewasa dengan bentuk kibble ikan dan rasa tuna untuk mendukung kesehatan bulu serta pencernaan."
+        },
+        {
+          id: "bolt-cat-adult-tuna-donat-800",
+          name: "Adult Tuna Donat",
+          stage: "Dewasa",
+          size: "800gr",
+          tone: "butter",
+          price: "",
+          image: "assets/products/bolt-cat-adult-tuna-donat-800gr.jpg",
+          benefit: "Nutrisi harian kucing dewasa dengan bentuk kibble donat renyah rasa tuna yang mudah dikunyah."
+        },
+        {
+          id: "bolt-cat-adult-salmon-800",
+          name: "Adult Salmon",
+          stage: "Dewasa",
+          size: "800gr",
+          tone: "peach",
+          price: "",
+          image: "assets/products/bolt-cat-adult-salmon-800gr.jpg",
+          benefit: "Diformulasikan untuk kucing dewasa dengan rasa salmon untuk membantu menjaga kilau bulu dan daya tahan tubuh."
+        },
+        {
+          id: "bolt-cat-mother-kitten-tuna-500",
+          name: "Mother & Kitten Tuna",
+          stage: "Induk & Kitten",
+          size: "500gr",
+          tone: "mint",
+          price: "",
+          image: "assets/products/bolt-cat-mother-kitten-tuna-500gr.jpg",
+          benefit: "Asupan nutrisi seimbang untuk mendukung pertumbuhan anak kucing dan kebutuhan energi induk menyusui rasa tuna."
+        },
+        {
+          id: "bolt-cat-mother-kitten-salmon-500",
+          name: "Mother & Kitten Salmon",
+          stage: "Induk & Kitten",
+          size: "500gr",
+          tone: "peach",
+          price: "",
+          image: "assets/products/bolt-cat-mother-kitten-salmon-500gr.jpg",
+          benefit: "Mendukung tumbuh kembang kitten dan vitalitas induk dengan cita rasa salmon yang lezat."
+        },
+        {
+          id: "bolt-cat-adult-tuna-ikan-500-repack",
+          name: "Adult Tuna Ikan (Repack)",
+          stage: "Dewasa",
+          size: "500gr",
+          tone: "sky",
+          price: "",
+          image: "assets/products/bolt-cat-adult-tuna-ikan-500gr-repack.jpg",
+          benefit: "Pilihan kemasan repack praktis 500gr Bolt Cat Adult Tuna bentuk ikan untuk kebutuhan pakan harian."
+        }
+      ]
+    },
+    {
+      id: "chester",
+      name: "Chester",
+      category: "kucing",
+      categoryLabel: "Kucing",
+      subCategory: "dry-food",
+      subCategoryLabel: "Dry Food",
+      tone: "mint",
+      icon: "petCat",
+      badge: "1 Varian",
+      image: "assets/products/chester.jpg",
+      summary: "Dry food kucing rasa tuna dalam kemasan 800gr untuk memenuhi kebutuhan nutrisi harian anabul.",
+      details: "Harga dan ketersediaan stok Chester Tuna Flavor dapat ditanyakan langsung ke cabang terdekat melalui WhatsApp.",
+      highlights: ["Rasa Tuna", "Kemasan 800gr"],
+      variants: [
+        {
+          id: "chester-tuna-flavor-800",
+          name: "Tuna Flavor",
+          stage: "Dewasa",
+          size: "800gr",
+          tone: "mint",
+          price: "",
+          image: "assets/products/chester-tuna-flavor-800gr.jpg",
+          benefit: "Nutrisi harian dengan aroma dan rasa tuna yang disukai kucing untuk menjaga vitalitas dan kesehatan bulu."
+        }
+      ]
+    },
+    {
+      id: "amigo",
+      name: "Amigo",
+      category: "kucing",
+      categoryLabel: "Kucing",
+      subCategory: "dry-food",
+      subCategoryLabel: "Dry Food",
+      tone: "butter",
+      icon: "petCat",
+      badge: "2 Varian",
+      image: "assets/products/amigo.jpg",
+      summary: "Dry food kucing dewasa kemasan 800gr, tersedia dalam pilihan rasa Tuna dan Salmon.",
+      details: "Pilih rasa favorit kucing dewasa Anda. Harga dan ketersediaan stok dapat ditanyakan langsung ke cabang terdekat melalui WhatsApp.",
+      highlights: ["Kucing Dewasa", "Tuna & Salmon", "Kemasan 800gr"],
+      variants: [
+        {
+          id: "amigo-adult-tuna-800",
+          name: "Adult Tuna",
+          stage: "Dewasa",
+          size: "800gr",
+          tone: "sky",
+          price: "",
+          image: "assets/products/amigo-adult-tuna-800gr.jpg",
+          benefit: "Pakan harian kucing dewasa dengan cita rasa tuna untuk menunjang energi dan pencernaan sehat."
+        },
+        {
+          id: "amigo-adult-salmon-800",
+          name: "Adult Salmon",
+          stage: "Dewasa",
+          size: "800gr",
+          tone: "peach",
+          price: "",
+          image: "assets/products/amigo-adult-salmon-800gr.jpg",
+          benefit: "Pakan harian kucing dewasa rasa salmon untuk membantu menjaga bulu tetap halus dan sehat."
+        }
+      ]
+    },
+    {
+      id: "lezato",
+      name: "Lezato",
+      category: "kucing",
+      categoryLabel: "Kucing",
+      subCategory: "dry-food",
+      subCategoryLabel: "Dry Food",
       tone: "peach",
       icon: "petCat",
-      badge: "Favorit Anabul",
-      summary: "Tekstur lembut kaya cairan untuk membantu hidrasi dan nafsu makan kucing kesayangan.",
-      details: "Cocok sebagai makanan selingan maupun campuran dry food untuk kitten dan kucing dewasa. Tersedia pilihan gravy, jelly, dan mousse."
+      badge: "3 Varian",
+      image: "assets/products/lezato.jpg",
+      summary: "Dry food kucing untuk Adult (1kg) dan Kitten (800gr) dengan pilihan rasa Tuna dan Salmon.",
+      details: "Tersedia untuk kucing dewasa dan anak kucing sesuai ukuran kemasan aslinya. Harga dan ketersediaan stok dapat ditanyakan langsung via WhatsApp cabang.",
+      highlights: ["Adult: 1kg", "Kitten: 800gr", "Tuna & Salmon"],
+      variants: [
+        {
+          id: "lezato-adult-tuna-1kg",
+          name: "Adult Tuna",
+          stage: "Dewasa",
+          size: "1kg",
+          tone: "sky",
+          price: "",
+          image: "assets/products/lezato-adult-tuna-1kg.jpg",
+          benefit: "Nutrisi harian kucing dewasa kemasan 1kg dengan rasa tuna untuk kesehatan pencernaan dan bulu."
+        },
+        {
+          id: "lezato-adult-salmon-1kg",
+          name: "Adult Salmon",
+          stage: "Dewasa",
+          size: "1kg",
+          tone: "peach",
+          price: "",
+          image: "assets/products/lezato-adult-salmon-1kg.jpg",
+          benefit: "Nutrisi harian kucing dewasa kemasan 1kg rasa salmon untuk menjaga vitalitas dan kilau bulu."
+        },
+        {
+          id: "lezato-kitten-tuna-800",
+          name: "Kitten Tuna",
+          stage: "Kitten",
+          size: "800gr",
+          tone: "mint",
+          price: "",
+          image: "assets/products/lezato-kitten-tuna-800gr.jpg",
+          benefit: "Diformulasikan khusus untuk masa pertumbuhan kitten dengan rasa tuna dalam kemasan 800gr."
+        }
+      ]
     },
     {
-      id: "p3",
-      name: "Dry Food Anjing Nutrisi Lengkap",
-      category: "anjing",
-      categoryLabel: "Anjing",
+      id: "furlove",
+      name: "Furlove",
+      category: "kucing",
+      categoryLabel: "Kucing",
+      subCategory: "dry-food",
+      subCategoryLabel: "Dry Food",
       tone: "mint",
-      icon: "petDog",
-      badge: "Pakan Harian",
-      summary: "Formula protein dan vitamin untuk mendukung tulang kuat serta daya tahan tubuh anjing.",
-      details: "Tersedia ukuran kibble untuk anjing ras kecil, sedang, maupun besar. Silakan konsultasikan kebutuhan harian anjing Anda bersama tim kami di toko."
-    },
-    {
-      id: "p4",
-      name: "Wet Food & Camilan Anjing",
-      category: "anjing",
-      categoryLabel: "Anjing",
-      tone: "mint",
-      icon: "petDog",
-      badge: "Camilan Latihan",
-      summary: "Pakan basah lezat dan snack kunyah bergizi untuk variasi menu harian serta camilan latihan anjing.",
-      details: "Membantu variasi menu harian sekaligus menjadi hadiah saat melatih anjing kesayangan Anda di rumah."
-    },
-    {
-      id: "p5",
-      name: "Pelet & Pakan Kelinci Bernutrisi",
-      category: "kelinci",
-      categoryLabel: "Kelinci",
-      tone: "sky",
-      icon: "petRabbit",
-      badge: "Tinggi Serat",
-      summary: "Kaya serat untuk mendukung kesehatan pencernaan dan menjaga nafsu makan kelinci setiap hari.",
-      details: "Padukan dengan rumput hay kering serta air bersih yang selalu tersedia agar kelinci tetap aktif dan bugar."
-    },
-    {
-      id: "p6",
-      name: "Rumput Hay & Vitamin Kelinci",
-      category: "kelinci",
-      categoryLabel: "Kelinci",
-      tone: "sky",
-      icon: "petRabbit",
-      badge: "Nutrisi Alami",
-      summary: "Serat alami beraroma segar serta suplemen pendukung nafsu makan dan vitalitas kelinci.",
-      details: "Pilihan hay bersih rendah debu yang aman dikonsumsi setiap hari oleh kelinci muda maupun dewasa."
-    },
-    {
-      id: "p7",
-      name: "Campuran Biji-bijian Hamster",
-      category: "hamster",
-      categoryLabel: "Hamster",
-      tone: "butter",
-      icon: "petHamster",
-      badge: "Pakan Harian",
-      summary: "Racikan biji pilihan, pelet mini, dan bahan alami untuk kebutuhan nutrisi hamster.",
-      details: "Cocok untuk hamster Syrian, Campbell, Winter White, maupun Roborovski. Disarankan disimpan dalam wadah kedap udara."
-    },
-    {
-      id: "p8",
-      name: "Bedding & Pasir Mandi Hamster",
-      category: "hamster",
-      categoryLabel: "Hamster",
-      tone: "butter",
-      icon: "petHamster",
-      badge: "Perlengkapan",
-      summary: "Serbuk kayu alas kandang yang nyaman serta pasir mandi halus untuk kebutuhan harian hamster.",
-      details: "Membantu menjaga kandang tetap kering, minim bau, dan hangat untuk tempat beristirahat hamster kesayangan."
-    },
-    {
-      id: "p9",
-      name: "Mainan Interaktif Anabul",
-      category: "aksesori",
-      categoryLabel: "Aksesori",
-      tone: "peach",
-      icon: "petAccessory",
-      badge: "Mainan",
-      summary: "Bola krincing, tali gigit, tongkat bulu, dan roda putar agar anabul tetap aktif dan ceria.",
-      details: "Melatih gerak serta membantu mengurangi rasa bosan saat hewan peliharaan beraktivitas di dalam rumah."
-    },
-    {
-      id: "p10",
-      name: "Perlengkapan Makan & Harian",
-      category: "aksesori",
-      categoryLabel: "Aksesori",
-      tone: "sky",
-      icon: "petAccessory",
-      badge: "Aksesori",
-      summary: "Mangkuk makan, botol minum, kalung, tempat pasir, hingga perlengkapan harian anabul.",
-      details: "Tersedia berbagai ukuran yang mudah dibersihkan dan tahan lama untuk kucing, anjing, kelinci, maupun hamster."
+      icon: "petCat",
+      badge: "6 Varian",
+      image: "assets/products/furlove.jpg",
+      summary: "Dry food kucing kemasan 1kg lengkap untuk Adult dan Kitten dengan pilihan rasa Tuna, Chicken, dan Salmon.",
+      details: "Pilih varian sesuai usia dan rasa kesukaan kucing Anda. Harga dan ketersediaan stok dapat ditanyakan langsung ke cabang terdekat melalui WhatsApp.",
+      highlights: ["Adult & Kitten", "Tuna, Chicken & Salmon", "Kemasan 1kg"],
+      variants: [
+        {
+          id: "furlove-adult-tuna-1kg",
+          name: "Adult Tuna",
+          stage: "Dewasa",
+          size: "1kg",
+          tone: "sky",
+          price: "",
+          image: "assets/products/furlove-adult-tuna-1kg.jpg",
+          benefit: "Nutrisi seimbang untuk kucing dewasa rasa tuna guna menjaga kesehatan bulu dan daya tahan tubuh."
+        },
+        {
+          id: "furlove-adult-chicken-1kg",
+          name: "Adult Chicken",
+          stage: "Dewasa",
+          size: "1kg",
+          tone: "butter",
+          price: "",
+          image: "assets/products/furlove-adult-chicken-1kg.jpg",
+          benefit: "Pakan harian kucing dewasa rasa ayam untuk mendukung energi aktif dan pencernaan yang sehat."
+        },
+        {
+          id: "furlove-adult-salmon-1kg",
+          name: "Adult Salmon",
+          stage: "Dewasa",
+          size: "1kg",
+          tone: "peach",
+          price: "",
+          image: "assets/products/furlove-adult-salmon-1kg.jpg",
+          benefit: "Diformulasikan untuk kucing dewasa rasa salmon guna membantu menjaga kulit sehat dan kilau bulu."
+        },
+        {
+          id: "furlove-kitten-tuna-1kg",
+          name: "Kitten Tuna",
+          stage: "Kitten",
+          size: "1kg",
+          tone: "mint",
+          price: "",
+          image: "assets/products/furlove-kitten-tuna-1kg.jpg",
+          benefit: "Mendukung tumbuh kembang kitten dengan nutrisi seimbang rasa tuna untuk tulang dan energi bermain."
+        },
+        {
+          id: "furlove-kitten-chicken-1kg",
+          name: "Kitten Chicken",
+          stage: "Kitten",
+          size: "1kg",
+          tone: "butter",
+          price: "",
+          image: "assets/products/furlove-kitten-chicken-1kg.jpg",
+          benefit: "Asupan protein rasa ayam yang lezat untuk membantu pertumbuhan optimal anak kucing."
+        },
+        {
+          id: "furlove-kitten-salmon-1kg",
+          name: "Kitten Salmon",
+          stage: "Kitten",
+          size: "1kg",
+          tone: "peach",
+          price: "",
+          image: "assets/products/furlove-kitten-salmon-1kg.jpg",
+          benefit: "Mendukung perkembangan kitten agar tetap aktif dengan nutrisi seimbang rasa salmon."
+        }
+      ]
     }
+
+    /* CONTOH TEMPLATE PRODUK BARU (hapus tanda komentar saat ingin menambahkan):
+    ,{
+      id: "id-produk-unik",
+      name: "Nama Produk",
+      category: "obat-nutrisi", // kucing | anjing | kelinci | hamster | aksesori | obat-nutrisi
+      categoryLabel: "Obat-obatan & Nutrisi",
+      tone: "mint", // peach | mint | butter | sky
+      icon: "shield", // petCat | petDog | petRabbit | petHamster | petAccessory | shield | heart | paw
+      badge: "Label Singkat",
+      image: "assets/products/nama-file.jpg",
+      summary: "Ringkasan singkat produk.",
+      details: "Penjelasan detail produk.",
+      highlights: ["Poin 1", "Poin 2"],
+      variants: [
+        {
+          id: "id-produk-unik-varian-1",
+          name: "Nama Varian",
+          stage: "Semua Usia",
+          size: "100ml",
+          tone: "mint",
+          price: "",
+          image: "assets/products/nama-varian.jpg",
+          benefit: "Manfaat singkat varian."
+        }
+      ]
+    }
+    */
   ],
 
   blogCategories: [
@@ -201,6 +478,8 @@ window.ARDY_DATA = {
       title: "Panduan Memilih Dry Food & Wet Food Sesuai Usia Kucing",
       category: "kucing",
       categoryLabel: "Kucing",
+      subCategory: "dry-food",
+      subCategoryLabel: "Dry Food",
       tone: "peach",
       icon: "petCat",
       readTime: "4 mnt baca",
