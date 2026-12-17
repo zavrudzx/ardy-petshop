@@ -1,10 +1,10 @@
 /* =========================================================
    Ardy Petshop - Service Worker (PWA Offline & Cache)
    File: sw.js
-   Versi: v12 (Aktivasi Zona Game: Tangkap Pakan & Cocokkan Kartu)
+   Versi: v15 (Gabung Kontak ke Tentang Khusus Mobile + Aset Logo)
    ========================================================= */
 
-const CACHE_NAME = "ardy-petshop-pwa-v14";
+const CACHE_NAME = "ardy-petshop-pwa-v15";
 
 const ASSETS_TO_CACHE = [
   "./",
@@ -16,7 +16,13 @@ const ASSETS_TO_CACHE = [
   "./js/icons.js",
   "./js/data.js",
   "./js/app.js",
-  "./js/game.js"
+  "./js/game.js",
+  "./assets/logo-transparent.png",
+  "./assets/favicon.svg",
+  "./assets/favicon-32x32.png",
+  "./assets/favicon.ico",
+  "./assets/apple-touch-icon.png",
+  "./assets/icon-192.png"
 ];
 
 self.addEventListener("install", (event) => {
