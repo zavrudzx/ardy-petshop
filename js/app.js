@@ -15,6 +15,7 @@
   const state = {
     activePanel: "home",
     productCategory: "all",
+    productSubCategory: "dry-food",
     productSearch: "",
     productPage: 1,
     blogCategory: "all",
@@ -350,28 +351,105 @@
 
   /* ---------- Produk ---------- */
   function getProductsPerPage() {
-    if (window.innerWidth <= 960) return 10; // mobile tampilkan semua dengan scroll panel
+    if (window.innerWidth <= 960) return Math.max(20, DATA.products.length); // mobile tampilkan semua dengan scroll panel
     if (window.innerHeight <= 700) return 4;
     return 8;
   }
 
+  function renderProductVisual(imagePath, altText, iconKey) {
+    const fallbackSvg = ICONS[iconKey] || ICONS.petAccessory;
+    if (typeof imagePath === "string" && imagePath.trim().length > 0) {
+      return `
+        <img
+          src="${escapeHtml(imagePath)}"
+          alt="${escapeHtml(altText)}"
+          class="product-photo"
+          loading="lazy"
+          onerror="this.hidden=true;if(this.nextElementSibling){this.nextElementSibling.hidden=false;}"
+        />
+        <span class="product-fallback-svg" hidden>${fallbackSvg}</span>
+      `;
+    }
+    return fallbackSvg;
+  }
+
+  function getBranchShortName(branch) {
+    const shortMap = {
+      sekeloa: "Sekeloa",
+      teka: "Teka",
+      cigadung: "Cigadung"
+    };
+    return shortMap[branch.id] || branch.name;
+  }
+
+  function buildBranchWaUrl(branch, productName, variant) {
+    if (!isRealUrl(branch.whatsappUrl)) return "";
+    const sep = branch.whatsappUrl.includes("?") ? "&" : "?";
+    const sizeText = variant.size ? ` (${variant.size})` : "";
+    const msg = `Halo ${branch.name}, saya ingin menanyakan stok dan harga ${productName} varian ${variant.name}${sizeText}. Terima kasih!`;
+    return `${branch.whatsappUrl}${sep}text=${encodeURIComponent(msg)}`;
+  }
+
   function renderProductFilters() {
-    els.productFilters.innerHTML = DATA.productCategories.map((cat) => {
+    const mainHtml = DATA.productCategories.map((cat) => {
       const active = state.productCategory === cat.id ? "is-active" : "";
       return `<button type="button" class="chip ${active}" data-prod-cat="${cat.id}" role="tab" aria-selected="${active ? "true" : "false"}">${escapeHtml(cat.label)}</button>`;
     }).join("");
+
+    els.productFilters.innerHTML = mainHtml;
+
+    const subMap = DATA.productSubCategories || {};
+    const subs = subMap[state.productCategory];
+    let subContainer = document.getElementById("product-subfilters");
+
+    if (Array.isArray(subs) && subs.length > 0) {
+      if (!subContainer) {
+        subContainer = document.createElement("div");
+        subContainer.id = "product-subfilters";
+        subContainer.className = "chip-group sub-chip-group";
+        subContainer.setAttribute("role", "tablist");
+        subContainer.setAttribute("aria-label", "Jenis pakan");
+        const toolbar = els.productFilters.closest(".toolbar-row");
+        if (toolbar && toolbar.parentNode) {
+          toolbar.insertAdjacentElement("afterend", subContainer);
+        } else {
+          els.productFilters.insertAdjacentElement("afterend", subContainer);
+        }
+      }
+      subContainer.hidden = false;
+      subContainer.innerHTML = subs.map((sub) => {
+        const active = state.productSubCategory === sub.id ? "is-active" : "";
+        return `<button type="button" class="chip chip-sub ${active}" data-prod-subcat="${escapeHtml(sub.id)}" role="tab" aria-selected="${active ? "true" : "false"}">${escapeHtml(sub.label)}</button>`;
+      }).join("");
+    } else if (subContainer) {
+      subContainer.hidden = true;
+      subContainer.innerHTML = "";
+    }
   }
 
   function getFilteredProducts() {
     const q = state.productSearch.trim().toLowerCase();
     return DATA.products.filter((item) => {
       const matchCat = state.productCategory === "all" || item.category === state.productCategory;
+      const matchSubCat = state.productSubCategory === "all" || item.subCategory === state.productSubCategory;
+      const matchHighlights = Array.isArray(item.highlights) && item.highlights.some((h) =>
+        String(h || "").toLowerCase().includes(q)
+      );
+      const matchVariant = Array.isArray(item.variants) && item.variants.some((v) =>
+        (v.name || "").toLowerCase().includes(q) ||
+        (v.stage || "").toLowerCase().includes(q) ||
+        (v.size || "").toLowerCase().includes(q) ||
+        (v.benefit || "").toLowerCase().includes(q)
+      );
       const matchQuery = !q ||
-        item.name.toLowerCase().includes(q) ||
-        item.summary.toLowerCase().includes(q) ||
-        item.categoryLabel.toLowerCase().includes(q) ||
-        item.badge.toLowerCase().includes(q);
-      return matchCat && matchQuery;
+        (item.name || "").toLowerCase().includes(q) ||
+        (item.summary || "").toLowerCase().includes(q) ||
+        (item.details || "").toLowerCase().includes(q) ||
+        (item.categoryLabel || "").toLowerCase().includes(q) ||
+        (item.badge || "").toLowerCase().includes(q) ||
+        matchHighlights ||
+        matchVariant;
+      return matchCat && matchSubCat && matchQuery;
     });
   }
 
@@ -390,54 +468,150 @@
     els.prodNext.disabled = state.productPage >= totalPages;
 
     if (!pageItems.length) {
-      els.productGrid.innerHTML = `<div class="empty-state">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>`;
+      const hasQuery = state.productSearch.trim().length > 0;
+      if (hasQuery) {
+        els.productGrid.innerHTML = `<div class="empty-state">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>`;
+      } else {
+        const activeCat = DATA.productCategories.find((c) => c.id === state.productCategory);
+        const catLabel = activeCat && activeCat.id !== "all" ? activeCat.label : "";
+        const subMap = DATA.productSubCategories || {};
+        const subList = subMap[state.productCategory] || [];
+        const activeSub = subList.find((s) => s.id === state.productSubCategory);
+        const subLabel = activeSub ? activeSub.label : "";
+        const fullLabel = subLabel ? `${catLabel} - ${subLabel}` : catLabel;
+        const msg = fullLabel
+          ? `Belum ada produk di kategori <strong>${escapeHtml(fullLabel)}</strong>. Produk sedang ditambahkan bertahap — silakan tanyakan ketersediaan stok langsung via WhatsApp cabang.`
+          : `Katalog produk sedang ditambahkan bertahap. Silakan tanyakan ketersediaan stok langsung via WhatsApp cabang.`;
+        els.productGrid.innerHTML = `<div class="empty-state">${msg}</div>`;
+      }
       return;
     }
 
-    els.productGrid.innerHTML = pageItems.map((item) => `
-      <button type="button" class="product-card" data-product-id="${escapeHtml(item.id)}">
-        <div class="product-top">
-          <span class="product-art">${ICONS[item.icon] || ICONS.petAccessory}</span>
-          <span class="pill-badge tone-${escapeHtml(item.tone)}">${escapeHtml(item.badge)}</span>
-        </div>
-        <h3>${escapeHtml(item.name)}</h3>
-        <p>${escapeHtml(item.summary)}</p>
-        <div class="product-foot">
-          <span>${escapeHtml(item.categoryLabel)}</span>
-          <span>Lihat detail &rarr;</span>
-        </div>
-      </button>
-    `).join("");
+    els.productGrid.innerHTML = pageItems.map((item) => {
+      const hasVariants = Array.isArray(item.variants) && item.variants.length > 0;
+      const ctaLabel = hasVariants ? "Pilih varian &rarr;" : "Lihat detail &rarr;";
+      const metaLabel = hasVariants
+        ? `${escapeHtml(item.categoryLabel)} &bull; ${item.variants.length} varian`
+        : escapeHtml(item.categoryLabel);
+
+      return `
+        <button type="button" class="product-card" data-product-id="${escapeHtml(item.id)}">
+          <div class="product-top">
+            <span class="product-art">${renderProductVisual(item.image, item.name, item.icon)}</span>
+            <span class="pill-badge tone-${escapeHtml(item.tone)}">${escapeHtml(item.badge)}</span>
+          </div>
+          <h3>${escapeHtml(item.name)}</h3>
+          <p>${escapeHtml(item.summary)}</p>
+          <div class="product-foot">
+            <span>${metaLabel}</span>
+            <span>${ctaLabel}</span>
+          </div>
+        </button>
+      `;
+    }).join("");
   }
 
   function openProductModal(productId) {
     const item = DATA.products.find((p) => p.id === productId);
     if (!item) return;
 
+    const hasVariants = Array.isArray(item.variants) && item.variants.length > 0;
+
+    if (!hasVariants) {
+      els.modalBody.innerHTML = `
+        <div class="modal-header">
+          <div class="modal-avatar">${renderProductVisual(item.image, item.name, item.icon)}</div>
+          <div>
+            <h3 class="modal-title" id="modal-title">${escapeHtml(item.name)}</h3>
+            <div class="modal-badges">
+              <span class="pill-badge tone-${escapeHtml(item.tone)}">${escapeHtml(item.categoryLabel)}</span>
+              <span class="pill-badge tone-butter">${escapeHtml(item.badge)}</span>
+            </div>
+          </div>
+        </div>
+        <p class="modal-text">${escapeHtml(item.summary)} ${escapeHtml(item.details)}</p>
+        <div class="modal-social-box">
+          <h4>Ketersediaan</h4>
+          <div class="modal-hint" style="margin-top:0">
+            Tersedia di <strong>Ardy Petshop Sekeloa</strong>, <strong>Teka Petshop</strong>, dan <strong>Ardy Petshop Cigadung</strong>. Hubungi cabang terdekat untuk memastikan stok dan varian ukuran.
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="modal-close-secondary">Tutup</button>
+          <button type="button" class="btn btn-primary btn-sm" data-modal-nav="contact">Tanyakan ke Cabang</button>
+        </div>
+      `;
+      openModal(false);
+      return;
+    }
+
+    const highlightsHtml = Array.isArray(item.highlights) && item.highlights.length
+      ? `<div class="product-highlights">${item.highlights.map((h) => `<span class="product-highlight-chip">${escapeHtml(h)}</span>`).join("")}</div>`
+      : "";
+
+    const variantsHtml = item.variants.map((variant) => {
+      const priceHtml = typeof variant.price === "string" && variant.price.trim().length > 0
+        ? `<span class="variant-price">${escapeHtml(variant.price)}</span>`
+        : `<span class="variant-price is-ask">Tanya harga via WA</span>`;
+
+      const waButtonsHtml = DATA.branches.map((branch) => {
+        const waUrl = buildBranchWaUrl(branch, item.name, variant);
+        const shortName = getBranchShortName(branch);
+        if (waUrl) {
+          return `<a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="variant-wa-btn">${ICONS.phone}<span>${escapeHtml(shortName)}</span></a>`;
+        }
+        return `<button type="button" class="variant-wa-btn" data-branch-notice="Nomor WhatsApp ${escapeHtml(branch.name)} belum diisi. Perbarui di file js/data.js.">${ICONS.phone}<span>${escapeHtml(shortName)}</span></button>`;
+      }).join("");
+
+      return `
+        <article class="variant-card">
+          <div class="variant-thumb tone-${escapeHtml(variant.tone || item.tone)}">
+            ${renderProductVisual(variant.image, `${item.name} ${variant.name}`, item.icon)}
+          </div>
+          <div class="variant-info">
+            <div class="variant-title-row">
+              <div>
+                <h4 class="variant-name">${escapeHtml(variant.name)}</h4>
+                <div class="variant-meta-pills">
+                  ${variant.stage ? `<span class="pill-badge tone-${escapeHtml(variant.tone || item.tone)}">${escapeHtml(variant.stage)}</span>` : ""}
+                  ${variant.size ? `<span class="variant-size">${escapeHtml(variant.size)}</span>` : ""}
+                </div>
+              </div>
+              ${priceHtml}
+            </div>
+            <p class="variant-desc">${escapeHtml(variant.benefit || "")}</p>
+            <div class="variant-wa-row">
+              <span class="variant-wa-label">Tanya stok &amp; harga via WA:</span>
+              <div class="variant-wa-buttons">${waButtonsHtml}</div>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+
     els.modalBody.innerHTML = `
-      <div class="modal-header">
-        <div class="modal-avatar">${ICONS[item.icon] || ICONS.petAccessory}</div>
+      <div class="modal-header product-modal-header">
+        <div class="modal-avatar tone-${escapeHtml(item.tone)}">${renderProductVisual(item.image, item.name, item.icon)}</div>
         <div>
           <h3 class="modal-title" id="modal-title">${escapeHtml(item.name)}</h3>
           <div class="modal-badges">
             <span class="pill-badge tone-${escapeHtml(item.tone)}">${escapeHtml(item.categoryLabel)}</span>
-            <span class="pill-badge tone-butter">${escapeHtml(item.badge)}</span>
+            <span class="pill-badge tone-butter">${item.variants.length} Varian</span>
           </div>
         </div>
       </div>
-      <p class="modal-text">${escapeHtml(item.summary)} ${escapeHtml(item.details)}</p>
-      <div class="modal-social-box">
-        <h4>Ketersediaan</h4>
-        <div class="modal-hint" style="margin-top:0">
-          Tersedia di <strong>Ardy Petshop Sekeloa</strong>, <strong>Teka Petshop</strong>, dan <strong>Ardy Petshop Cigadung</strong>. Hubungi cabang terdekat untuk memastikan stok dan varian ukuran.
-        </div>
+      ${highlightsHtml}
+      <p class="modal-text product-modal-desc">${escapeHtml(item.details)}</p>
+      <div class="variant-section-head">
+        <h4>Pilih Varian ${escapeHtml(item.name)}</h4>
       </div>
+      <div class="variant-list">${variantsHtml}</div>
       <div class="modal-actions">
         <button type="button" class="btn btn-secondary btn-sm" id="modal-close-secondary">Tutup</button>
-        <button type="button" class="btn btn-primary btn-sm" data-modal-nav="contact">Tanyakan ke Cabang</button>
+        <button type="button" class="btn btn-primary btn-sm" data-modal-nav="contact">Lihat Alamat Cabang</button>
       </div>
     `;
-    openModal(false);
+    openModal("product");
   }
 
   /* ---------- Blog & Edukasi Anabul ---------- */
@@ -758,10 +932,13 @@
   }
 
   /* ---------- Modal Helper ---------- */
-  function openModal(isArticle) {
+  function openModal(mode) {
     lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const isArticle = mode === true || mode === "article";
+    const isProduct = mode === "product";
     if (els.modalCard) {
-      els.modalCard.classList.toggle("is-article-modal", Boolean(isArticle));
+      els.modalCard.classList.toggle("is-article-modal", isArticle);
+      els.modalCard.classList.toggle("is-product-modal", isProduct);
     }
     els.modalBackdrop.hidden = false;
     els.modalClose.focus();
@@ -770,7 +947,7 @@
   function closeModal() {
     els.modalBackdrop.hidden = true;
     if (els.modalCard) {
-      els.modalCard.classList.remove("is-article-modal");
+      els.modalCard.classList.remove("is-article-modal", "is-product-modal");
     }
     els.modalBody.innerHTML = "";
     if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
@@ -805,7 +982,21 @@
     // 4. Filter produk
     const prodCat = e.target.closest("[data-prod-cat]");
     if (prodCat) {
-      state.productCategory = prodCat.getAttribute("data-prod-cat");
+      const nextCat = prodCat.getAttribute("data-prod-cat");
+      state.productCategory = nextCat;
+      const subMap = DATA.productSubCategories || {};
+      const subs = subMap[nextCat];
+      state.productSubCategory = Array.isArray(subs) && subs.length > 0 ? subs[0].id : "all";
+      state.productPage = 1;
+      renderProductFilters();
+      renderProducts();
+      return;
+    }
+
+    // 4a. Sub-filter jenis pakan (Dry Food / Wet Food Pouch / Wet Food Kaleng)
+    const prodSubCat = e.target.closest("[data-prod-subcat]");
+    if (prodSubCat) {
+      state.productSubCategory = prodSubCat.getAttribute("data-prod-subcat");
       state.productPage = 1;
       renderProductFilters();
       renderProducts();
