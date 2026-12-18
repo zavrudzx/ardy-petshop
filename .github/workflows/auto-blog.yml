@@ -2,17 +2,23 @@ name: Auto Publish Artikel Ardy Petshop
 
 on:
   schedule:
-    # Berjalan otomatis 2x sehari: 08.00 WIB (01:00 UTC) dan 19.00 WIB (12:00 UTC)
-    - cron: '0 1 * * *'
-    - cron: '0 12 * * *'
+    # Digeser dari menit :00 agar tidak bentrok lonjakan trafik global (503)
+    # Berjalan 2x sehari: 08.17 WIB (01:17 UTC) dan 19.23 WIB (12:23 UTC)
+    - cron: '17 1 * * *'
+    - cron: '23 12 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: auto-blog-publish
+  cancel-in-progress: false
+
 jobs:
   publish-article:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,6 +31,9 @@ jobs:
       - name: Generate Artikel Baru
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Opsional: bisa diatur lewat GitHub Variables jika ingin mengganti model tanpa edit kode
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
         run: node scripts/generate_article.js
 
       - name: Commit dan Push ke GitHub
