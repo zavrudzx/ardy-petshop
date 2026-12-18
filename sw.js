@@ -4,7 +4,7 @@
    Versi: v20 (Langsung 3 sub-filter: Dry Food, Wet Food Pouch, Wet Food Kaleng)
    ========================================================= */
 
-const CACHE_NAME = "ardy-petshop-pwa-v20";
+const CACHE_NAME = "ardy-petshop-pwa-v21";
 
 const ASSETS_TO_CACHE = [
   "./",
